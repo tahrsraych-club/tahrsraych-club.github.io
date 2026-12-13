@@ -5,13 +5,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101c2c">
-<meta name="description" content="الموقع الرقمي لنادي الشيخ الطاهر سرايش">
+<meta name="description" content="الموقع الرقمي لنادي الشيخ الطاهر سرايش، كلية العلوم الإنسانية والاجتماعية، جامعة المسيلة">
 <link rel="canonical" href="https://salahbentahar01.github.io/taher-saraych-club/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:title" content="نادي الشيخ الطاهر سرايش">
-<meta property="og:description" content="الموقع الرقمي لنادي الشيخ الطاهر سرايش">
+<meta property="og:description" content="الموقع الرقمي لنادي الشيخ الطاهر سرايش، كلية العلوم الإنسانية والاجتماعية، جامعة المسيلة">
 <meta property="og:url" content="https://salahbentahar01.github.io/taher-saraych-club/">
+<meta property="og:image" content="https://salahbentahar01.github.io/taher-saraych-club/logo.jpg">
+<link rel="icon" type="image/jpeg" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
 <title>نادي الشيخ الطاهر سرايش</title>
 
 <style>
@@ -49,14 +52,19 @@ header {
   font-weight: bold;
 }
 .brand-mark {
-  width: 43px;
-  height: 43px;
+  width: 56px;
+  height: 56px;
   border: 1px solid var(--gold);
-  color: var(--gold);
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 20px;
+  border-radius: 10px;
+}
+.hero-logo {
+  display: block;
+  width: min(280px, 78%);
+  height: auto;
+  margin: 0 auto 30px;
+  border: 1px solid var(--gold);
+  border-radius: 18px;
+  box-shadow: 0 18px 45px #0006;
 }
 .brand small {
   display: block;
@@ -205,8 +213,8 @@ footer strong { color: var(--gold); }
   header { padding: 15px 5%; }
   nav { gap: 12px; font-size: 11px; }
   .brand { font-size: 12px; }
-  .brand-mark { width: 37px; height: 37px; }
-  .hero { padding: 65px 20px; }
+  .brand-mark { width: 50px; height: 50px; }
+  .hero { padding: 40px 20px 60px; }
   section { padding: 50px 5%; }
   .social-grid { grid-template-columns: 1fr; }
   .social-card { padding: 22px; }
@@ -218,7 +226,7 @@ footer strong { color: var(--gold); }
 
 <header>
   <div class="brand">
-    <div class="brand-mark">ط</div>
+    <img class="brand-mark" src="logo.jpg" alt="" width="56" height="56">
     <div>
       نادي الشيخ الطاهر سرايش
       <small>الموقع الرقمي الرسمي</small>
@@ -234,6 +242,7 @@ footer strong { color: var(--gold); }
 
 <main>
   <div class="hero" id="home">
+    <img class="hero-logo" src="logo.jpg" alt="شعار نادي الشيخ الطاهر سرايش" width="1024" height="1024">
     <div class="eyebrow">أهلاً بكم في فضائنا الرقمي</div>
     <h1>نادي الشيخ الطاهر سرايش</h1>
     <div class="hero-line"></div>
@@ -312,6 +321,8 @@ footer strong { color: var(--gold); }
   <strong>نادي الشيخ الطاهر سرايش</strong>
   <br>
   الموقع الرقمي الرسمي للنادي
+  <br>
+  كلية العلوم الإنسانية والاجتماعية – جامعة المسيلة
   <br>
   جميع الحقوق محفوظة © <span id="year"></span>
 </footer>
