@@ -5,22 +5,79 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101c2c">
-<meta name="description" content="الموقع الرقمي لنادي الشيخ الطاهر سرايش، كلية العلوم الإنسانية والاجتماعية، جامعة المسيلة">
+<meta name="description" content="منارة علم وفكر في رحاب كلية العلوم الإنسانية والاجتماعية بجامعة المسيلة.">
 <link rel="canonical" href="https://salahbentahar01.github.io/taher-saraych-club/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:title" content="نادي الشيخ الطاهر سرايش">
-<meta property="og:description" content="الموقع الرقمي لنادي الشيخ الطاهر سرايش، كلية العلوم الإنسانية والاجتماعية، جامعة المسيلة">
+<meta property="og:description" content="منارة علم وفكر في رحاب كلية العلوم الإنسانية والاجتماعية بجامعة المسيلة.">
 <meta property="og:url" content="https://salahbentahar01.github.io/taher-saraych-club/">
 <meta property="og:image" content="https://salahbentahar01.github.io/taher-saraych-club/logo.jpg">
 <link rel="icon" type="image/jpeg" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
+<meta name="twitter:card" content="summary">
 <title>نادي الشيخ الطاهر سرايش | جامعة المسيلة</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root { --navy: #101c2c; --gold: #d4b478; --text: #dbe2ea; --soft: #aab6c4; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  min-height: 100vh; min-height: 100dvh; display: grid; place-items: center;
+  color: #fff; text-align: center; font-family: Tajawal, Tahoma, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' fill='none' stroke='%23c9a96e' stroke-opacity='.08'%3E%3Cpath d='M24 24h24v24H24z'/%3E%3Cpath d='M36 19l17 17-17 17-17-17z'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 50% 0%, #2b4059 0%, transparent 60%) #101c2c;
+}
+main { width: 100%; max-width: 460px; padding: 20px 16px 16px; }
+
+/* الرأس */
+.logo { display: block; width: clamp(140px, 44vw, 175px); height: auto; margin: 0 auto 12px; border: 2px solid var(--gold); border-radius: 22px; animation: glow 2.8s ease-out .3s 1; box-shadow: 0 16px 40px #0007; }
+h1 { font-size: clamp(23px, 7vw, 30px); font-weight: 800; line-height: 1.45; text-wrap: balance; }
+.intro { max-width: 370px; margin: 4px auto 10px; color: var(--text); font-size: 15.5px; line-height: 1.75; text-wrap: balance; }
+.intro span { white-space: nowrap; }
+.place { display: inline-block; direction: ltr; padding: 3px 14px; border: 1px solid #d4b47855; border-radius: 20px; color: var(--gold); font-size: 13px; }
+h2 { display: flex; align-items: center; gap: 10px; margin: 16px 0 12px; color: var(--gold); font-size: 17px; font-weight: 700; white-space: nowrap; }
+h2::before, h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #d4b47877, transparent); }
+
+/* بطاقات المنصات */
+.follow { display: flex; align-items: center; gap: 11px; margin-bottom: 10px; padding: 11px; background: #fff; color: var(--navy); text-decoration: none; text-align: right; border-radius: 16px; box-shadow: 0 6px 18px #0004; transition: transform .2s, box-shadow .2s; animation: rise .6s ease-out backwards; }
+.follow:nth-child(1) { animation-delay: .2s; }
+.follow:nth-child(2) { animation-delay: .35s; }
+.follow:nth-child(3) { animation-delay: .5s; }
+.icon { flex: none; width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; color: #fff; font-size: 25px; }
+.fb .icon { background: #1877f2; }
+.ig .icon { background: linear-gradient(45deg, #f58529, #dd2a7b 50%, #8134af 80%, #515bd4); font-size: 28px; }
+.tt .icon { background: #010101; }
+.label { flex: 1; min-width: 0; }
+.label strong { display: block; font-size: 18px; font-weight: 800; line-height: 1.4; }
+.label small { display: block; color: #586373; font-size: 12.5px; line-height: 1.5; }
+.go { flex: none; padding: 5px 10px; border-radius: 20px; background: var(--gold); font-size: 12px; font-weight: 700; white-space: nowrap; }
+
+/* الأزرار السفلية */
+.actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 14px; }
+.share { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 48px; padding: 8px; border: 1.5px solid var(--gold); border-radius: 26px; background: #101c2ccc; color: var(--gold); font: 700 14px Tajawal, Tahoma, Arial, sans-serif; text-decoration: none; cursor: pointer; transition: background .2s, color .2s; }
+footer { margin-top: 14px; color: var(--soft); font-size: 12.5px; }
+
+.follow:active { transform: scale(.98); }
+@media (hover: hover) {
+  .follow:hover { transform: translateY(-3px); box-shadow: 0 12px 28px #0006; }
+  .share:hover { background: var(--gold); color: var(--navy); }
+}
+a:focus-visible, button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.thanks { position: fixed; bottom: 18px; left: 18px; right: 18px; max-width: 420px; margin: auto; padding: 14px; border-radius: 14px; background: var(--gold); color: var(--navy); font-weight: 700; box-shadow: 0 8px 30px #0008; opacity: 0; visibility: hidden; transform: translateY(20px); transition: .4s; }
+.thanks.show { opacity: 1; visibility: visible; transform: none; }
+
+@media (max-width: 350px) { .go { display: none; } }
+@keyframes glow { 45% { box-shadow: 0 0 55px 18px #d4b47899; } }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization",
 "name":"نادي الشيخ الطاهر سرايش",
@@ -29,138 +86,66 @@
 "sameAs":["https://www.facebook.com/tahrsraych.club","https://www.instagram.com/tahrsraych.club","https://www.tiktok.com/@tahrsraych.club"]}
 </script>
 </head>
-
 <body>
-
-<a class="skip" href="#main">انتقل إلى المحتوى</a>
-
-<header>
-  <div class="brand">
-    <img class="brand-mark" src="logo.jpg" alt="" width="56" height="56">
-    <div>
-      نادي الشيخ الطاهر سرايش
-      <small>الموقع الرقمي الرسمي</small>
-    </div>
-  </div>
-  <nav>
-    <a href="#home">الرئيسية</a>
-    <a href="#social">منصاتنا</a>
-    <a href="#about">عن النادي</a>
-    <a href="#activities">أنشطتنا</a>
-    <a href="#gallery" id="gallery-link" hidden>المعرض</a>
+<main>
+  <img class="logo" src="logo.jpg" alt="شعار نادي الشيخ الطاهر سرايش" width="1024" height="1024">
+  <h1>نادي الشيخ الطاهر سرايش</h1>
+  <p class="intro">منارة علم وفكر في رحاب <span>كلية العلوم الإنسانية والاجتماعية</span> <span>بجامعة المسيلة.</span></p>
+  <p class="place">📍 M'sila univ</p>
+  <h2>تابعونا وكونوا جزءًا من الأثر</h2>
+  <nav aria-label="منصات النادي">
+    <a class="follow fb" href="https://www.facebook.com/tahrsraych.club" target="_blank" rel="noopener">
+      <span class="icon" aria-hidden="true"><i class="fa-brands fa-facebook-f"></i></span>
+      <span class="label"><strong>Facebook</strong><small>أخبار النادي وتغطية نشاطاته</small></span>
+      <span class="go">تابعنا ←</span>
+    </a>
+    <a class="follow ig" href="https://www.instagram.com/tahrsraych.club" target="_blank" rel="noopener">
+      <span class="icon" aria-hidden="true"><i class="fa-brands fa-instagram"></i></span>
+      <span class="label"><strong>Instagram</strong><small>صورنا ولحظاتنا ومبادراتنا</small></span>
+      <span class="go">تابعنا ←</span>
+    </a>
+    <a class="follow tt" href="https://www.tiktok.com/@tahrsraych.club" target="_blank" rel="noopener">
+      <span class="icon" aria-hidden="true"><i class="fa-brands fa-tiktok"></i></span>
+      <span class="label"><strong>TikTok</strong><small>مقاطع قصيرة من عالم النادي</small></span>
+      <span class="go">تابعنا ←</span>
+    </a>
   </nav>
-</header>
-
-<div class="announce" id="announce" hidden></div>
-
-<main id="main">
-  <div class="hero" id="home">
-    <div class="hero-inner">
-      <div class="hero-text">
-        <div class="eyebrow">أهلاً بكم في فضائنا الرقمي</div>
-        <h1>نادي الشيخ الطاهر سرايش</h1>
-        <p class="hero-faculty">كلية العلوم الإنسانية والاجتماعية – جامعة المسيلة</p>
-        <div class="hero-line"></div>
-        <p>فضاء للعمل الجامعي، والمبادرات الهادفة، والأنشطة التي نصنع بها أثرًا طيبًا.</p>
-        <div class="hero-actions">
-          <a class="hero-btn" href="#social">اكتشف منصاتنا</a>
-          <a class="hero-btn ghost" href="#activities">أنشطتنا</a>
-        </div>
-      </div>
-      <img class="hero-logo" src="logo.jpg" alt="شعار نادي الشيخ الطاهر سرايش" width="1024" height="1024">
-    </div>
+  <div class="actions">
+    <a class="share" href="https://docs.google.com/forms/d/e/1FAIpQLScNxtEz9s2yOxGWyZrpbBA-NBgdT8DqY9E_iy_HCMAT-ySAeA/viewform" target="_blank" rel="noopener"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> شاركنا فكرتك</a>
+    <button class="share" id="share" type="button"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> عرّف زملاءك بنا</button>
   </div>
-
-  <section id="social">
-    <div class="section-title">
-      <span>تواصل معنا</span>
-      <h2>نلتقي بكم عبر منصاتنا</h2>
-      <p>تابعوا أخبار النادي وأنشطته وتغطياته.</p>
-    </div>
-
-    <div class="social-grid">
-      <a class="social-card" href="https://www.facebook.com/tahrsraych.club" target="_blank" rel="noopener">
-        <div class="social-icon fb">f</div>
-        <h3>Facebook</h3>
-        <p>أخبار النادي وتغطية نشاطاته</p>
-        <span class="go">زيارة الصفحة ←</span>
-      </a>
-
-      <a class="social-card" href="https://www.instagram.com/tahrsraych.club" target="_blank" rel="noopener">
-        <div class="social-icon ig">◎</div>
-        <h3>Instagram</h3>
-        <p>صورنا ولحظاتنا ومبادراتنا</p>
-        <span class="go">زيارة الحساب ←</span>
-      </a>
-
-      <a class="social-card" href="https://www.tiktok.com/@tahrsraych.club" target="_blank" rel="noopener">
-        <div class="social-icon tt">♪</div>
-        <h3>TikTok</h3>
-        <p>مقاطع قصيرة من عالم النادي</p>
-        <span class="go">زيارة الحساب ←</span>
-      </a>
-    </div>
-  </section>
-
-  <section class="about" id="about">
-    <div class="section-title">
-      <span>من نحن؟</span>
-      <h2>عن النادي</h2>
-    </div>
-    <div class="about-content">
-      نادي الشيخ الطاهر سرايش، فضاء جامعي يجمع
-      بين العمل الجماعي والمبادرات والأنشطة الهادفة.
-      نسعى إلى توثيق مسيرتنا ومشاركة أعمالنا
-      وفعالياتنا مع مجتمعنا الجامعي.
-    </div>
-    <div class="quote">
-      لكل بداية أثر، ولكل خطوة حكاية تستحق أن تُروى.
-    </div>
-  </section>
-
-  <section class="activities" id="activities">
-    <div class="section-title">
-      <span>مسيرتنا</span>
-      <h2>أنشطتنا وفعالياتنا</h2>
-    </div>
-    <div class="activity-grid" id="activity-list" hidden></div>
-    <div class="activity-box" id="activity-empty">
-      <h3>هنا تُوثّق الحكايات</h3>
-      <p>
-        ستجدون هنا أخبار نشاطات النادي،
-        ومبادراته، وصورًا من مختلف فعالياته.
-      </p>
-      <p>ترقبوا جديدنا قريبًا.</p>
-    </div>
-  </section>
-
-  <section class="gallery" id="gallery" hidden>
-    <div class="section-title">
-      <span>توثيق</span>
-      <h2>معرض الصور</h2>
-    </div>
-    <div class="gallery-grid" id="gallery-list"></div>
-  </section>
+  <footer>البوابة الرقمية للنادي</footer>
 </main>
-
-<footer>
-  <strong>نادي الشيخ الطاهر سرايش</strong>
-  <br>
-  الموقع الرقمي الرسمي للنادي
-  <br>
-  كلية العلوم الإنسانية والاجتماعية – جامعة المسيلة
-  <br>
-  جميع الحقوق محفوظة © <span id="year"></span>
-</footer>
-
-<dialog id="viewer" aria-label="عرض الصورة">
-  <form method="dialog"><button aria-label="إغلاق">✕</button></form>
-  <img id="viewer-img" alt="">
-  <p id="viewer-caption"></p>
-</dialog>
-
-<script src="content.js"></script>
-<script src="script.js"></script>
-
+<div class="thanks" id="thanks" role="status"></div>
+<script>
+(function () {
+  let left = false;
+  const box = document.getElementById("thanks");
+  document.querySelectorAll(".follow").forEach(a => a.addEventListener("click", () => { left = true; }));
+  function welcomeBack() {
+    if (!left || document.hidden) return;
+    left = false;
+    box.textContent = "شكرًا لاهتمامك، سعداء بك 🌿";
+    box.classList.add("show");
+    setTimeout(() => box.classList.remove("show"), 4000);
+  }
+  document.addEventListener("visibilitychange", welcomeBack);
+  window.addEventListener("pageshow", welcomeBack);
+  window.addEventListener("focus", welcomeBack);
+})();
+document.getElementById("share").onclick = async function () {
+  const url = "https://salahbentahar01.github.io/taher-saraych-club/";
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: "نادي الشيخ الطاهر سرايش", url: url });
+    } else {
+      await navigator.clipboard.writeText(url);
+      this.textContent = "تم نسخ الرابط ✓";
+    }
+  } catch (e) {
+    if (e.name !== "AbortError") prompt("انسخ الرابط:", url);
+  }
+};
+</script>
 </body>
 </html>
