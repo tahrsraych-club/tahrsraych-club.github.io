@@ -1,0 +1,45 @@
+{
+  "clubName": "نادي الشيخ الطاهر سرايش",
+  "siteUrl": "https://tahrsraych-club.github.io/",
+  "locationLabel": "جامعة محمد بوضياف - المسيلة",
+  "locationUrl": "https://maps.google.com/?q=Université+Mohamed+Boudiaf+M'Sila",
+  "ideasFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLScNxtEz9s2yOxGWyZrpbBA-NBgdT8DqY9E_iy_HCMAT-ySAeA/viewform",
+  "pulse": {
+    "enabled": true,
+    "text": "باب الانضمام مفتوح الآن — كن جزءًا من الأثر",
+    "link": "#join"
+  },
+  "join": {
+    "enabled": true,
+    "demoMode": false,
+    "closeDate": "2027-01-15T23:59:59+01:00",
+    "showCountdown": true,
+    "scriptUrl": "PUT_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE",
+    "fallbackFormUrl": "",
+    "title": "انضم إلى عائلة النادي",
+    "subtitle": "اختر خليتك وأرسل طلبك في دقيقة واحدة",
+    "privacyNote": "تُستخدم بياناتك حصريًا للتواصل معك بشأن الانخراط في النادي ولا تُشارك مع أي طرف خارجي.",
+    "committees": [
+      {
+        "id": "media",
+        "name": "الخلية الإعلامية والتصميم",
+        "desc": "التصوير، المونتاج، التصميم الغرافيكي وإدارة المنصات."
+      },
+      {
+        "id": "events",
+        "name": "لجنة تنظيم الفعاليات",
+        "desc": "التخطيط اللوجستي وإدارة الندوات، المعارض والورشات."
+      },
+      {
+        "id": "science",
+        "name": "اللجنة العلمية والثقافية",
+        "desc": "إعداد المحتوى الفكري، الحوارات، واللقاءات العلمية."
+      },
+      {
+        "id": "pr",
+        "name": "العلاقات العامة والشراكات",
+        "desc": "التواصل مع الأساتذة والضيوف والنوادي الجامعية الأخرى."
+      }
+    ]
+  }
+}
