@@ -11,7 +11,7 @@
 <meta property="og:title" content="نادي الشيخ الطاهر سرايش | البوابة الرقمية">
 <meta property="og:description" content="منارة علم وفكر في رحاب كلية العلوم الإنسانية والاجتماعية بجامعة المسيلة">
 <meta property="og:url" content="https://tahrsraych-club.github.io/">
-<!-- البوابة الرقمية v1.1.1 | عند تجهيز بطاقة معاينة عرضية og-card.jpg بمقاس 1200x630 حدّث السطرين أدناه إلى og-card.jpg و summary_large_image -->
+<!-- البوابة الرقمية v1.1.2 | عند تجهيز بطاقة معاينة عرضية og-card.jpg بمقاس 1200x630 حدّث السطرين أدناه إلى og-card.jpg و summary_large_image -->
 <meta property="og:image" content="https://tahrsraych-club.github.io/logo.jpg">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/jpeg" href="logo.jpg">
@@ -20,7 +20,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap">
 <style>
 :root {
   --navy-royal: #0B2C58;
@@ -37,7 +37,7 @@
 [hidden] { display: none !important; }
 body {
   min-height: 100vh; min-height: 100dvh; display: grid; place-items: center;
-  color: #fff; text-align: center; font-family: Tajawal, Tahoma, Arial, sans-serif;
+  color: #fff; text-align: center; font-family: 'Alexandria', 'Cairo', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' fill='none' stroke='%23C99A3B' stroke-opacity='.09'%3E%3Cpath d='M24 24h24v24H24z'/%3E%3Cpath d='M36 19l17 17-17 17-17-17z'/%3E%3C/svg%3E"),
@@ -59,18 +59,16 @@ svg.ico { width: 1em; height: 1em; fill: currentColor; display: block; flex: non
   box-shadow: 0 14px 36px rgba(0,0,0,.48);
   animation: glow 3s ease-out .3s 1;
 }
-h1 { font-size: clamp(23px, 7vw, 30px); font-weight: 800; line-height: 1.4; text-wrap: balance; }
-.intro { max-width: 380px; margin: 6px auto 12px; color: var(--text); font-size: 15.5px; line-height: 1.75; text-wrap: balance; }
+h1 { font-size: clamp(22px, 6.4vw, 27px); font-weight: 800; line-height: 1.45; letter-spacing: -0.01em; text-wrap: balance; }
+.intro { max-width: 390px; margin: 6px auto 12px; color: var(--text); font-size: 14px; font-weight: 400; line-height: 1.85; text-wrap: balance; }
 .intro span { white-space: nowrap; }
 
 .place {
   display: inline-flex; align-items: center; gap: 6px;
   padding: 5px 15px; border: 1px solid rgba(214,178,104,.42); border-radius: 999px;
-  color: var(--gold); text-decoration: none; font-size: 13px; font-weight: 500;
-  background: rgba(8,19,36,.65); transition: background .18s, border-color .18s, transform .15s;
+  color: var(--gold); font-size: 12.5px; font-weight: 500;
+  background: rgba(8,19,36,.65);
 }
-.place:active { transform: scale(.98); }
-@media (hover: hover) { .place:hover { background: rgba(201,154,59,.15); border-color: var(--gold); } }
 
 /* شريط النبض الحيّ */
 .pulse {
@@ -105,17 +103,18 @@ h1 { font-size: clamp(23px, 7vw, 30px); font-weight: 800; line-height: 1.4; text
   display: grid; place-items: center; background: var(--navy-deep); color: var(--gold-bright); font-size: 20px;
 }
 .join-text { flex: 1; min-width: 0; }
-.join-text strong { display: block; font-size: 16.5px; font-weight: 800; line-height: 1.35; }
-.join-text small { display: block; font-size: 12px; font-weight: 700; opacity: .85; margin-top: 2px; }
+.join-text strong { display: block; font-size: 15px; font-weight: 700; line-height: 1.4; }
+.join-text small { display: block; font-size: 11px; font-weight: 600; opacity: .86; margin-top: 2px; }
 .join-badge {
   flex: none; padding: 4px 10px; border-radius: 999px;
   background: var(--navy-deep); color: var(--gold-bright); font-size: 11.5px; font-weight: 700; white-space: nowrap;
 }
 
-h2 { display: flex; align-items: center; gap: 10px; margin: 16px 0 12px; color: var(--gold); font-size: 16.5px; font-weight: 700; white-space: nowrap; }
+h2 { display: flex; align-items: center; gap: 10px; margin: 16px 0 12px; color: var(--gold); font-size: 14.5px; font-weight: 700; white-space: nowrap; }
 h2::before, h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(214,178,104,.55), transparent); }
 
 /* بطاقات المنصات */
+#social-nav { display: flex; flex-direction: column; }
 .follow {
   display: flex; align-items: center; gap: 11px; margin-bottom: 10px; padding: 11px;
   background: #fff; color: var(--navy-deep); text-decoration: none; text-align: right;
@@ -127,15 +126,15 @@ h2::before, h2::after { content: ""; flex: 1; height: 1px; background: linear-gr
 .ig .icon { background: linear-gradient(45deg, #f58529, #dd2a7b 50%, #8134af 80%, #515bd4); font-size: 25px; }
 .tt .icon { background: #010101; }
 .label { flex: 1; min-width: 0; }
-.label strong { display: block; font-size: 17.5px; font-weight: 800; line-height: 1.35; }
-.label small { display: block; color: #546173; font-size: 12.5px; line-height: 1.5; }
+.label strong { display: block; font-size: 16.5px; font-weight: 700; line-height: 1.35; }
+.label small { display: block; color: #546173; font-size: 11.5px; font-weight: 500; line-height: 1.55; }
 .go { flex: none; padding: 5px 11px; border-radius: 20px; background: var(--gold); color: var(--navy-deep); font-size: 12px; font-weight: 700; white-space: nowrap; }
 
 .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 14px; }
 .share {
   display: flex; align-items: center; justify-content: center; gap: 7px;
   min-height: 48px; padding: 8px 10px; border: 1.5px solid var(--gold); border-radius: 26px;
-  background: rgba(8,19,36,.8); color: var(--gold); font: 700 14px Tajawal, Tahoma, Arial, sans-serif;
+  background: rgba(8,19,36,.8); color: var(--gold); font: 600 13px 'Alexandria', 'Cairo', system-ui, sans-serif;
   text-decoration: none; cursor: pointer; transition: background .18s, color .18s, transform .15s;
 }
 .share:active { transform: scale(.985); }
@@ -190,7 +189,7 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
 .field input, .field textarea {
   width: 100%; padding: 11px 12px; border-radius: 12px;
   border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06);
-  color: #fff; font: 500 14.5px Tajawal, Tahoma, Arial, sans-serif;
+  color: #fff; font: 500 14.5px 'Alexandria', 'Cairo', system-ui, sans-serif;
 }
 .field textarea { resize: vertical; min-height: 74px; }
 .hp { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
@@ -203,7 +202,7 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
 .modal-actions { display: flex; gap: 10px; margin-top: 14px; }
 .btn-primary, .btn-secondary {
   flex: 1; min-height: 46px; padding: 10px 14px; border-radius: 12px;
-  font: 700 14.5px Tajawal, Tahoma, Arial, sans-serif; cursor: pointer; transition: .15s;
+  font: 700 14.5px 'Alexandria', 'Cairo', system-ui, sans-serif; cursor: pointer; transition: .15s;
 }
 .btn-primary { border: 0; background: var(--gold); color: var(--navy-deep); }
 .btn-primary:disabled { opacity: .55; cursor: not-allowed; }
@@ -212,8 +211,9 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
 
 .pass-wrap { text-align: center; }
 .pass-img {
-  width: 100%; max-width: 340px; height: auto; border-radius: 16px;
-  border: 1px solid var(--card-border); margin: 10px auto 10px; display: block;
+  width: 100%; max-width: 410px; height: auto; border-radius: 16px;
+  border: 1px solid var(--card-border); box-shadow: 0 14px 36px rgba(0,0,0,.5);
+  margin: 10px auto 10px; display: block;
 }
 .pass-note { font-size: 13.5px; color: var(--text); line-height: 1.7; margin-bottom: 8px; }
 .save-hint { font-size: 12px; color: var(--soft); line-height: 1.6; margin-top: 10px; }
@@ -245,10 +245,10 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
   </div>
   <h1>نادي الشيخ الطاهر سرايش</h1>
   <p class="intro">منارة علم وفكر في رحاب <span>كلية العلوم الإنسانية والاجتماعية</span> <span>بجامعة المسيلة</span></p>
-  <a class="place" id="place-link" href="https://maps.google.com/?q=Universit%C3%A9+Mohamed+Boudiaf+M%27Sila" target="_blank" rel="noopener">
+  <p class="place">
     <svg class="ico" viewBox="0 0 384 512" aria-hidden="true"><path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"/></svg>
     <span id="place-text">جامعة محمد بوضياف - المسيلة</span>
-  </a>
+  </p>
 
   <!-- النبض الحيّ للنادي -->
   <a class="pulse" id="pulse-bar" href="#join" hidden>
@@ -331,11 +331,11 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
   <form id="step-2" hidden>
     <div class="field">
       <label for="f-name">الاسم واللقب</label>
-      <input id="f-name" type="text" required maxlength="80" placeholder="مثال: أحمد بن علي" autocomplete="name">
+      <input id="f-name" type="text" required maxlength="80" autocomplete="name">
     </div>
     <div class="field">
       <label for="f-spec">التخصص والمستوى الدراسي</label>
-      <input id="f-spec" type="text" required maxlength="100" placeholder="مثال: إعلام واتصال — ليسانس 2">
+      <input id="f-spec" type="text" required maxlength="100" placeholder="مثال: العلوم الإسلامية — ليسانس 2">
     </div>
     <div class="field">
       <label for="f-contact">رقم الهاتف أو حساب التواصل</label>
@@ -358,7 +358,7 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
   <section id="step-3" class="pass-wrap" hidden>
     <span class="demo-pill" id="demo-pill" hidden>وضع تجريبي — لم يُحفظ الطلب فعليًا</span>
     <p class="pass-note">تم استلام طلبك بنجاح! احتفظ ببطاقة طلب الانضمام لإبرازها عند اللقاء الترحيبي.</p>
-    <canvas id="pass-canvas" width="900" height="540" hidden></canvas>
+    <canvas id="pass-canvas" width="1200" height="740" hidden></canvas>
     <img id="pass-img" class="pass-img" alt="بطاقة طلب الانضمام">
     <div class="modal-actions">
       <button class="btn-primary" id="download-pass" type="button">حفظ / مشاركة البطاقة</button>
@@ -381,26 +381,44 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
     toastEl._t = setTimeout(() => toastEl.classList.remove("show"), ms);
   }
 
-  // 1. اكتشاف مصدر الزيارة وإعادة ترتيب البطاقات بذكاء
-  const params = new URLSearchParams(location.search);
-  const ref = (document.referrer || "").toLowerCase();
-  let source = (params.get("src") || "").toLowerCase();
-  if (!source) {
-    if (ref.includes("facebook") || ref.includes("fb.")) source = "fb";
-    else if (ref.includes("instagram")) source = "ig";
-    else if (ref.includes("tiktok")) source = "tt";
-    else source = "direct";
-  }
-  const nav = $("social-nav");
-  if (source === "fb" || source === "ig" || source === "tt") {
-    const visited = nav.querySelector('[data-platform="' + source + '"]');
-    if (visited) nav.appendChild(visited);
-  }
-
-  // 2. الروابط العميقة (Deep Links) لفتح التطبيقات مباشرةً مع Fallback آمن للويب + رسالة الترحيب (ISS-002)
+  // 1. اكتشاف مصدر الزيارة وإعادة ترتيب البطاقات بذكاء (يدعم src, utm_source, fbclid, referrer, و User-Agent للتطبيقات)
   const ua = (navigator.userAgent || "").toLowerCase();
   const isAndroid = ua.includes("android");
   const isIOS = /iphone|ipad|ipod/.test(ua);
+
+  function detectSource() {
+    const p = new URLSearchParams(location.search);
+    const raw = (p.get("src") || p.get("utm_source") || "").toLowerCase().trim();
+    if (["fb", "facebook", "fb_page", "meta"].includes(raw)) return "fb";
+    if (["ig", "insta", "instagram"].includes(raw)) return "ig";
+    if (["tt", "tiktok"].includes(raw)) return "tt";
+    if (p.has("fbclid")) return "fb";
+    if (raw) return raw;
+
+    const ref = (document.referrer || "").toLowerCase();
+    if (ref.includes("instagram.com")) return "ig";
+    if (ref.includes("facebook.com") || ref.includes("fb.com") || ref.includes("fb.me") || ref.includes("fb.watch") || ref.includes("lm.facebook") || ref.includes("m.facebook")) return "fb";
+    if (ref.includes("tiktok.com") || ref.includes("vm.tiktok")) return "tt";
+
+    // كشف المتصفحات الداخلية للتطبيقات حتى لو حُذف referrer
+    if (ua.includes("instagram")) return "ig";
+    if (ua.includes("fban") || ua.includes("fbav") || ua.includes("fb_iab") || ua.includes("fbios") || ua.includes("fb4a")) return "fb";
+    if (ua.includes("musical_ly") || ua.includes("bytedance") || ua.includes("tiktok")) return "tt";
+
+    return "direct";
+  }
+
+  const source = detectSource();
+  const nav = $("social-nav");
+  if (source === "fb" || source === "ig" || source === "tt") {
+    const visited = nav.querySelector('[data-platform="' + source + '"]');
+    if (visited) {
+      visited.style.order = "99";
+      nav.appendChild(visited);
+    }
+  }
+
+  // 2. الروابط العميقة (Deep Links) لفتح التطبيقات مباشرةً مع Fallback آمن للويب + رسالة الترحيب (ISS-002)
   const deepLinks = {
     fb: {
       web: "https://www.facebook.com/tahrsraych.club",
@@ -496,10 +514,8 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
       return;
     }
 
-    const safeLocation = safeHref(appConfig.locationUrl, false);
     const safeIdeas = safeHref(appConfig.ideasFormUrl, false);
     if (appConfig.locationLabel) $("place-text").textContent = appConfig.locationLabel;
-    if (safeLocation) $("place-link").href = safeLocation;
     if (safeIdeas) $("ideas-link").href = safeIdeas;
 
     // التحقق من جاهزية مسار الانضمام ومنع تسرب الوضع التجريبي الصامت (ISS-001)
@@ -701,7 +717,7 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
         localStorage.setItem(lastSubmitKey, String(Date.now()));
       } catch (_) {}
 
-      await renderJoinPass(payload.fullName, payload.specialty, payload.committee, requestId);
+      await renderJoinPass(payload.fullName, payload.specialty, payload.committee, requestId, joinReadyMode === "demo");
       // تفريغ النموذج وإعادة ضبط اختيار اللجنة بعد نجاح الإرسال (ISS-012)
       $("step-2").reset();
       selectedCommittee = "";
@@ -718,66 +734,442 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
     }
   });
 
-  // رسم بطاقة التأكيد بعد تحميل الخط وعرضها كصورة <img> قابلة للحفظ في كل المتصفحات (ISS-004)
-  async function renderJoinPass(name, spec, committee, reqId) {
-    if (document.fonts && document.fonts.ready) {
-      try { await document.fonts.ready; } catch (_) {}
+  // مساعدات رسم بطاقة الطلب بالهوية البصرية الرسمية (@tahrsraych_club) مع شعار النادي
+  function drawRoundRect(ctx, x, y, w, h, r) {
+    const rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+
+  function drawOctagramPattern(ctx, x0, y0, width, height, strokeStyle) {
+    const step = 76;
+    ctx.save();
+    ctx.strokeStyle = strokeStyle;
+    ctx.lineWidth = 1.1;
+    for (let y = y0 - step; y < y0 + height + step; y += step) {
+      for (let x = x0 - step; x < x0 + width + step; x += step) {
+        const cx = x + step / 2;
+        const cy = y + step / 2;
+        const r = 17;
+        ctx.strokeRect(cx - r, cy - r, r * 2, r * 2);
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - r * 1.414);
+        ctx.lineTo(cx + r * 1.414, cy);
+        ctx.lineTo(cx, cy + r * 1.414);
+        ctx.lineTo(cx - r * 1.414, cy);
+        ctx.closePath();
+        ctx.stroke();
+      }
     }
+    ctx.restore();
+  }
+
+  function loadClubLogo() {
+    const domImg = document.querySelector(".logo");
+    if (domImg && domImg.complete && domImg.naturalWidth > 0) {
+      return Promise.resolve(domImg);
+    }
+    return new Promise(resolve => {
+      const img = new Image();
+      const timer = setTimeout(() => resolve(null), 2500);
+      img.onload = () => { clearTimeout(timer); resolve(img); };
+      img.onerror = () => { clearTimeout(timer); resolve(null); };
+      img.src = "logo.jpg";
+    });
+  }
+
+  function fitFont(ctx, text, maxW, startSize, minSize, weight) {
+    let size = startSize;
+    while (size > minSize) {
+      ctx.font = weight + " " + size + "px 'Alexandria', 'Cairo', sans-serif";
+      if (ctx.measureText(text).width <= maxW) break;
+      size -= 1;
+    }
+    ctx.font = weight + " " + size + "px 'Alexandria', 'Cairo', sans-serif";
+  }
+
+  function drawCircleSocialIcon(ctx, cx, cy, r, type) {
+    ctx.save();
+    ctx.fillStyle = "#FAF7F0";
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#061B38";
+    ctx.translate(cx, cy);
+    const paths = {
+      fb: { w: 320, h: 512, d: "M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z" },
+      ig: { w: 448, h: 512, d: "M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z" },
+      tt: { w: 448, h: 512, d: "M448 209.9a210.1 210.1 0 0 1 -122.8-39.3V349.4A162.6 162.6 0 1 1 185 188.3V278.2a74.6 74.6 0 1 0 52.2 71.2V0l88 0a121.2 121.2 0 0 0 1.9 22.2h0A122.2 122.2 0 0 0 381 102.4a121.4 121.4 0 0 0 67 20.1z" }
+    };
+    const item = paths[type];
+    if (item && typeof Path2D !== "undefined") {
+      const s = (r * 1.12) / item.h;
+      ctx.scale(s, s);
+      ctx.translate(-item.w / 2, -item.h / 2);
+      ctx.fill(new Path2D(item.d));
+    } else if (type === "fb") {
+      ctx.font = "800 17px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("f", 0.5, 1);
+    } else if (type === "ig") {
+      ctx.strokeStyle = "#061B38";
+      ctx.lineWidth = 2;
+      drawRoundRect(ctx, -6.5, -6.5, 13, 13, 3.5);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, 0, 3, 0, Math.PI * 2);
+      ctx.stroke();
+    } else if (type === "tt") {
+      ctx.font = "800 15px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("t", 0, 1);
+    }
+    ctx.restore();
+  }
+
+  async function renderJoinPass(name, spec, committee, reqId, isDemo) {
+    // ضمان تحميل الخط الحديث قبل الرسم على البطاقة + انتظار شعار النادي
+    const waitFonts = async () => {
+      if (!document.fonts) return;
+      await Promise.all([
+        document.fonts.load("800 36px Alexandria"),
+        document.fonts.load("700 24px Alexandria"),
+        document.fonts.load("600 18px Alexandria"),
+        document.fonts.load("500 18px Alexandria"),
+        document.fonts.ready
+      ]);
+    };
+    const [_, logoImg] = await Promise.all([
+      Promise.race([waitFonts().catch(() => {}), new Promise(r => setTimeout(r, 2500))]),
+      loadClubLogo()
+    ]);
 
     const canvas = $("pass-canvas");
     const ctx = canvas.getContext("2d");
-    const w = canvas.width, h = canvas.height;
+    const W = canvas.width;   // 1200
+    const H = canvas.height;  // 740
+    const FOOTER_H = 82;
+    const BODY_H = H - FOOTER_H; // 658
 
-    const grad = ctx.createLinearGradient(0, 0, w, h);
-    grad.addColorStop(0, "#0B2C58");
-    grad.addColorStop(1, "#061529");
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, w, h);
+    // 1. الخلفية العاجية الدافئة للجانب الأيمن (#F8F5EE) + نقش النجمة الثمانية الخفيف
+    const ivoryGrad = ctx.createRadialGradient(990, 290, 40, 990, 330, 460);
+    ivoryGrad.addColorStop(0, "#FFFFFF");
+    ivoryGrad.addColorStop(1, "#F3EDE0");
+    ctx.fillStyle = ivoryGrad;
+    ctx.fillRect(0, 0, W, BODY_H);
+    drawOctagramPattern(ctx, 700, 0, 500, BODY_H, "rgba(201, 154, 59, 0.11)");
 
-    ctx.strokeStyle = "#C99A3B";
-    ctx.lineWidth = 6;
-    ctx.strokeRect(22, 22, w - 44, h - 44);
-    ctx.lineWidth = 1.5;
-    ctx.strokeRect(36, 36, w - 72, h - 72);
+    // 2. الجانب الأيسر الكحلي الملكي (#0B2C58 -> #061830) بقصّ منحنٍ على شكل S مطابق للهوية البصرية
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(768, 0);
+    ctx.bezierCurveTo(682, BODY_H * 0.28, 822, BODY_H * 0.66, 748, BODY_H);
+    ctx.lineTo(0, BODY_H);
+    ctx.closePath();
+    ctx.clip();
 
+    const navyGrad = ctx.createLinearGradient(0, 0, 760, BODY_H);
+    navyGrad.addColorStop(0, "#0E366B");
+    navyGrad.addColorStop(0.52, "#0B2C58");
+    navyGrad.addColorStop(1, "#061932");
+    ctx.fillStyle = navyGrad;
+    ctx.fillRect(0, 0, 860, BODY_H);
+
+    // إضاءة ياقوتية خافتة في خلفية النص لإضافة عمق أنيق
+    const glow = ctx.createRadialGradient(480, 240, 20, 480, 240, 380);
+    glow.addColorStop(0, "rgba(38, 102, 178, 0.28)");
+    glow.addColorStop(1, "rgba(6, 25, 50, 0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, 860, BODY_H);
+
+    // نقش النجمة الثمانية الخفيف على الكحلي الملكي
+    drawOctagramPattern(ctx, 0, 0, 860, BODY_H, "rgba(214, 178, 104, 0.085)");
+
+    // خط ذهبي رفيع موازٍ للمنحنى داخل الجانب الكحلي
+    ctx.strokeStyle = "rgba(234, 208, 151, 0.26)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(744, 0);
+    ctx.bezierCurveTo(658, BODY_H * 0.28, 798, BODY_H * 0.66, 724, BODY_H);
+    ctx.stroke();
+
+    // ذرّات إضاءة ذهبية ناعمة وقليلة بالقرب من المنحنى
+    const motes = [
+      [705, 130, 3.2, 0.5], [685, 225, 2.1, 0.35], [730, 360, 2.6, 0.45],
+      [718, 520, 3.4, 0.4], [670, 595, 2.0, 0.3], [70, 95, 2.5, 0.28]
+    ];
+    motes.forEach(([mx, my, mr, ma]) => {
+      ctx.fillStyle = "rgba(238, 212, 146, " + ma + ")";
+      ctx.beginPath();
+      ctx.arc(mx, my, mr, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.restore();
+
+    // 3. الشريط الذهبي المعدني المنحني الفاصل (S-Curve Ribbon)
+    ctx.save();
+    ctx.shadowColor = "rgba(6, 25, 50, 0.28)";
+    ctx.shadowBlur = 16;
+    ctx.shadowOffsetX = 6;
+    const ribbonGrad = ctx.createLinearGradient(700, 0, 790, BODY_H);
+    ribbonGrad.addColorStop(0, "#A97B23");
+    ribbonGrad.addColorStop(0.26, "#EBD08E");
+    ribbonGrad.addColorStop(0.55, "#C99A3B");
+    ribbonGrad.addColorStop(0.8, "#F2DC9F");
+    ribbonGrad.addColorStop(1, "#A67721");
+    ctx.beginPath();
+    ctx.moveTo(758, 0);
+    ctx.bezierCurveTo(672, BODY_H * 0.28, 812, BODY_H * 0.66, 738, BODY_H);
+    ctx.lineTo(766, BODY_H);
+    ctx.bezierCurveTo(840, BODY_H * 0.66, 700, BODY_H * 0.28, 786, 0);
+    ctx.closePath();
+    ctx.fillStyle = ribbonGrad;
+    ctx.fill();
+    ctx.restore();
+
+    // 4. الجانب الأيمن العاجي: شعار النادي الرسمي داخل إطار ذهبي متقن + الهوية الثابتة
+    const rcX = 994;
+    const logoSize = 272;
+    const lx = rcX - logoSize / 2;
+    const ly = 112;
+
+    // هالة ناعمة خلف إطار الشعار
+    ctx.save();
+    ctx.shadowColor = "rgba(11, 44, 88, 0.14)";
+    ctx.shadowBlur = 24;
+    ctx.shadowOffsetY = 8;
+    ctx.fillStyle = "#FAF7F0";
+    drawRoundRect(ctx, lx - 10, ly - 10, logoSize + 20, logoSize + 20, 32);
+    ctx.fill();
+    ctx.restore();
+
+    // إطار ذهبي مزدوج أنيق حول الشعار
+    const frameGrad = ctx.createLinearGradient(lx, ly, lx + logoSize, ly + logoSize);
+    frameGrad.addColorStop(0, "#C99A3B");
+    frameGrad.addColorStop(0.5, "#EAD097");
+    frameGrad.addColorStop(1, "#A97B23");
+    ctx.strokeStyle = frameGrad;
+    ctx.lineWidth = 3.5;
+    drawRoundRect(ctx, lx - 10, ly - 10, logoSize + 20, logoSize + 20, 32);
+    ctx.stroke();
+
+    // رسم شعار النادي (logo.jpg) مع حفظ النسبة ودمج الخلفية بنعومة
+    if (logoImg) {
+      ctx.save();
+      drawRoundRect(ctx, lx, ly, logoSize, logoSize, 24);
+      ctx.clip();
+      ctx.fillStyle = "#FAF7F0";
+      ctx.fillRect(lx, ly, logoSize, logoSize);
+      const iw = logoImg.naturalWidth || logoImg.width;
+      const ih = logoImg.naturalHeight || logoImg.height;
+      const scale = Math.min(logoSize / iw, logoSize / ih);
+      const dw = iw * scale;
+      const dh = ih * scale;
+      ctx.drawImage(logoImg, lx + (logoSize - dw) / 2, ly + (logoSize - dh) / 2, dw, dh);
+      ctx.restore();
+    } else {
+      ctx.fillStyle = "#0B2C58";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = "800 40px 'Alexandria', 'Cairo', sans-serif";
+      ctx.fillText("1985", rcX, ly + logoSize / 2);
+    }
+
+    // اسم النادي والكلية تحت الشعار
     ctx.direction = "rtl";
     ctx.textAlign = "center";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = "#0B2C58";
+    ctx.font = "800 24px 'Alexandria', 'Cairo', sans-serif";
+    ctx.fillText("نادي الشيخ الطاهر سرايش", rcX, 456, 360);
 
-    ctx.fillStyle = "#e6c889";
-    ctx.font = "700 28px Tajawal, Arial, sans-serif";
-    ctx.fillText("نادي الشيخ الطاهر سرايش", w / 2, 108);
+    ctx.fillStyle = "#3E526C";
+    ctx.font = "600 16.5px 'Alexandria', 'Cairo', sans-serif";
+    ctx.fillText("كلية العلوم الإنسانية والاجتماعية", rcX, 492, 360);
 
-    ctx.fillStyle = "#c2cddb";
-    ctx.font = "500 20px Tajawal, Arial, sans-serif";
-    ctx.fillText("جامعة محمد بوضياف - المسيلة", w / 2, 146);
-
+    // فاصل ذهبي دقيق يتوسطه معين صغير
+    ctx.strokeStyle = "#C99A3B";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(rcX - 96, 522);
+    ctx.lineTo(rcX - 14, 522);
+    ctx.moveTo(rcX + 14, 522);
+    ctx.lineTo(rcX + 96, 522);
+    ctx.stroke();
+    ctx.save();
+    ctx.translate(rcX, 522);
+    ctx.rotate(Math.PI / 4);
     ctx.fillStyle = "#C99A3B";
-    ctx.fillRect(w / 2 - 120, 176, 240, 2);
+    ctx.fillRect(-5, -5, 10, 10);
+    ctx.restore();
 
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "800 36px Tajawal, Arial, sans-serif";
-    ctx.fillText("بطاقة طلب انضمام", w / 2, 236);
+    // شارة سنة التأسيس المستمدة من الشعار الرسمي
+    ctx.fillStyle = "#0B2C58";
+    drawRoundRect(ctx, rcX - 88, 548, 176, 40, 20);
+    ctx.fill();
+    ctx.fillStyle = "#EAD097";
+    ctx.font = "700 16px 'Alexandria', 'Cairo', sans-serif";
+    ctx.fillText("تأسّس سنة 1985", rcX, 574);
 
-    ctx.fillStyle = "#ead097";
-    ctx.font = "800 32px Tajawal, Arial, sans-serif";
-    ctx.fillText(name, w / 2, 310, w - 120);
+    // 5. الجانب الأيسر الكحلي: بيانات بطاقة طلب الانضمام
+    const rx = 656; // حافة المحاذاة اليمنى داخل المساحة الكحلية
+    const maxTextW = 580;
 
-    ctx.fillStyle = "#dce3ec";
-    ctx.font = "500 23px Tajawal, Arial, sans-serif";
-    ctx.fillText(spec, w / 2, 358, w - 120);
-    ctx.fillText("اللجنة: " + committee, w / 2, 404, w - 120);
+    // شارة صغيرة علوية + وسم تجريبي عند اللزوم
+    ctx.direction = "rtl";
+    ctx.textAlign = "right";
+    ctx.fillStyle = "rgba(201, 154, 59, 0.16)";
+    ctx.strokeStyle = "rgba(234, 208, 151, 0.6)";
+    ctx.lineWidth = 1.5;
+    drawRoundRect(ctx, rx - 210, 56, 210, 38, 19);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "#EAD097";
+    ctx.font = "700 15px 'Alexandria', 'Cairo', sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("بوابة الانخراط الرقمية", rx - 105, 81);
 
-    ctx.fillStyle = "#d6b268";
-    ctx.font = "700 24px Tajawal, Arial, sans-serif";
-    ctx.fillText("رقم الطلب: \u2066" + reqId + "\u2069", w / 2, 466);
+    if (isDemo) {
+      ctx.fillStyle = "rgba(255, 180, 100, 0.2)";
+      ctx.strokeStyle = "rgba(255, 200, 130, 0.8)";
+      drawRoundRect(ctx, 52, 56, 156, 38, 19);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#FFD9AA";
+      ctx.font = "700 14.5px 'Alexandria', 'Cairo', sans-serif";
+      ctx.fillText("نسخة تجريبية", 130, 81);
+    }
 
-    const dataUrl = canvas.toDataURL("image/png");
-    $("pass-img").src = dataUrl;
+    // العنوان الرئيسي
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#FAF7F0";
+    ctx.font = "800 44px 'Alexandria', 'Cairo', sans-serif";
+    ctx.fillText("بطاقة طلب انضمام", rx, 158, maxTextW);
 
-    passBlob = await new Promise(resolve => {
-      if (canvas.toBlob) canvas.toBlob(b => resolve(b), "image/png");
-      else resolve(null);
-    });
+    // خط ذهبي بارز أسفل العنوان
+    const ulGrad = ctx.createLinearGradient(rx - 190, 0, rx, 0);
+    ulGrad.addColorStop(0, "rgba(201,154,59,0)");
+    ulGrad.addColorStop(1, "#E5C479");
+    ctx.fillStyle = ulGrad;
+    ctx.fillRect(rx - 190, 180, 190, 3.5);
+
+    // الاسم واللقب
+    ctx.fillStyle = "#D6B268";
+    ctx.font = "600 16px 'Alexandria', 'Cairo', sans-serif";
+    ctx.fillText("الاسم واللقب", rx, 232);
+    ctx.fillStyle = "#FFFFFF";
+    fitFont(ctx, name, maxTextW, 38, 24, "800");
+    ctx.fillText(name, rx, 279, maxTextW);
+
+    // فاصل خافت
+    ctx.fillStyle = "rgba(214, 178, 104, 0.22)";
+    ctx.fillRect(rx - maxTextW, 308, maxTextW, 1.5);
+
+    // التخصص والمستوى الدراسي
+    ctx.fillStyle = "#D6B268";
+    ctx.font = "600 16px 'Alexandria', 'Cairo', sans-serif";
+    ctx.fillText("التخصص والمستوى الدراسي", rx, 349);
+    ctx.fillStyle = "#EBF0F6";
+    fitFont(ctx, spec, maxTextW, 24, 17, "700");
+    ctx.fillText(spec, rx, 387, maxTextW);
+
+    // اللجنة المختارة
+    ctx.fillStyle = "#D6B268";
+    ctx.font = "600 16px 'Alexandria', 'Cairo', sans-serif";
+    ctx.fillText("اللجنة المختارة", rx, 443);
+    ctx.fillStyle = "#EBF0F6";
+    fitFont(ctx, committee, maxTextW, 24, 17, "700");
+    ctx.fillText(committee, rx, 481, maxTextW);
+
+    // كبسولة رقم الطلب الرسمية
+    const pillW = 354;
+    const pillH = 62;
+    const pillX = rx - pillW;
+    const pillY = 532;
+    ctx.fillStyle = "rgba(6, 25, 50, 0.85)";
+    ctx.strokeStyle = "#C99A3B";
+    ctx.lineWidth = 2;
+    drawRoundRect(ctx, pillX, pillY, pillW, pillH, 16);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "#D6B268";
+    ctx.font = "700 16px 'Alexandria', 'Cairo', sans-serif";
+    ctx.textAlign = "right";
+    ctx.fillText("رقم الطلب", pillX + pillW - 22, pillY + 38);
+
+    // خط عمودي فاصل داخل الكبسولة
+    ctx.fillStyle = "rgba(201, 154, 59, 0.45)";
+    ctx.fillRect(pillX + pillW - 122, pillY + 14, 1.5, pillH - 28);
+
+    ctx.direction = "ltr";
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "800 24px 'Alexandria', 'Cairo', sans-serif";
+    ctx.fillText(reqId, pillX + (pillW - 122) / 2, pillY + 40, 210);
+
+    // عبارة إرشادية هادئة على يسار الكبسولة
+    ctx.direction = "rtl";
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#C2CDDB";
+    ctx.font = "500 15px 'Alexandria', 'Cairo', sans-serif";
+    ctx.fillText("يُبرز عند اللقاء الترحيبي", 56, pillY + 37, 226);
+
+    // 6. شريط التذييل الرسمي السفلي (#061B38) بخط ذهبي علوي حاد
+    ctx.fillStyle = "#061B38";
+    ctx.fillRect(0, BODY_H, W, FOOTER_H);
+
+    const ruleGrad = ctx.createLinearGradient(0, 0, W, 0);
+    ruleGrad.addColorStop(0, "#A97B23");
+    ruleGrad.addColorStop(0.5, "#EBD08E");
+    ruleGrad.addColorStop(1, "#C99A3B");
+    ctx.fillStyle = ruleGrad;
+    ctx.fillRect(0, BODY_H, W, 4);
+
+    // يمين التذييل: الجامعة
+    ctx.direction = "rtl";
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#FAF7F0";
+    ctx.font = "700 22px 'Alexandria', 'Cairo', sans-serif";
+    ctx.fillText("جامعة محمد بوضياف - المسيلة", W - 52, BODY_H + 50);
+
+    // يسار التذييل: أيقونات المنصات + معرف الحساب @tahrsraych.club
+    const iconY = BODY_H + 43;
+    drawCircleSocialIcon(ctx, 68, iconY, 15, "fb");
+    drawCircleSocialIcon(ctx, 108, iconY, 15, "ig");
+    drawCircleSocialIcon(ctx, 148, iconY, 15, "tt");
+
+    ctx.direction = "ltr";
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#EAD097";
+    ctx.font = "700 21px 'Alexandria', 'Cairo', sans-serif";
+    ctx.fillText("\u2066@tahrsraych.club\u2069", 180, BODY_H + 50);
+
+    try {
+      const dataUrl = canvas.toDataURL("image/png");
+      $("pass-img").src = dataUrl;
+      $("pass-img").hidden = false;
+      canvas.hidden = true;
+      passBlob = await new Promise(resolve => {
+        if (canvas.toBlob) canvas.toBlob(b => resolve(b), "image/png");
+        else resolve(null);
+      });
+    } catch (_) {
+      // في حال فتح الملف محليًا (file://) وتقييد تصدير Canvas بسبب الشعار
+      passBlob = null;
+      $("pass-img").hidden = true;
+      canvas.className = "pass-img";
+      canvas.hidden = false;
+    }
   }
 
   $("download-pass").onclick = async function () {
@@ -802,9 +1194,12 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
       link.href = url;
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
-    } else {
+    } else if ($("pass-img").src) {
       link.href = $("pass-img").src;
       link.click();
+    } else {
+      showToast("يرجى تجربة حفظ البطاقة بعد رفع الموقع على GitHub Pages");
+      return;
     }
     showToast("تم تجهيز البطاقة — يمكنك أيضًا حفظها بالضغط المطوّل عليها ✓");
   };
