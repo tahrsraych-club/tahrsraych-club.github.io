@@ -11,7 +11,7 @@
 <meta property="og:title" content="نادي الشيخ الطاهر سرايش | البوابة الرقمية">
 <meta property="og:description" content="منارة علم وفكر في رحاب كلية العلوم الإنسانية والاجتماعية بجامعة المسيلة">
 <meta property="og:url" content="https://tahrsraych-club.github.io/">
-<!-- عند تجهيز بطاقة معاينة عرضية og-card.jpg بمقاس 1200x630 حدّث السطرين أدناه إلى og-card.jpg و summary_large_image -->
+<!-- البوابة الرقمية v1.1.1 | عند تجهيز بطاقة معاينة عرضية og-card.jpg بمقاس 1200x630 حدّث السطرين أدناه إلى og-card.jpg و summary_large_image -->
 <meta property="og:image" content="https://tahrsraych-club.github.io/logo.jpg">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/jpeg" href="logo.jpg">
@@ -245,7 +245,7 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
   </div>
   <h1>نادي الشيخ الطاهر سرايش</h1>
   <p class="intro">منارة علم وفكر في رحاب <span>كلية العلوم الإنسانية والاجتماعية</span> <span>بجامعة المسيلة</span></p>
-  <a class="place" id="place-link" href="https://maps.google.com/?q=Université+Mohamed+Boudiaf+M'Sila" target="_blank" rel="noopener">
+  <a class="place" id="place-link" href="https://maps.google.com/?q=Universit%C3%A9+Mohamed+Boudiaf+M%27Sila" target="_blank" rel="noopener">
     <svg class="ico" viewBox="0 0 384 512" aria-hidden="true"><path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"/></svg>
     <span id="place-text">جامعة محمد بوضياف - المسيلة</span>
   </a>
@@ -397,10 +397,50 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
     if (visited) nav.appendChild(visited);
   }
 
-  // 2. رسالة الترحيب عند العودة من المنصات
+  // 2. الروابط العميقة (Deep Links) لفتح التطبيقات مباشرةً مع Fallback آمن للويب + رسالة الترحيب (ISS-002)
+  const ua = (navigator.userAgent || "").toLowerCase();
+  const isAndroid = ua.includes("android");
+  const isIOS = /iphone|ipad|ipod/.test(ua);
+  const deepLinks = {
+    fb: {
+      web: "https://www.facebook.com/tahrsraych.club",
+      androidIntent: "intent://www.facebook.com/tahrsraych.club#Intent;scheme=https;package=com.facebook.katana;S.browser_fallback_url=https%3A%2F%2Fwww.facebook.com%2Ftahrsraych.club;end"
+    },
+    ig: {
+      web: "https://www.instagram.com/tahrsraych.club",
+      androidIntent: "intent://www.instagram.com/tahrsraych.club/#Intent;scheme=https;package=com.instagram.android;S.browser_fallback_url=https%3A%2F%2Fwww.instagram.com%2Ftahrsraych.club;end",
+      iosScheme: "instagram://user?username=tahrsraych.club"
+    },
+    tt: {
+      web: "https://www.tiktok.com/@tahrsraych.club",
+      androidIntent: "intent://www.tiktok.com/@tahrsraych.club#Intent;scheme=https;package=com.zhiliaoapp.musically;S.browser_fallback_url=https%3A%2F%2Fwww.tiktok.com%2F%40tahrsraych.club;end"
+    }
+  };
+
   let left = false;
   document.querySelectorAll(".follow").forEach(a => {
-    a.addEventListener("click", () => { left = true; });
+    a.addEventListener("click", e => {
+      left = true;
+      const platform = a.getAttribute("data-platform");
+      const target = deepLinks[platform];
+      if (!target) return;
+      // تجنّب إعادة فتح نفس التطبيق عند القدوم منه
+      if (source === platform) return;
+
+      if (isAndroid && target.androidIntent) {
+        e.preventDefault();
+        window.location.href = target.androidIntent;
+      } else if (isIOS && target.iosScheme) {
+        e.preventDefault();
+        const started = Date.now();
+        window.location.href = target.iosScheme;
+        setTimeout(() => {
+          if (!document.hidden && Date.now() - started < 2000) {
+            window.location.href = target.web;
+          }
+        }, 1200);
+      }
+    });
   });
   function welcomeBack() {
     if (!left || document.hidden) return;
@@ -433,6 +473,20 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
   let joinReadyMode = "off"; // "script" | "fallback" | "demo" | "off"
   let passBlob = null;
 
+  // فحص أمان البروتوكول للروابط القادمة من config.json (ISS-011)
+  function safeHref(url, allowHash) {
+    if (typeof url !== "string") return "";
+    const trimmed = url.trim();
+    if (!trimmed) return "";
+    if (allowHash && trimmed.startsWith("#")) return trimmed;
+    try {
+      const parsed = new URL(trimmed);
+      return parsed.protocol === "https:" ? parsed.href : "";
+    } catch (_) {
+      return "";
+    }
+  }
+
   async function initConfig() {
     try {
       const res = await fetch("config.json?v=" + Date.now(), { cache: "no-store" });
@@ -442,17 +496,21 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
       return;
     }
 
+    const safeLocation = safeHref(appConfig.locationUrl, false);
+    const safeIdeas = safeHref(appConfig.ideasFormUrl, false);
     if (appConfig.locationLabel) $("place-text").textContent = appConfig.locationLabel;
-    if (appConfig.locationUrl) $("place-link").href = appConfig.locationUrl;
-    if (appConfig.ideasFormUrl) $("ideas-link").href = appConfig.ideasFormUrl;
+    if (safeLocation) $("place-link").href = safeLocation;
+    if (safeIdeas) $("ideas-link").href = safeIdeas;
 
     // التحقق من جاهزية مسار الانضمام ومنع تسرب الوضع التجريبي الصامت (ISS-001)
     const join = appConfig.join;
     if (join && join.enabled) {
       const notExpired = !join.closeDate || (new Date(join.closeDate).getTime() - Date.now() > 0);
       if (notExpired) {
-        const hasScript = Boolean(join.scriptUrl && !join.scriptUrl.includes("PUT_YOUR"));
-        const hasFallback = Boolean(join.fallbackFormUrl && join.fallbackFormUrl.trim());
+        const safeScriptUrl = safeHref(join.scriptUrl, false);
+        const safeFallbackUrl = safeHref(join.fallbackFormUrl, false);
+        const hasScript = Boolean(safeScriptUrl && !join.scriptUrl.includes("PUT_YOUR"));
+        const hasFallback = Boolean(safeFallbackUrl);
         const isDemo = join.demoMode === true;
 
         if (hasScript) joinReadyMode = "script";
@@ -466,7 +524,12 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
           if (join.closeDate && join.showCountdown) {
             const diff = new Date(join.closeDate).getTime() - Date.now();
             const days = Math.max(1, Math.ceil(diff / 86400000));
-            $("join-countdown").textContent = days === 1 ? "آخر يوم" : "متبقي " + days + " أيام";
+            let badgeText = "";
+            if (days === 1) badgeText = "آخر يوم";
+            else if (days === 2) badgeText = "متبقي يومان";
+            else if (days <= 10) badgeText = "متبقي " + days + " أيام";
+            else badgeText = "متبقي " + days + " يومًا";
+            $("join-countdown").textContent = badgeText;
             $("join-countdown").hidden = false;
           }
           if (join.title) $("join-title").textContent = join.title;
@@ -500,7 +563,7 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
 
     // النبض الحيّ
     if (appConfig.pulse && appConfig.pulse.enabled && appConfig.pulse.text) {
-      const link = appConfig.pulse.link || "#";
+      const link = safeHref(appConfig.pulse.link, true) || "#";
       if (link === "#join" && joinReadyMode === "off") return;
       $("pulse-text").textContent = appConfig.pulse.text;
       $("pulse-bar").href = link;
@@ -530,7 +593,8 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
   }
   function openJoin() {
     if (joinReadyMode === "fallback") {
-      window.open(appConfig.join.fallbackFormUrl, "_blank", "noopener");
+      const url = safeHref(appConfig.join.fallbackFormUrl, false);
+      if (url) window.open(url, "_blank", "noopener");
       return;
     }
     if (joinReadyMode === "off") return;
@@ -609,12 +673,20 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
       let requestId = "";
       if (joinReadyMode === "script") {
         // يُرسل كـ text/plain تلقائيًا لتفادي CORS Preflight مع Google Apps Script
-        const res = await fetch(appConfig.join.scriptUrl, {
+        const endpoint = safeHref(appConfig.join.scriptUrl, false);
+        if (!endpoint) throw new Error("رابط استقبال الطلبات غير صالح.");
+        const res = await fetch(endpoint, {
           method: "POST",
           body: JSON.stringify(payload)
         });
-        const json = await res.json();
-        if (json.status !== "ok") throw new Error(json.message || "فشل الإرسال");
+        if (!res.ok) throw new Error("تعذّر الاتصال بخادم التسجيل، حاول لاحقًا.");
+        let json = null;
+        try {
+          json = await res.json();
+        } catch (_) {
+          throw new Error("استجابة غير صالحة من الخادم — تحقّق من صلاحيات نشر السكربت (Anyone).");
+        }
+        if (!json || json.status !== "ok") throw new Error((json && json.message) || "فشل الإرسال");
         requestId = json.requestId || ("TS-" + new Date().getFullYear());
         $("demo-pill").hidden = true;
       } else if (joinReadyMode === "demo") {
@@ -630,6 +702,11 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
       } catch (_) {}
 
       await renderJoinPass(payload.fullName, payload.specialty, payload.committee, requestId);
+      // تفريغ النموذج وإعادة ضبط اختيار اللجنة بعد نجاح الإرسال (ISS-012)
+      $("step-2").reset();
+      selectedCommittee = "";
+      $("committee-list").querySelectorAll(".committee-card").forEach(el => el.classList.remove("selected"));
+      $("to-step-2").disabled = true;
       setStep(3);
     } catch (err) {
       msg.textContent = (err && err.message && err.message.length < 90)

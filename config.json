@@ -1,8 +1,9 @@
 {
+  "version": "1.1.1",
   "clubName": "نادي الشيخ الطاهر سرايش",
   "siteUrl": "https://tahrsraych-club.github.io/",
   "locationLabel": "جامعة محمد بوضياف - المسيلة",
-  "locationUrl": "https://maps.google.com/?q=Université+Mohamed+Boudiaf+M'Sila",
+  "locationUrl": "https://maps.google.com/?q=Universit%C3%A9+Mohamed+Boudiaf+M%27Sila",
   "ideasFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLScNxtEz9s2yOxGWyZrpbBA-NBgdT8DqY9E_iy_HCMAT-ySAeA/viewform",
   "pulse": {
     "enabled": true,
@@ -14,7 +15,7 @@
     "demoMode": false,
     "closeDate": "2027-01-15T23:59:59+01:00",
     "showCountdown": true,
-    "scriptUrl": "PUT_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE",
+    "scriptUrl": "https://script.google.com/macros/s/AKfycbzAJwIfWGuj8CkbVFI91fFxYgQ19FE_QJrHIrn5t56D4X2E5iaE7zzbFhMLp5dIP2sj/exec",
     "fallbackFormUrl": "",
     "title": "انضم إلى عائلة النادي",
     "subtitle": "اختر خليتك وأرسل طلبك في دقيقة واحدة",
