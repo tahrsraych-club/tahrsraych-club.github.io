@@ -25,8 +25,8 @@
   --navy-royal: #0B2C58;
   --navy: #0e1e36;
   --navy-deep: #081324;
-  --surface: rgba(255, 255, 255, 0.045);
-  --surface-hover: rgba(255, 255, 255, 0.08);
+  --surface: rgba(255, 255, 255, 0.05);
+  --surface-active: rgba(201, 154, 59, 0.16);
   --gold-brand: #C99A3B;
   --gold: #d6b268;
   --gold-bright: #ead097;
@@ -34,131 +34,198 @@
   --text: #dce3ec;
   --soft: #b8c5d6;
   --danger: #f87171;
-  --danger-bg: rgba(248, 113, 113, 0.12);
+  --danger-bg: rgba(248, 113, 113, 0.13);
   --card-border: rgba(214, 178, 104, 0.28);
   --line: rgba(255, 255, 255, 0.12);
   --font-head: 'Readex Pro', 'IBM Plex Sans Arabic', system-ui, sans-serif;
   --font-body: 'IBM Plex Sans Arabic', system-ui, sans-serif;
 }
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
-  min-height: 100vh; min-height: 100dvh; display: grid; place-items: center;
-  color: #fff; text-align: center; font-family: var(--font-body);
-  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+  min-height: 100vh;
+  min-height: 100svh;
+  color: #fff;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' fill='none' stroke='%23C99A3B' stroke-opacity='.08'%3E%3Cpath d='M24 24h24v24H24z'/%3E%3Cpath d='M36 19l17 17-17 17-17-17z'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' fill='none' stroke='%23C99A3B' stroke-opacity='.07'%3E%3Cpath d='M24 24h24v24H24z'/%3E%3Cpath d='M36 19l17 17-17 17-17-17z'/%3E%3C/svg%3E"),
     radial-gradient(ellipse at 50% 0%, rgba(11, 44, 88, 0.96) 0%, rgba(14, 30, 54, 0.55) 54%, transparent 74%) var(--navy-deep);
 }
-main { width: 100%; max-width: 460px; padding: 24px 16px 22px; }
 svg.ico { width: 1em; height: 1em; fill: currentColor; display: block; flex: none; }
 
-/* الرأس وهالة الشعار */
-.logo-wrap { position: relative; width: clamp(134px, 40vw, 162px); margin: 0 auto 14px; }
+/* ====== الصفحة الرئيسية (مريحة ومتوازنة للهاتف) ====== */
+.portal-view {
+  width: 100%;
+  max-width: 460px;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 20px 16px max(22px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.logo-wrap { position: relative; width: clamp(118px, 34vw, 154px); margin: 0 auto 12px; }
 .logo-wrap::before {
-  content: ""; position: absolute; inset: -14px; border-radius: 32px;
-  background: radial-gradient(circle, rgba(201,154,59,.28) 0%, transparent 68%);
+  content: ""; position: absolute; inset: -14px; border-radius: 30px;
+  background: radial-gradient(circle, rgba(201,154,59,.26) 0%, transparent 68%);
   z-index: 0; pointer-events: none;
 }
 .logo {
   position: relative; z-index: 1; display: block; width: 100%; height: auto;
-  border: 1.5px solid rgba(214,178,104,.85); border-radius: 22px;
-  box-shadow: 0 14px 36px rgba(0,0,0,.48);
+  border: 1.5px solid rgba(214,178,104,.85); border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(0,0,0,.46);
   animation: glow 3s ease-out .3s 1;
 }
-h1 { font-family: var(--font-head); font-size: clamp(21px, 6vw, 26px); font-weight: 700; line-height: 1.45; text-wrap: balance; }
-.intro { max-width: 380px; margin: 6px auto 12px; color: var(--text); font-size: 14px; font-weight: 400; line-height: 1.8; text-wrap: balance; }
+h1 {
+  font-family: var(--font-head);
+  font-size: clamp(20px, 5.8vw, 25px);
+  font-weight: 700;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.intro {
+  max-width: 370px;
+  margin: 6px auto 10px;
+  color: var(--text);
+  font-size: 13.5px;
+  line-height: 1.75;
+  text-wrap: balance;
+}
 .intro span { white-space: nowrap; }
 
 .place {
   display: inline-flex; align-items: center; gap: 6px;
-  padding: 5px 15px; border: 1px solid rgba(214,178,104,.4); border-radius: 999px;
-  color: var(--gold); font-size: 12.5px; font-weight: 500;
+  align-self: center;
+  padding: 5px 14px;
+  border: 1px solid rgba(214,178,104,.38);
+  border-radius: 999px;
+  color: var(--gold);
+  font-size: 12.5px;
+  font-weight: 500;
   background: rgba(8,19,36,.65);
 }
 
 /* شريط النبض الحيّ */
 .pulse {
   display: flex; align-items: center; justify-content: center; gap: 8px;
-  margin: 14px auto 4px; padding: 9px 12px; border-radius: 14px;
-  background: rgba(201,154,59,.11); border: 1px solid rgba(214,178,104,.34);
-  color: #f7ebd3; font-size: 12.5px; font-weight: 500; line-height: 1.55;
-  text-decoration: none; text-wrap: balance; transition: background .18s;
+  margin: 13px 0 2px;
+  padding: 9px 12px;
+  border-radius: 13px;
+  background: rgba(201,154,59,.11);
+  border: 1px solid rgba(214,178,104,.32);
+  color: #f7ebd3;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+  text-wrap: balance;
 }
 .pulse-dot {
-  flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--gold-bright);
-  box-shadow: 0 0 0 0 rgba(234,208,151,.7); animation: pulse 2s infinite;
+  flex: none; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 0 0 rgba(234,208,151,.7);
+  animation: pulse 2s infinite;
 }
 
-/* زر الانضمام الموسمي */
+/* زر الانخراط الموسمي البارز */
 .join-cta {
   position: relative; overflow: hidden;
   display: flex; align-items: center; gap: 11px; width: 100%;
   margin: 12px 0 6px; padding: 13px 13px;
-  border: 1.5px solid #f4dea8; border-bottom: 4px solid #8f681b; border-radius: 18px;
+  border: 1.5px solid #f4dea8;
+  border-bottom: 4px solid #8f681b;
+  border-radius: 18px;
   background: linear-gradient(135deg, #c99a3b 0%, #ebd08f 52%, #bf9134 100%);
-  color: var(--navy-deep); text-align: right; font-family: inherit; cursor: pointer;
-  box-shadow: 0 12px 28px rgba(0,0,0,.44), inset 0 1px 0 rgba(255,255,255,.55);
+  color: var(--navy-deep);
+  text-align: right;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 12px 26px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.55);
   transition: transform .15s, box-shadow .15s, border-bottom-width .12s;
 }
 .join-cta::after {
   content: ""; position: absolute; top: 0; left: -120%; width: 55%; height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,.38), transparent);
-  transform: skewX(-20deg); animation: shimmer 5s infinite; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+  transform: skewX(-20deg); animation: shimmer 5.5s infinite; pointer-events: none;
 }
 .join-cta:active { transform: translateY(2px) scale(.99); border-bottom-width: 2px; box-shadow: 0 4px 12px rgba(0,0,0,.4); }
 @media (hover: hover) { .join-cta:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(0,0,0,.5); } }
 .join-icon {
   flex: none; width: 42px; height: 42px; border-radius: 12px;
-  display: grid; place-items: center; background: var(--navy-deep); color: var(--gold-bright); font-size: 19px;
+  display: grid; place-items: center;
+  background: var(--navy-deep); color: var(--gold-bright); font-size: 19px;
 }
 .join-text { flex: 1; min-width: 0; }
 .join-text strong { font-family: var(--font-head); display: block; font-size: 14.5px; font-weight: 600; line-height: 1.35; }
-.join-text small { display: block; font-size: 11.5px; font-weight: 500; opacity: .88; margin-top: 2px; line-height: 1.4; }
+.join-text small { display: block; font-size: 12px; font-weight: 500; opacity: .88; margin-top: 2px; line-height: 1.4; }
 .join-side { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
 .join-action {
   display: inline-flex; align-items: center; gap: 5px;
   padding: 6px 12px; border-radius: 999px;
   background: var(--navy-deep); color: #fff;
-  font-family: var(--font-head); font-size: 12px; font-weight: 600; white-space: nowrap;
-  box-shadow: 0 4px 10px rgba(8,19,36,.35);
+  font-family: var(--font-head); font-size: 12.5px; font-weight: 600; white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(8,19,36,.32);
 }
 .join-badge {
   flex: none; padding: 2px 8px; border-radius: 999px;
   background: rgba(8,19,36,.16); color: var(--navy-deep);
-  font-size: 10.5px; font-weight: 700; white-space: nowrap;
+  font-size: 11px; font-weight: 700; white-space: nowrap;
 }
 
-h2 { font-family: var(--font-head); display: flex; align-items: center; gap: 10px; margin: 18px 0 12px; color: var(--gold); font-size: 14px; font-weight: 600; white-space: nowrap; }
-h2::before, h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(214,178,104,.55), transparent); }
+h2 {
+  font-family: var(--font-head);
+  display: flex; align-items: center; gap: 10px;
+  margin: 18px 0 12px;
+  color: var(--gold); font-size: 14px; font-weight: 600; white-space: nowrap;
+}
+h2::before, h2::after {
+  content: ""; flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(214,178,104,.5), transparent);
+}
 
 /* بطاقات المنصات */
 #social-nav { display: flex; flex-direction: column; }
 .follow {
-  display: flex; align-items: center; gap: 11px; margin-bottom: 10px; padding: 11px;
-  background: #fff; color: var(--navy-deep); text-decoration: none; text-align: right;
-  border-radius: 16px; box-shadow: 0 6px 18px rgba(0,0,0,.28);
-  transition: transform .15s, box-shadow .2s; animation: rise .55s ease-out backwards;
+  display: flex; align-items: center; gap: 11px;
+  margin-bottom: 10px; padding: 11px 12px;
+  background: #fff; color: var(--navy-deep);
+  text-decoration: none; text-align: right;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.26);
+  transition: transform .15s, box-shadow .2s;
+  animation: rise .5s ease-out backwards;
 }
-.icon { flex: none; width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; color: #fff; font-size: 24px; }
+.icon { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: #fff; font-size: 22px; }
 .fb .icon { background: #1877f2; }
-.ig .icon { background: linear-gradient(45deg, #f58529, #dd2a7b 50%, #8134af 80%, #515bd4); font-size: 25px; }
+.ig .icon { background: linear-gradient(45deg, #f58529, #dd2a7b 50%, #8134af 80%, #515bd4); font-size: 23px; }
 .tt .icon { background: #010101; }
 .label { flex: 1; min-width: 0; }
-.label strong { font-family: var(--font-head); display: block; font-size: 16px; font-weight: 600; line-height: 1.35; }
-.label small { display: block; color: #546173; font-size: 12px; font-weight: 400; line-height: 1.5; }
-.go { flex: none; padding: 5px 11px; border-radius: 20px; background: var(--gold); color: var(--navy-deep); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.label strong { font-family: var(--font-head); display: block; font-size: 15.5px; font-weight: 600; line-height: 1.35; }
+.label small { display: block; color: #546173; font-size: 12px; font-weight: 400; line-height: 1.45; }
+.go {
+  flex: none; padding: 5px 11px; border-radius: 20px;
+  background: var(--gold); color: var(--navy-deep);
+  font-size: 12px; font-weight: 700; white-space: nowrap;
+}
 
-.actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 14px; }
+.actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
 .share {
-  display: flex; align-items: center; justify-content: center; gap: 7px;
-  min-height: 48px; padding: 8px 10px; border: 1.5px solid var(--gold); border-radius: 26px;
-  background: rgba(8,19,36,.8); color: var(--gold); font: 600 13.5px var(--font-body);
-  text-decoration: none; cursor: pointer; transition: background .18s, color .18s, transform .15s;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 48px; padding: 8px 10px;
+  border: 1.5px solid var(--gold); border-radius: 999px;
+  background: rgba(8,19,36,.82); color: var(--gold);
+  font: 600 13px var(--font-body);
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+  transition: background .18s, color .18s, transform .15s;
 }
 .share:active { transform: scale(.985); }
-footer { margin-top: 18px; color: var(--soft); font-size: 12.5px; font-weight: 400; line-height: 1.6; }
+footer { margin-top: 18px; color: var(--soft); font-size: 12.5px; line-height: 1.6; }
 footer strong { color: var(--gold); font-weight: 600; }
 
 .follow:active { transform: scale(.985); }
@@ -166,137 +233,203 @@ footer strong { color: var(--gold); font-weight: 600; }
   .follow:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0,0,0,.4); }
   .share:hover { background: var(--gold); color: var(--navy-deep); }
 }
-a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2.5px solid var(--gold-bright); outline-offset: 2px; }
-
-/* إشعار التوست */
-.toast {
-  position: fixed; bottom: 18px; left: 18px; right: 18px; max-width: 420px; margin: auto;
-  padding: 12px 16px; border-radius: 14px; background: var(--gold); color: var(--navy-deep);
-  font-weight: 700; font-size: 13.5px; box-shadow: 0 8px 30px rgba(0,0,0,.55); z-index: 80;
-  opacity: 0; visibility: hidden; transform: translateY(20px); transition: .28s;
+@media (max-width: 340px) {
+  .go { display: none; }
+  .actions { grid-template-columns: 1fr; }
 }
-.toast.show { opacity: 1; visibility: visible; transform: none; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2.5px solid var(--gold-bright);
+  outline-offset: 2px;
+}
 
-/* ====== استمارة الانخراط الاحترافية ====== */
-dialog.join-modal {
-  width: min(95vw, 560px); max-height: 92dvh;
-  margin: auto; padding: 0; border: 1px solid var(--card-border); border-radius: 24px;
+/* ====== صفحة استمارة الانخراط (تمرير طبيعي بلا dialog) ====== */
+.join-view {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
   background: linear-gradient(180deg, #0b1c36 0%, #071223 100%);
-  color: #fff; text-align: right; overflow: hidden;
-  box-shadow: 0 28px 70px rgba(0,0,0,.82);
-}
-dialog.join-modal[open] { display: flex; flex-direction: column; }
-dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blur(5px); }
-
-@media (max-width: 560px) {
-  dialog.join-modal {
-    width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh;
-    margin: 0; border: 0; border-radius: 0;
-  }
+  text-align: right;
 }
 
-.modal-top {
-  flex: none; padding: 16px 18px 12px;
-  background: rgba(8, 19, 36, 0.94); border-bottom: 1px solid rgba(214, 178, 104, 0.18);
+/* شريط علوي رفيع بسطر واحد لا يأكل الشاشة عند فتح لوحة المفاتيح */
+.form-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(8, 19, 36, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(214, 178, 104, 0.16);
+  padding-top: env(safe-area-inset-top);
 }
-.modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.modal-brand { min-width: 0; }
-.modal-head h3 { font-family: var(--font-head); font-size: 16.5px; color: var(--gold-bright); font-weight: 700; line-height: 1.4; }
-.modal-sub { font-size: 11.5px; color: var(--soft); margin-top: 2px; line-height: 1.45; }
-.modal-close {
-  flex: none; width: 34px; height: 34px; border-radius: 50%;
-  border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.04);
-  color: #fff; font-size: 20px; line-height: 1; cursor: pointer;
-  display: grid; place-items: center; transition: background .15s;
+.topbar-row {
+  max-width: 540px;
+  margin: 0 auto;
+  height: 52px;
+  padding: 0 10px;
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 8px;
 }
-.modal-close:hover { background: rgba(255,255,255,.12); }
+.topbar-btn {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ivory);
+  display: grid; place-items: center;
+  cursor: pointer;
+  transition: background .15s;
+}
+.topbar-btn:active { background: rgba(255, 255, 255, 0.14); }
+.topbar-btn svg { width: 20px; height: 20px; }
+.topbar-title {
+  font-family: var(--font-head);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ivory);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.topbar-counter {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(201, 154, 59, 0.16);
+  color: var(--gold-bright);
+  font-family: var(--font-head);
+  font-size: 12px;
+  font-weight: 600;
+  direction: ltr;
+  white-space: nowrap;
+}
+.progress-track {
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 20%;
+  background: linear-gradient(90deg, var(--gold-brand), var(--gold-bright));
+  transition: width .28s ease;
+}
 
-/* شريط التقدّم ذو المسميات */
-.stepper { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 13px; }
-.step-node {
-  display: flex; flex-direction: column; align-items: center; gap: 5px;
-  background: transparent; border: 0; padding: 0; cursor: default; color: var(--soft);
-  font-family: inherit; font-size: 10.5px; font-weight: 500;
+/* حاوية الاستمارة المريحة للعين */
+.join-shell {
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 20px 16px max(34px, env(safe-area-inset-bottom));
+  flex: 1;
 }
-.step-node.clickable { cursor: pointer; }
-.step-node .bar {
-  width: 100%; height: 4px; border-radius: 4px;
-  background: rgba(255,255,255,.13); transition: background .25s;
-}
-.step-node.active .bar, .step-node.done .bar { background: linear-gradient(90deg, var(--gold-brand), var(--gold-bright)); }
-.step-node.active { color: var(--gold-bright); font-weight: 700; }
-.step-node.done { color: var(--text); }
+.step-panel { animation: stepIn .22s ease-out; }
 
-/* جسم الاستمارة القابل للتمرير */
-.modal-body {
-  flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
-  padding: 18px 18px max(22px, env(safe-area-inset-bottom));
+.step-heading { margin-bottom: 18px; }
+.step-heading h3 {
+  font-family: var(--font-head);
+  font-size: 19px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.4;
+}
+.step-heading p {
+  font-size: 13.5px;
+  color: var(--soft);
+  line-height: 1.7;
+  margin-top: 5px;
 }
 
-.step-header { margin-bottom: 16px; }
-.step-eyebrow {
-  display: inline-block; padding: 3px 10px; border-radius: 999px;
-  background: rgba(201,154,59,.14); border: 1px solid rgba(214,178,104,.35);
-  color: var(--gold-bright); font-size: 11px; font-weight: 600; margin-bottom: 7px;
+/* بطاقة المرحلة الأولى المختصرة */
+.club-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 12px; border-radius: 999px;
+  background: rgba(201, 154, 59, 0.14);
+  border: 1px solid rgba(214, 178, 104, 0.34);
+  color: var(--gold-bright);
+  font-size: 12px; font-weight: 600;
+  margin-bottom: 10px;
 }
-.step-title { font-family: var(--font-head); font-size: 17.5px; font-weight: 700; color: #fff; line-height: 1.4; }
-.step-desc { font-size: 13px; color: var(--soft); line-height: 1.7; margin-top: 4px; }
-
-/* بطاقة المقدمة وشروط الانضمام */
-.intro-card {
-  padding: 14px 15px; border-radius: 16px;
-  background: linear-gradient(135deg, rgba(11,44,88,.65), rgba(8,19,36,.85));
-  border: 1px solid rgba(214,178,104,.28); margin-bottom: 14px;
+.intro-summary {
+  font-size: 14.5px;
+  color: var(--ivory);
+  line-height: 1.85;
+  margin-bottom: 16px;
 }
-.intro-card p { font-size: 13.5px; color: var(--ivory); line-height: 1.85; }
-.intro-card p + p { margin-top: 8px; color: var(--text); font-size: 13px; }
-
 .rules-box {
-  padding: 14px 15px; border-radius: 16px;
-  background: rgba(201,154,59,.08); border: 1px solid rgba(214,178,104,.38);
+  padding: 15px 15px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(214, 178, 104, 0.32);
   margin-bottom: 14px;
 }
 .rules-box h4 {
-  font-family: var(--font-head); font-size: 13.5px; font-weight: 700; color: var(--gold-bright);
-  margin-bottom: 9px; display: flex; align-items: center; gap: 7px;
+  font-family: var(--font-head);
+  font-size: 13.5px; font-weight: 600;
+  color: var(--gold-bright);
+  margin-bottom: 11px;
 }
-.rules-list { list-style: none; display: grid; gap: 9px; }
+.rules-list { list-style: none; display: grid; gap: 11px; }
 .rules-list li {
-  position: relative; padding-right: 18px;
-  font-size: 13px; color: var(--ivory); line-height: 1.75;
+  display: flex; align-items: flex-start; gap: 9px;
+  font-size: 13.5px; color: var(--ivory); line-height: 1.7;
 }
-.rules-list li::before {
-  content: ""; position: absolute; right: 0; top: 10px;
-  width: 7px; height: 7px; border-radius: 50%; background: var(--gold);
+.rule-check {
+  flex: none; width: 20px; height: 20px; margin-top: 2px;
+  border-radius: 50%;
+  background: rgba(201, 154, 59, 0.2);
+  color: var(--gold-bright);
+  display: grid; place-items: center;
 }
-.draft-banner {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 10px 12px; border-radius: 12px; margin-bottom: 14px;
-  background: rgba(255,255,255,.05); border: 1px dashed rgba(214,178,104,.4);
-  font-size: 12px; color: var(--text);
+.rule-check svg { width: 12px; height: 12px; }
+.meta-strip {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  font-size: 12.5px; color: var(--soft); line-height: 1.6;
 }
-.draft-clear {
-  flex: none; background: transparent; border: 0; color: var(--gold-bright);
-  font: 600 11.5px var(--font-body); text-decoration: underline; cursor: pointer;
+.meta-pill {
+  padding: 4px 10px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
 }
 
-/* الحقول والمدخلات */
-.field-grid { display: grid; gap: 14px; }
+.draft-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 11px 13px; border-radius: 13px; margin-bottom: 16px;
+  background: rgba(201, 154, 59, 0.11);
+  border: 1px dashed rgba(214, 178, 104, 0.45);
+  font-size: 12.5px; color: var(--ivory); line-height: 1.5;
+}
+.draft-clear {
+  flex: none; background: transparent; border: 0;
+  color: var(--gold-bright); font: 600 12.5px var(--font-body);
+  text-decoration: underline; cursor: pointer; padding: 4px;
+}
+
+/* الحقول والمدخلات — خط 16px لمنع التكبير التلقائي في هواتف iPhone */
+.field-stack { display: grid; gap: 16px; }
 .field-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-@media (max-width: 460px) { .field-row-2 { grid-template-columns: 1fr; } }
+@media (max-width: 500px) { .field-row-2 { grid-template-columns: 1fr; gap: 16px; } }
 
 .field { display: flex; flex-direction: column; }
 .field label, .field-label {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  font-size: 13px; font-weight: 600; color: var(--ivory); margin-bottom: 6px; line-height: 1.5;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  font-size: 13.5px; font-weight: 600; color: var(--ivory);
+  margin-bottom: 7px; line-height: 1.45;
 }
 .req { color: var(--gold-bright); font-weight: 700; margin-right: 2px; }
 .opt-tag {
-  font-size: 10.5px; font-weight: 500; color: var(--soft);
-  padding: 1px 7px; border-radius: 999px; background: rgba(255,255,255,.07); white-space: nowrap;
+  font-size: 11.5px; font-weight: 500; color: var(--soft);
+  padding: 2px 8px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07); white-space: nowrap;
 }
-.opt-tag.preferred { background: rgba(201,154,59,.2); color: var(--gold-bright); border: 1px solid rgba(214,178,104,.4); }
-.field-hint { font-size: 11.5px; color: var(--soft); line-height: 1.6; margin-top: 5px; }
+.opt-tag.preferred {
+  background: rgba(201, 154, 59, 0.22);
+  color: var(--gold-bright);
+  border: 1px solid rgba(214, 178, 104, 0.42);
+}
+.field-hint { font-size: 12.5px; color: var(--soft); line-height: 1.65; margin-top: 6px; }
 
 .field input[type="text"],
 .field input[type="tel"],
@@ -304,188 +437,286 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
 .field input[type="url"],
 .field select,
 .field textarea {
-  width: 100%; padding: 11px 13px; border-radius: 12px;
-  border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.055);
-  color: #fff; font: 400 14px var(--font-body); line-height: 1.5;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font: 400 16px var(--font-body);
+  line-height: 1.5;
   transition: border-color .16s, background .16s;
 }
-.field select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23d6b268' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: left 13px center; padding-left: 34px; cursor: pointer; }
+.field select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23ead097' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 14px center;
+  padding-left: 38px;
+  cursor: pointer;
+}
 .field select option { background: #09182c; color: #fff; }
-.field input::placeholder, .field textarea::placeholder { color: rgba(194, 205, 219, 0.55); }
-.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); background: rgba(255,255,255,.085); outline: none; }
-.field input.invalid, .field select.invalid, .field textarea.invalid, .choice-grid.invalid { border-color: var(--danger) !important; box-shadow: 0 0 0 2px rgba(248,113,113,.22); }
-.field textarea { resize: vertical; min-height: 98px; line-height: 1.7; }
+.field input::placeholder, .field textarea::placeholder { color: rgba(194, 205, 219, 0.56); font-size: 14.5px; }
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--gold-bright);
+  background: rgba(255, 255, 255, 0.09);
+  outline: none;
+}
+.field input.invalid, .field select.invalid, .field textarea.invalid, .choice-list.invalid, .chips-wrap.invalid, .seg-wrap.invalid {
+  border-color: var(--danger) !important;
+  box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.22);
+  border-radius: 13px;
+}
+.field textarea { resize: vertical; min-height: 112px; line-height: 1.75; }
 .field input[dir="ltr"] { text-align: left; }
-.char-count { font-size: 11px; color: var(--soft); text-align: left; margin-top: 4px; direction: ltr; }
-
-.err-text { font-size: 11.5px; color: #fca5a5; margin-top: 5px; line-height: 1.5; }
+.char-count { font-size: 12px; color: var(--soft); text-align: left; margin-top: 5px; direction: ltr; }
+.err-text { font-size: 12.5px; color: #fca5a5; margin-top: 6px; line-height: 1.5; }
 .hp { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
+.divider { height: 1px; background: var(--line); margin: 2px 0; }
 
-/* بطاقات الاختيار (Radio / Checkbox) */
-.choice-grid { display: grid; gap: 8px; }
-.choice-grid.cols-2 { grid-template-columns: 1fr 1fr; }
-.choice-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
-@media (max-width: 440px) { .choice-grid.cols-3 { grid-template-columns: 1fr; } }
-
+/* بطاقات اختيار اللجان الأساسية */
+.choice-list { display: grid; gap: 9px; }
 .choice-card {
-  display: flex; align-items: flex-start; gap: 10px; width: 100%;
-  padding: 11px 12px; border-radius: 13px;
-  border: 1.5px solid rgba(255,255,255,.14); background: var(--surface);
-  color: #fff; text-align: right; font-family: inherit; cursor: pointer;
-  transition: border-color .16s, background .16s, transform .12s;
+  display: flex; align-items: flex-start; gap: 11px; width: 100%;
+  padding: 13px 13px; border-radius: 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  background: var(--surface);
+  color: #fff; text-align: right; font-family: inherit;
+  cursor: pointer; transition: border-color .15s, background .15s;
 }
-.choice-card:hover:not(:disabled) { background: var(--surface-hover); border-color: rgba(214,178,104,.4); }
-.choice-card.selected { border-color: var(--gold); background: rgba(201,154,59,.15); }
-.choice-card:disabled { opacity: .4; cursor: not-allowed; }
-.choice-indicator {
-  flex: none; width: 18px; height: 18px; margin-top: 2px;
-  border-radius: 50%; border: 1.5px solid rgba(255,255,255,.35);
-  display: grid; place-items: center; transition: .15s;
+.choice-card.selected { border-color: var(--gold-bright); background: var(--surface-active); }
+.choice-dot {
+  flex: none; width: 20px; height: 20px; margin-top: 2px;
+  border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.35);
+  display: grid; place-items: center;
 }
-.choice-card.checkbox .choice-indicator { border-radius: 5px; }
-.choice-card.selected .choice-indicator { border-color: var(--gold-bright); background: var(--gold); }
-.choice-card.selected .choice-indicator::after {
-  content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--navy-deep);
-}
-.choice-card.checkbox.selected .choice-indicator::after {
-  width: 9px; height: 5px; border-radius: 0; background: transparent;
-  border-left: 2px solid var(--navy-deep); border-bottom: 2px solid var(--navy-deep);
-  transform: rotate(-45deg) translateY(-1px);
+.choice-card.selected .choice-dot { border-color: var(--gold-bright); background: var(--gold); }
+.choice-card.selected .choice-dot::after {
+  content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--navy-deep);
 }
 .choice-body { flex: 1; min-width: 0; }
-.choice-body strong { display: block; font-size: 13.5px; font-weight: 600; color: #fff; line-height: 1.45; }
+.choice-body strong { display: block; font-family: var(--font-head); font-size: 14.5px; font-weight: 600; color: #fff; line-height: 1.4; }
 .choice-card.selected .choice-body strong { color: var(--gold-bright); }
-.choice-body span { display: block; font-size: 12px; color: var(--soft); line-height: 1.55; margin-top: 2px; }
-.choice-body .pill-disabled {
-  display: inline-block; margin-top: 3px; font-size: 10.5px; color: var(--gold-bright);
-  padding: 1px 7px; border-radius: 999px; background: rgba(201,154,59,.15);
-}
+.choice-body span { display: block; font-size: 12.5px; color: var(--soft); line-height: 1.55; margin-top: 3px; }
 
-.choice-grid.cols-3 .choice-card { justify-content: center; align-items: center; text-align: center; padding: 11px 8px; }
-.choice-grid.cols-3 .choice-indicator { display: none; }
-.choice-grid.cols-2 .choice-card.compact { align-items: center; padding: 10px 12px; }
+/* أزرار الاختيار المدمجة (الخبرة السابقة + الوقت الأسبوعي) */
+.seg-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+.seg-btn {
+  flex: 1 1 0;
+  min-height: 48px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  background: var(--surface);
+  color: var(--ivory);
+  font: 600 14px var(--font-body);
+  cursor: pointer;
+  white-space: nowrap;
+  text-align: center;
+  transition: border-color .15s, background .15s;
+}
+.seg-btn.selected {
+  border-color: var(--gold-bright);
+  background: var(--surface-active);
+  color: var(--gold-bright);
+}
+.seg-wrap.time-opts .seg-btn { flex: 1 1 auto; font-size: 13px; }
+
+/* شرائح المهارات المرنة (Chips) — تقلّص التمرير إلى النصف */
+.chips-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 42px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  background: var(--surface);
+  color: var(--ivory);
+  font: 500 13px var(--font-body);
+  line-height: 1.35;
+  text-align: right;
+  cursor: pointer;
+  transition: border-color .15s, background .15s, color .15s;
+}
+.chip-btn.selected {
+  border-color: var(--gold-bright);
+  background: var(--surface-active);
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+.chip-mark {
+  width: 16px; height: 16px; flex: none;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.32);
+  display: grid; place-items: center;
+}
+.chip-btn.selected .chip-mark {
+  background: var(--gold);
+  border-color: var(--gold-bright);
+  color: var(--navy-deep);
+}
+.chip-mark svg { width: 10px; height: 10px; opacity: 0; }
+.chip-btn.selected .chip-mark svg { opacity: 1; }
 
 /* صندوق المهمة التطبيقية الديناميكي */
 .task-prompt-box {
-  padding: 12px 13px; border-radius: 12px; margin-bottom: 8px;
-  background: rgba(11,44,88,.55); border-right: 3px solid var(--gold);
-  border-top: 1px solid rgba(214,178,104,.22); border-bottom: 1px solid rgba(214,178,104,.22); border-left: 1px solid rgba(214,178,104,.22);
+  padding: 13px 14px;
+  border-radius: 13px;
+  margin-bottom: 9px;
+  background: rgba(11, 44, 88, 0.56);
+  border: 1px solid rgba(214, 178, 104, 0.25);
+  border-right: 3.5px solid var(--gold);
 }
-.task-prompt-box strong { display: block; font-size: 12px; color: var(--gold-bright); margin-bottom: 4px; font-family: var(--font-head); }
-.task-prompt-box p { font-size: 13px; color: var(--ivory); line-height: 1.75; }
+.task-prompt-box strong { display: block; font-family: var(--font-head); font-size: 12.5px; color: var(--gold-bright); margin-bottom: 4px; }
+.task-prompt-box p { font-size: 13.5px; color: var(--ivory); line-height: 1.75; }
 
-/* ملخص المراجعة قبل الإرسال */
-.review-card {
-  border-radius: 16px; border: 1px solid rgba(214,178,104,.28);
-  background: rgba(255,255,255,.04); overflow: hidden; margin-bottom: 14px;
+/* ملخص المراجعة */
+.review-group {
+  border-radius: 16px;
+  border: 1px solid rgba(214, 178, 104, 0.26);
+  background: rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+  margin-bottom: 12px;
 }
 .review-head {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 10px 14px; background: rgba(201,154,59,.12); border-bottom: 1px solid rgba(214,178,104,.2);
-  font-family: var(--font-head); font-size: 12.5px; font-weight: 600; color: var(--gold-bright);
+  padding: 10px 14px;
+  background: rgba(201, 154, 59, 0.11);
+  border-bottom: 1px solid rgba(214, 178, 104, 0.18);
+  font-family: var(--font-head); font-size: 13px; font-weight: 600; color: var(--gold-bright);
 }
 .review-edit {
-  background: transparent; border: 0; color: var(--ivory); font: 500 12px var(--font-body);
-  text-decoration: underline; cursor: pointer;
+  background: transparent; border: 0; color: var(--ivory);
+  font: 600 12.5px var(--font-body); text-decoration: underline;
+  cursor: pointer; padding: 2px 4px;
 }
 .review-list { padding: 10px 14px; display: grid; gap: 8px; }
-.review-item { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; border-bottom: 1px solid rgba(255,255,255,.06); padding-bottom: 7px; }
+.review-item {
+  display: flex; justify-content: space-between; gap: 12px;
+  font-size: 13px; line-height: 1.5;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding-bottom: 7px;
+}
 .review-item:last-child { border-bottom: 0; padding-bottom: 0; }
 .review-item dt { color: var(--soft); flex: none; }
 .review-item dd { color: #fff; font-weight: 500; text-align: left; word-break: break-word; }
 
-/* خانة الإقرار */
+/* بطاقة الإقرار الموحّدة */
 .pledge-card {
-  display: flex; align-items: flex-start; gap: 11px;
-  padding: 13px 13px; border-radius: 14px;
-  background: rgba(201,154,59,.08); border: 1.5px solid rgba(214,178,104,.38);
-  cursor: pointer; transition: border-color .16s, background .16s;
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(201, 154, 59, 0.08);
+  border: 1.5px solid rgba(214, 178, 104, 0.36);
+  cursor: pointer;
+  margin-top: 6px;
 }
-.pledge-card.checked { border-color: var(--gold-bright); background: rgba(201,154,59,.16); }
-.pledge-card.invalid { border-color: var(--danger); box-shadow: 0 0 0 2px rgba(248,113,113,.22); }
-.pledge-card input { flex: none; width: 19px; height: 19px; margin-top: 3px; accent-color: #C99A3B; cursor: pointer; }
-.pledge-card span { font-size: 12.5px; color: var(--ivory); line-height: 1.8; }
+.pledge-card.checked { border-color: var(--gold-bright); background: rgba(201, 154, 59, 0.16); }
+.pledge-card.invalid { border-color: var(--danger); box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.22); }
+.pledge-card input {
+  flex: none; width: 22px; height: 22px; margin-top: 3px;
+  accent-color: #C99A3B; cursor: pointer;
+}
+.pledge-card span { font-size: 13.5px; color: var(--ivory); line-height: 1.8; }
 
 .privacy-note {
-  margin-top: 12px; padding: 9px 11px; border-radius: 10px;
-  background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.09);
-  color: var(--soft); font-size: 11.5px; line-height: 1.65;
+  margin-top: 12px; padding: 10px 12px; border-radius: 11px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: var(--soft); font-size: 12.5px; line-height: 1.65;
 }
-
 .form-alert {
-  margin-top: 12px; padding: 10px 12px; border-radius: 12px;
-  background: var(--danger-bg); border: 1px solid rgba(248,113,113,.4);
-  color: #fecaca; font-size: 12.5px; line-height: 1.6;
+  margin-top: 12px; padding: 11px 13px; border-radius: 12px;
+  background: var(--danger-bg); border: 1px solid rgba(248, 113, 113, 0.42);
+  color: #fecaca; font-size: 13px; line-height: 1.6;
 }
 
-.section-divider { height: 1px; background: var(--line); margin: 4px 0; }
-
-/* أزرار التنقل أسفل كل مرحلة */
-.modal-actions {
-  display: flex; gap: 10px; margin-top: 18px; padding-top: 14px;
-  border-top: 1px solid rgba(255,255,255,.09);
+/* أزرار التنقل في التدفق الطبيعي (لا تغطي لوحة المفاتيح أبدًا) */
+.form-actions {
+  display: flex; gap: 10px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
 }
 .btn-primary, .btn-secondary {
-  min-height: 46px; padding: 10px 16px; border-radius: 13px;
-  font: 600 14px var(--font-head); cursor: pointer; transition: .15s;
+  min-height: 50px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  font: 600 15px var(--font-head);
+  cursor: pointer;
+  transition: transform .12s, filter .15s;
 }
+.btn-primary:active:not(:disabled), .btn-secondary:active { transform: scale(.985); }
 .btn-primary {
-  flex: 1.4; border: 0;
+  flex: 1.5; border: 0;
   background: linear-gradient(135deg, #c99a3b 0%, #ead097 100%);
-  color: var(--navy-deep); box-shadow: 0 6px 18px rgba(0,0,0,.3);
+  color: var(--navy-deep);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.34);
 }
-.btn-primary:hover:not(:disabled) { filter: brightness(1.04); }
 .btn-primary:disabled { opacity: .55; cursor: not-allowed; }
 .btn-secondary {
-  flex: 0.7; border: 1px solid rgba(214,178,104,.5);
-  background: transparent; color: var(--gold-bright);
+  flex: 0.65;
+  border: 1px solid rgba(214, 178, 104, 0.5);
+  background: transparent;
+  color: var(--gold-bright);
 }
-.btn-secondary:hover { background: rgba(214,178,104,.1); }
 
 /* شاشة التأكيد النهائية الهادئة */
-.confirm-wrap { text-align: center; padding: 18px 8px 6px; }
+.confirm-wrap { text-align: center; padding: 26px 4px 10px; animation: stepIn .3s ease-out; }
 .confirm-badge {
-  width: 68px; height: 68px; margin: 0 auto 16px; border-radius: 50%;
+  width: 72px; height: 72px; margin: 0 auto 18px; border-radius: 50%;
   display: grid; place-items: center;
-  background: rgba(201,154,59,.15); border: 2px solid var(--gold-bright);
-  color: var(--gold-bright); box-shadow: 0 0 32px rgba(201,154,59,.28);
-  animation: pop .45s cubic-bezier(.2,.9,.3,1.2) backwards;
+  background: rgba(201, 154, 59, 0.16); border: 2px solid var(--gold-bright);
+  color: var(--gold-bright); box-shadow: 0 0 34px rgba(201, 154, 59, 0.28);
+  animation: pop .45s cubic-bezier(.2, .9, .3, 1.2) backwards;
 }
-.confirm-badge svg { width: 32px; height: 32px; }
-.confirm-wrap h4 {
-  font-family: var(--font-head); font-size: 21px; font-weight: 700;
-  color: var(--ivory); margin-bottom: 10px;
-}
+.confirm-badge svg { width: 34px; height: 34px; }
+.confirm-wrap h3 { font-family: var(--font-head); font-size: 22px; font-weight: 700; color: var(--ivory); margin-bottom: 10px; }
 .confirm-lead {
-  max-width: 390px; margin: 0 auto 20px;
-  font-size: 14px; color: var(--text); line-height: 1.9; text-wrap: balance;
+  max-width: 390px; margin: 0 auto 22px;
+  font-size: 14.5px; color: var(--text); line-height: 1.9; text-wrap: balance;
 }
 .status-track {
-  max-width: 390px; margin: 0 auto 22px; padding: 14px 16px;
-  border-radius: 16px; background: rgba(255,255,255,.04);
-  border: 1px solid rgba(214,178,104,.24); text-align: right;
-  display: grid; gap: 12px;
+  max-width: 400px; margin: 0 auto 24px; padding: 15px 16px;
+  border-radius: 16px; background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(214, 178, 104, 0.25);
+  text-align: right; display: grid; gap: 13px;
 }
 .status-row { display: flex; align-items: flex-start; gap: 11px; }
 .s-dot {
   flex: none; width: 12px; height: 12px; margin-top: 5px; border-radius: 50%;
-  background: rgba(255,255,255,.16); border: 1.5px solid rgba(255,255,255,.32);
+  background: rgba(255, 255, 255, 0.16); border: 1.5px solid rgba(255, 255, 255, 0.34);
 }
 .status-row.done .s-dot { background: var(--gold); border-color: var(--gold-bright); }
-.status-row.current .s-dot { background: var(--gold-bright); border-color: #fff; box-shadow: 0 0 0 0 rgba(234,208,151,.7); animation: pulse 2s infinite; }
-.status-row strong { display: block; font-size: 13px; color: #fff; font-weight: 600; line-height: 1.4; }
-.status-row span { display: block; font-size: 11.5px; color: var(--soft); line-height: 1.5; }
+.status-row.current .s-dot {
+  background: var(--gold-bright); border-color: #fff;
+  box-shadow: 0 0 0 0 rgba(234, 208, 151, .7); animation: pulse 2s infinite;
+}
+.status-row strong { display: block; font-size: 13.5px; color: #fff; font-weight: 600; line-height: 1.4; }
+.status-row span { display: block; font-size: 12px; color: var(--soft); line-height: 1.5; }
 .status-row.muted strong { color: var(--soft); }
 .demo-pill {
-  display: inline-block; margin-bottom: 12px; padding: 4px 12px; border-radius: 999px;
-  background: rgba(255,180,100,.18); border: 1px solid rgba(255,180,100,.5);
-  color: #ffd7a6; font-size: 12px; font-weight: 600;
+  display: inline-block; margin-bottom: 14px; padding: 5px 13px; border-radius: 999px;
+  background: rgba(255, 180, 100, 0.18); border: 1px solid rgba(255, 180, 100, 0.5);
+  color: #ffd7a6; font-size: 12.5px; font-weight: 600;
 }
 
-@media (max-width: 350px) { .go { display: none; } }
-@keyframes glow { 45% { box-shadow: 0 0 50px 14px rgba(201,154,59,.42); } }
-@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
-@keyframes pop { from { opacity: 0; transform: scale(.7); } }
+/* إشعار التوست */
+.toast {
+  position: fixed; bottom: max(18px, env(safe-area-inset-bottom)); left: 16px; right: 16px;
+  max-width: 420px; margin: auto; padding: 12px 16px; border-radius: 14px;
+  background: var(--gold); color: var(--navy-deep); text-align: center;
+  font-weight: 700; font-size: 13.5px; box-shadow: 0 8px 30px rgba(0,0,0,.55);
+  z-index: 80; opacity: 0; visibility: hidden; transform: translateY(18px); transition: .26s;
+}
+.toast.show { opacity: 1; visibility: visible; transform: none; }
+
+@keyframes glow { 45% { box-shadow: 0 0 46px 12px rgba(201,154,59,.4); } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes stepIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: scale(.72); } }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(234,208,151,.7); } 70% { box-shadow: 0 0 0 8px rgba(234,208,151,0); } 100% { box-shadow: 0 0 0 0 rgba(234,208,151,0); } }
 @keyframes shimmer { 0%, 72% { left: -120%; } 100% { left: 140%; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
@@ -500,7 +731,9 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
 </script>
 </head>
 <body>
-<main>
+
+<!-- ====== العرض الأول: الصفحة الرئيسية للبوابة ====== -->
+<main class="portal-view" id="portal-view">
   <div class="logo-wrap">
     <img class="logo" src="logo.jpg" alt="شعار نادي الشيخ الطاهر سرايش" width="1024" height="1024" decoding="async">
   </div>
@@ -511,13 +744,13 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
     <span id="place-text">جامعة محمد بوضياف - المسيلة</span>
   </p>
 
-  <!-- النبض الحيّ للنادي -->
+  <!-- النبض الحيّ -->
   <a class="pulse" id="pulse-bar" href="#join" hidden>
     <span class="pulse-dot" aria-hidden="true"></span>
     <span id="pulse-text"></span>
   </a>
 
-  <!-- زر الانضمام الموسمي (يُدار من config.json) -->
+  <!-- زر الانخراط الموسمي -->
   <button class="join-cta" id="join-trigger" type="button" hidden>
     <span class="join-icon" aria-hidden="true">
       <svg class="ico" viewBox="0 0 640 512"><path d="M96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM0 482.3C0 383.8 79.8 304 178.3 304h91.4C368.2 304 448 383.8 448 482.3c0 16.4-13.3 29.7-29.7 29.7H29.7C13.3 512 0 498.7 0 482.3zM504 312V248H440c-13.3 0-24-10.7-24-24s10.7-24 24-24h64V136c0-13.3 10.7-24 24-24s24 10.7 24 24v64h64c13.3 0 24 10.7 24 24s-10.7 24-24 24H552v64c0 13.3-10.7 24-24 24s-24-10.7-24-24z"/></svg>
@@ -573,80 +806,80 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
   <footer>البوابة الرقمية لنادي الشيخ الطاهر سرايش • <strong>تأسّس سنة 2026</strong></footer>
 </main>
 
-<!-- نافذة استمارة الانخراط الاحترافية -->
-<dialog class="join-modal" id="join-modal" aria-labelledby="modal-title">
-  <div class="modal-top">
-    <div class="modal-head">
-      <div class="modal-brand">
-        <h3 id="modal-title">استمارة الانخراط في نادي الشيخ الطاهر سرايش</h3>
-        <p class="modal-sub">كلية العلوم الإنسانية والاجتماعية — جامعة محمد بوضياف بالمسيلة</p>
-      </div>
-      <button class="modal-close" id="modal-close" type="button" aria-label="إغلاق">×</button>
+<!-- ====== العرض الثاني: استمارة الانخراط (صفحة كاملة خفيفة وسلسة للهاتف) ====== -->
+<section class="join-view" id="join-view" aria-label="استمارة الانخراط" hidden>
+  <header class="form-topbar">
+    <div class="topbar-row">
+      <button class="topbar-btn" id="topbar-back" type="button" aria-label="رجوع">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <div class="topbar-title" id="topbar-title">شروط الانضمام</div>
+      <span class="topbar-counter" id="topbar-counter">1 / 5</span>
     </div>
-    <div class="stepper" id="stepper" aria-label="مراحل الاستمارة">
-      <button class="step-node active" type="button" data-step="1"><span class="bar"></span><span>الشروط</span></button>
-      <button class="step-node" type="button" data-step="2"><span class="bar"></span><span>البيانات</span></button>
-      <button class="step-node" type="button" data-step="3"><span class="bar"></span><span>اللجان</span></button>
-      <button class="step-node" type="button" data-step="4"><span class="bar"></span><span>الاختبار</span></button>
-      <button class="step-node" type="button" data-step="5"><span class="bar"></span><span>الإقرار</span></button>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progress-fill"></div>
     </div>
-  </div>
+  </header>
 
-  <div class="modal-body" id="modal-body">
+  <div class="join-shell">
     <form id="join-form" novalidate>
       <input class="hp" id="f-website" type="text" tabindex="-1" autocomplete="off">
 
-      <!-- المرحلة 1: المقدمة وشروط الانضمام -->
-      <section data-panel="1">
-        <div class="step-header">
-          <span class="step-eyebrow">المرحلة 1 من 5</span>
-          <h4 class="step-title">مرحبًا بك في مسار الانخراط</h4>
+      <!-- المرحلة 1: الشروط (مختصرة وواضحة) -->
+      <div class="step-panel" data-panel="1">
+        <span class="club-chip">الموسم الجامعي 2026/2027</span>
+        <div class="step-heading">
+          <h3>الانخراط في نادي الشيخ الطاهر سرايش</h3>
+          <p>استمارة الفرز الأولى للانضمام إلى لجان النادي، تليها فترة تجريبية مدتها أسبوعان قبل تثبيت العضوية النهائية.</p>
         </div>
 
         <div class="draft-banner" id="draft-banner" hidden>
-          <span>تم استرجاع مسودتك المحفوظة تلقائيًا حتى تواصل دون إعادة الكتابة.</span>
+          <span>لديك مسودة محفوظة تلقائيًا.</span>
           <button class="draft-clear" id="draft-clear" type="button">مسح المسودة</button>
         </div>
 
-        <div class="intro-card">
-          <p>يسرّ نادي الشيخ الطاهر سرايش فتح باب الانخراط أمام طلبة كلية العلوم الإنسانية والاجتماعية الراغبين في الانضمام إلى فريق عمل منظم يجمع بين المبادرة العلمية، الإبداع الثقافي، العمل الإعلامي، والتكوين المستمر.</p>
-          <p>يُرجى تعبئة المعلومات بدقة؛ إذ تُعدّ هذه الاستمارة المرحلة الأولى في مسار الفرز، وتُستكمل بفترة تجريبية مدتها أسبوعان قبل تثبيت العضوية النهائية.</p>
-        </div>
-
         <div class="rules-box">
-          <h4>شروط الانضمام الأساسية</h4>
+          <h4>تأكّد من استيفاء الشرطين قبل البدء:</h4>
           <ul class="rules-list">
-            <li>أن يكون المترشح مسجّلًا بصفة نظامية خلال السنة الجامعية الجارية <strong>(2026/2027)</strong> في كلية العلوم الإنسانية والاجتماعية بجامعة محمد بوضياف بالمسيلة (في مختلف الأطوار).</li>
-            <li><strong>الحياد والاستقلالية التنظيمية:</strong> أن يكون المترشح غير منتمٍ إلى أي تنظيم طلابي أو نقابي.</li>
+            <li>
+              <span class="rule-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>مسجّل بصفة نظامية للموسم <strong>2026/2027</strong> في كلية العلوم الإنسانية والاجتماعية بجامعة المسيلة (كل الأطوار).</span>
+            </li>
+            <li>
+              <span class="rule-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span><strong>الحياد والاستقلالية:</strong> غير منتمٍ إلى أي تنظيم طلابي أو نقابي.</span>
+            </li>
           </ul>
         </div>
 
-        <p class="field-hint">تستغرق الاستمارة حوالي 4 إلى 6 دقائق، وتُحفظ إجاباتك مؤقتًا على جهازك تلقائيًا أثناء التعبئة.</p>
-
-        <div class="modal-actions">
-          <button class="btn-primary" type="button" data-next="2">أستوفي الشروط — ابدأ الاستمارة ←</button>
+        <div class="meta-strip">
+          <span class="meta-pill">حوالي 4 دقائق</span>
+          <span class="meta-pill">حفظ تلقائي على جهازك</span>
         </div>
-      </section>
+
+        <div class="form-actions">
+          <button class="btn-primary" type="button" data-next="2">أستوفي الشروط — ابدأ ←</button>
+        </div>
+      </div>
 
       <!-- المرحلة 2: البيانات الشخصية والأكاديمية -->
-      <section data-panel="2" hidden>
-        <div class="step-header">
-          <span class="step-eyebrow">المرحلة 2 من 5</span>
-          <h4 class="step-title">البيانات الشخصية والأكاديمية</h4>
-          <p class="step-desc">تُستعمل معلومات التواصل لإشعار المترشحين المقبولين فقط.</p>
+      <div class="step-panel" data-panel="2" hidden>
+        <div class="step-heading">
+          <h3>البيانات الأساسية</h3>
+          <p>تُستخدم وسيلة التواصل لإشعار المترشحين المقبولين فقط.</p>
         </div>
 
-        <div class="field-grid">
+        <div class="field-stack">
           <div class="field">
             <label for="f-name"><span>الاسم واللقب الكامل <span class="req">*</span></span></label>
-            <input id="f-name" type="text" maxlength="100" placeholder="اكتب اسمك ولقبك الكامل" autocomplete="name">
+            <input id="f-name" type="text" maxlength="100" placeholder="اكتب اسمك ولقبك الكامل" autocomplete="name" enterkeyhint="next">
             <p class="err-text" data-err="f-name" hidden></p>
           </div>
 
           <div class="field-row-2">
             <div class="field">
               <label for="f-spec"><span>التخصص / الشعبة <span class="req">*</span></span></label>
-              <input id="f-spec" type="text" maxlength="120" placeholder="مثال: العلوم الإسلامية">
+              <input id="f-spec" type="text" maxlength="120" placeholder="مثال: العلوم الإسلامية" enterkeyhint="next">
               <p class="err-text" data-err="f-spec" hidden></p>
             </div>
             <div class="field">
@@ -667,126 +900,115 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
           <div class="field-row-2">
             <div class="field">
               <label for="f-phone"><span>رقم الهاتف (واتساب) <span class="req">*</span></span></label>
-              <input id="f-phone" type="tel" dir="ltr" inputmode="tel" maxlength="25" placeholder="06xxxxxxxx" autocomplete="tel">
+              <input id="f-phone" type="tel" dir="ltr" inputmode="tel" maxlength="25" placeholder="06xxxxxxxx" autocomplete="tel" enterkeyhint="next">
               <p class="err-text" data-err="f-phone" hidden></p>
             </div>
             <div class="field">
               <label for="f-email"><span>البريد الإلكتروني <span class="req">*</span></span></label>
-              <input id="f-email" type="email" dir="ltr" maxlength="120" placeholder="name@example.com" autocomplete="email">
+              <input id="f-email" type="email" dir="ltr" inputmode="email" maxlength="120" placeholder="name@example.com" autocomplete="email" enterkeyhint="done">
               <p class="err-text" data-err="f-email" hidden></p>
             </div>
           </div>
 
-          <div class="section-divider"></div>
+          <div class="divider"></div>
 
           <div class="field">
-            <div class="field-label"><span>هل سبق لك الانخراط في نادٍ جامعي أو مبادرة طلابية؟ <span class="req">*</span></span></div>
-            <div class="choice-grid cols-2" id="exp-group">
-              <button class="choice-card compact" type="button" data-exp="نعم">
-                <span class="choice-indicator" aria-hidden="true"></span>
-                <span class="choice-body"><strong>نعم</strong></span>
-              </button>
-              <button class="choice-card compact" type="button" data-exp="لا">
-                <span class="choice-indicator" aria-hidden="true"></span>
-                <span class="choice-body"><strong>لا</strong></span>
-              </button>
+            <div class="field-label"><span>هل سبق لك الانخراط في نادٍ جامعي؟ <span class="req">*</span></span></div>
+            <div class="seg-wrap" id="exp-group">
+              <button class="seg-btn" type="button" data-exp="نعم">نعم</button>
+              <button class="seg-btn" type="button" data-exp="لا">لا</button>
             </div>
             <p class="err-text" data-err="exp-group" hidden></p>
           </div>
 
           <div class="field" id="exp-details-wrap" hidden>
             <label for="f-exp-details">
-              <span>اسم النادي أو المبادرة والدور الذي أدّيته بإيجاز</span>
+              <span>اسم النادي أو المبادرة ودورك بإيجاز</span>
               <span class="opt-tag">اختياري</span>
             </label>
-            <input id="f-exp-details" type="text" maxlength="350" placeholder="اذكر اسم النادي/المبادرة ومهمتك باختصار">
+            <input id="f-exp-details" type="text" maxlength="350" placeholder="مثال: عضو الخلية الإعلامية بنادي..." enterkeyhint="done">
           </div>
         </div>
 
-        <div class="modal-actions">
+        <div class="form-actions">
           <button class="btn-secondary" type="button" data-prev="1">رجوع</button>
           <button class="btn-primary" type="button" data-next="3">التالي: اللجان ←</button>
         </div>
-      </section>
+      </div>
 
-      <!-- المرحلة 3: اختيار اللجان والتفرغ -->
-      <section data-panel="3" hidden>
-        <div class="step-header">
-          <span class="step-eyebrow">المرحلة 3 من 5</span>
-          <h4 class="step-title">اختيار اللجان والتفرغ</h4>
-          <p class="step-desc">اختر اللجنة التي تتناسب مع ميولك ومهاراتك، وحدّد وقتك المتاح بواقعية.</p>
+      <!-- المرحلة 3: اللجان والتفرغ (مبسطة بقائمة منسدلة للاحتياطية) -->
+      <div class="step-panel" data-panel="3" hidden>
+        <div class="step-heading">
+          <h3>اختيار اللجان والوقت المتاح</h3>
+          <p>اختر لجنة واحدة أساسية تناسب ميولك.</p>
         </div>
 
-        <div class="field-grid">
+        <div class="field-stack">
           <div class="field">
             <div class="field-label"><span>اللجنة الأساسية <span class="req">*</span></span></div>
-            <div class="choice-grid" id="primary-committee-list"></div>
+            <div class="choice-list" id="primary-committee-list"></div>
             <p class="err-text" data-err="primary-committee-list" hidden></p>
           </div>
 
           <div class="field">
-            <div class="field-label"><span>اللجنة الاحتياطية (في حال اكتمال العدد في اللجنة الأساسية) <span class="req">*</span></span></div>
-            <div class="choice-grid" id="backup-committee-list"></div>
-            <p class="err-text" data-err="backup-committee-list" hidden></p>
+            <label for="f-backup-committee"><span>اللجنة الاحتياطية <span class="req">*</span></span></label>
+            <select id="f-backup-committee">
+              <option value="">اختر خيارًا احتياطيًا...</option>
+            </select>
+            <p class="field-hint">في حال اكتمال العدد في لجنتك الأساسية.</p>
+            <p class="err-text" data-err="f-backup-committee" hidden></p>
           </div>
 
           <div class="field">
-            <div class="field-label"><span>متوسط الوقت الأسبوعي المتاح دون الإخلال بدراستك <span class="req">*</span></span></div>
-            <div class="choice-grid cols-3" id="time-group">
-              <button class="choice-card" type="button" data-time="أقل من 3 ساعات">
-                <span class="choice-body"><strong>أقل من 3 ساعات</strong></span>
-              </button>
-              <button class="choice-card" type="button" data-time="من 3 إلى 6 ساعات">
-                <span class="choice-body"><strong>من 3 إلى 6 ساعات</strong></span>
-              </button>
-              <button class="choice-card" type="button" data-time="أكثر من 6 ساعات">
-                <span class="choice-body"><strong>أكثر من 6 ساعات</strong></span>
-              </button>
+            <div class="field-label"><span>الوقت الأسبوعي المتاح للأنشطة <span class="req">*</span></span></div>
+            <div class="seg-wrap time-opts" id="time-group">
+              <button class="seg-btn" type="button" data-time="أقل من 3 ساعات">أقل من 3 ساعات</button>
+              <button class="seg-btn" type="button" data-time="من 3 إلى 6 ساعات">3 إلى 6 ساعات</button>
+              <button class="seg-btn" type="button" data-time="أكثر من 6 ساعات">أكثر من 6 ساعات</button>
             </div>
             <p class="err-text" data-err="time-group" hidden></p>
           </div>
         </div>
 
-        <div class="modal-actions">
+        <div class="form-actions">
           <button class="btn-secondary" type="button" data-prev="2">رجوع</button>
-          <button class="btn-primary" type="button" data-next="4">التالي: المهارات والاختبار ←</button>
+          <button class="btn-primary" type="button" data-next="4">التالي: المهارات ←</button>
         </div>
-      </section>
+      </div>
 
-      <!-- المرحلة 4: المهارات والاختبار العملي المصغّر -->
-      <section data-panel="4" hidden>
-        <div class="step-header">
-          <span class="step-eyebrow">المرحلة 4 من 5</span>
-          <h4 class="step-title">المهارات والاختبار العملي المصغّر</h4>
-          <p class="step-desc">أجب بوضوح واختصار؛ جودة الفكرة أهم من طول الإجابة.</p>
+      <!-- المرحلة 4: المهارات (شرائح Chips مرنة) والاختبار العملي -->
+      <div class="step-panel" data-panel="4" hidden>
+        <div class="step-heading">
+          <h3>المهارات والاختبار المصغّر</h3>
+          <p>أجب بوضوح واختصار؛ جودة الفكرة أهم من طولها.</p>
         </div>
 
-        <div class="field-grid">
+        <div class="field-stack">
           <div class="field">
             <div class="field-label">
-              <span>حدّد المهارات التي تتقنها أو تسعى لتطويرها عمليًا <span class="req">*</span></span>
-              <span class="opt-tag">اختر واحدة أو أكثر</span>
+              <span>المهارات التي تتقنها أو تسعى لتطويرها <span class="req">*</span></span>
+              <span class="opt-tag" id="skills-counter">اختر واحدة أو أكثر</span>
             </div>
-            <div class="choice-grid" id="skills-list"></div>
+            <div class="chips-wrap" id="skills-list"></div>
             <p class="err-text" data-err="skills-list" hidden></p>
           </div>
 
           <div class="field">
             <label for="f-portfolio">
-              <span>رابط ملف أعمال أو نماذج سابقة</span>
+              <span>رابط أعمال أو نماذج سابقة</span>
               <span class="opt-tag" id="portfolio-tag">اختياري</span>
             </label>
-            <input id="f-portfolio" type="url" dir="ltr" maxlength="350" placeholder="https://drive.google.com/...">
-            <p class="field-hint">Portfolio / Google Drive / منشور أو تصميم سابق.</p>
+            <input id="f-portfolio" type="url" dir="ltr" maxlength="350" placeholder="https://drive.google.com/..." enterkeyhint="next">
+            <p class="field-hint">Google Drive أو منشور أو تصميم سابق.</p>
             <p class="err-text" data-err="f-portfolio" hidden></p>
           </div>
 
-          <div class="section-divider"></div>
+          <div class="divider"></div>
 
           <div class="field">
             <label for="f-vision"><span>سؤال الرؤية والمبادرة <span class="req">*</span></span></label>
-            <p class="field-hint" style="margin:0 0 6px;">في 3 إلى 4 أسطر، ما الفكرة أو المبادرة العملية التي تقترحها خلال هذا الموسم لإضافة قيمة حقيقية للجنة التي اخترتها؟</p>
-            <textarea id="f-vision" maxlength="1200" placeholder="اكتب فكرتك أو مبادرتك بإيجاز ووضوح..."></textarea>
+            <p class="field-hint" style="margin:0 0 7px;">في 3 إلى 4 أسطر، ما الفكرة أو المبادرة العملية التي تقترحها هذا الموسم لإضافة قيمة للجنة التي اخترتها؟</p>
+            <textarea id="f-vision" maxlength="1200" placeholder="اكتب فكرتك بإيجاز ووضوح..."></textarea>
             <div class="char-count" id="count-vision">0 / 1200</div>
             <p class="err-text" data-err="f-vision" hidden></p>
           </div>
@@ -797,58 +1019,64 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
               <strong id="task-committee-label">المهمة الخاصة بلجنتك الأساسية</strong>
               <p id="task-prompt-text"></p>
             </div>
-            <textarea id="f-task" maxlength="1500" placeholder="اكتب إجابتك عن المهمة التطبيقية أعلاه..."></textarea>
+            <textarea id="f-task" maxlength="1500" placeholder="اكتب إجابتك هنا..."></textarea>
             <div class="char-count" id="count-task">0 / 1500</div>
             <p class="err-text" data-err="f-task" hidden></p>
           </div>
         </div>
 
-        <div class="modal-actions">
+        <div class="form-actions">
           <button class="btn-secondary" type="button" data-prev="3">رجوع</button>
-          <button class="btn-primary" type="button" data-next="5">مراجعة الطلب والإقرار ←</button>
+          <button class="btn-primary" type="button" data-next="5">مراجعة وإرسال ←</button>
         </div>
-      </section>
+      </div>
 
       <!-- المرحلة 5: المراجعة والإقرار النهائي -->
-      <section data-panel="5" hidden>
-        <div class="step-header">
-          <span class="step-eyebrow">المرحلة 5 من 5</span>
-          <h4 class="step-title">مراجعة البيانات والإقرار</h4>
-          <p class="step-desc">تحقّق من اختياراتك قبل إرسال الطلب النهائي.</p>
+      <div class="step-panel" data-panel="5" hidden>
+        <div class="step-heading">
+          <h3>مراجعة الطلب والإقرار</h3>
+          <p>تحقّق من معلوماتك قبل الإرسال النهائي.</p>
         </div>
 
-        <div class="review-card">
+        <div class="review-group">
           <div class="review-head">
-            <span>ملخص طلب الانخراط</span>
-            <button class="review-edit" type="button" data-goto="2">تعديل البيانات</button>
+            <span>البيانات الشخصية</span>
+            <button class="review-edit" type="button" data-goto="2">تعديل</button>
           </div>
-          <dl class="review-list" id="review-list"></dl>
+          <dl class="review-list" id="review-personal"></dl>
+        </div>
+
+        <div class="review-group">
+          <div class="review-head">
+            <span>اللجان والمهارات</span>
+            <button class="review-edit" type="button" data-goto="3">تعديل اللجان</button>
+          </div>
+          <dl class="review-list" id="review-committees"></dl>
         </div>
 
         <label class="pledge-card" id="pledge-card" for="f-pledge">
           <input id="f-pledge" type="checkbox">
-          <span>أُقرّ بأنني مسجّل بصفة نظامية خلال السنة الجامعية الجارية (2026/2027) في كلية العلوم الإنسانية والاجتماعية وغير منتمٍ إلى أي تنظيم طلابي أو نقابي، وبصحة المعلومات المذكورة أعلاه، وألتزم باحترام النظام الداخلي لنادي الشيخ الطاهر سرايش، وبروح العمل الجماعي، وبالمشاركة الجادة خلال الفترة التجريبية (أسبوعان) قبل تثبيت العضوية النهائية.</span>
+          <span>أُقرّ بأنني مسجّل بصفة نظامية للموسم (2026/2027) في كلية العلوم الإنسانية والاجتماعية وغير منتمٍ لأي تنظيم طلابي أو نقابي، وبصحة المعلومات المذكورة أعلاه، وألتزم بالنظام الداخلي للنادي والعمل الجماعي والمشاركة الجادة خلال الفترة التجريبية (أسبوعان).</span>
         </label>
         <p class="err-text" data-err="pledge-card" hidden></p>
 
         <p class="privacy-note" id="privacy-note">تُستخدم بياناتك حصريًا لأغراض دراسة طلب الانخراط والتواصل معك، ولا تُشارك مع أي طرف خارجي.</p>
-
         <div class="form-alert" id="form-msg" role="alert" hidden></div>
 
-        <div class="modal-actions">
+        <div class="form-actions">
           <button class="btn-secondary" type="button" data-prev="4">رجوع</button>
           <button class="btn-primary" id="submit-join" type="submit">إرسال طلب الانخراط</button>
         </div>
-      </section>
+      </div>
     </form>
 
-    <!-- شاشة التأكيد النهائية -->
-    <section class="confirm-wrap" id="confirm-view" hidden aria-live="polite">
+    <!-- شاشة التأكيد النهائية الهادئة -->
+    <div class="confirm-wrap" id="confirm-view" hidden aria-live="polite">
       <span class="demo-pill" id="demo-pill" hidden>وضع تجريبي — لم يُحفظ الطلب فعليًا</span>
       <div class="confirm-badge" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
       </div>
-      <h4>وصلنا طلبك بنجاح</h4>
+      <h3>وصلنا طلبك بنجاح</h3>
       <p class="confirm-lead">شكرًا لمبادرتك ورغبتك الصادقة في الانضمام إلى نادي الشيخ الطاهر سرايش. نراجع كل طلب بعناية، وسنتواصل معك عبر واتساب أو البريد الإلكتروني في حال الترشّح للمرحلة القادمة.</p>
 
       <div class="status-track" aria-label="مسار الفرز">
@@ -867,9 +1095,9 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
       </div>
 
       <button class="btn-primary" id="done-join" type="button" style="width:100%; max-width:300px;">العودة إلى البوابة</button>
-    </section>
+    </div>
   </div>
-</dialog>
+</section>
 
 <div class="toast" id="toast" role="status"></div>
 
@@ -877,14 +1105,14 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
 (function () {
   const $ = id => document.getElementById(id);
   const toastEl = $("toast");
-  function showToast(msg, ms = 3800) {
+  function showToast(msg, ms = 3600) {
     toastEl.textContent = msg;
     toastEl.classList.add("show");
     clearTimeout(toastEl._t);
     toastEl._t = setTimeout(() => toastEl.classList.remove("show"), ms);
   }
 
-  // 1. اكتشاف مصدر الزيارة وإعادة ترتيب البطاقات بذكاء
+  // 1. اكتشاف مصدر الزيارة وإعادة ترتيب البطاقات
   const ua = (navigator.userAgent || "").toLowerCase();
   const isAndroid = ua.includes("android");
   const isIOS = /iphone|ipad|ipod/.test(ua);
@@ -920,7 +1148,7 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
     }
   }
 
-  // 2. الروابط العميقة (Deep Links) مع Fallback آمن للويب + رسالة الترحيب عند العودة
+  // 2. الروابط العميقة (Deep Links) مع Fallback للويب ورسالة ترحيب
   const deepLinks = {
     fb: {
       web: "https://www.facebook.com/tahrsraych.club",
@@ -985,7 +1213,15 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
     }
   };
 
-  // 4. ثوابت استمارة الانخراط (تُحدَّث اللجان تلقائيًا من config.json إن وُجدت)
+  // 4. بيانات استمارة الانخراط (تُحدّث من config.json إن وُجدت)
+  const STEP_TITLES = {
+    1: "شروط الانضمام",
+    2: "البيانات الأساسية",
+    3: "اللجان والوقت",
+    4: "المهارات والاختبار",
+    5: "المراجعة والإقرار"
+  };
+
   const DEFAULT_COMMITTEES = [
     {
       id: "science",
@@ -1032,9 +1268,10 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
 
   let appConfig = null;
   let committees = DEFAULT_COMMITTEES;
-  let joinReadyMode = "off"; // "script" | "fallback" | "demo" | "off"
+  let joinReadyMode = "off";
   let currentStep = 1;
-  let maxReachedStep = 1;
+  let inJoinView = false;
+  let justSubmitted = false;
 
   const state = {
     hasExperience: "",
@@ -1087,7 +1324,10 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(val || "").trim());
   }
 
-  // قراءة config.json وتفعيل الزر والنبض الحيّ
+  function scrollTopSmooth() {
+    try { window.scrollTo(0, 0); } catch (_) { document.documentElement.scrollTop = 0; }
+  }
+
   async function initConfig() {
     try {
       const res = await fetch("config.json?v=" + Date.now(), { cache: "no-store" });
@@ -1145,6 +1385,10 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
 
           buildDynamicOptions();
           $("join-trigger").hidden = false;
+
+          if (location.hash === "#join" && joinReadyMode !== "fallback") {
+            openJoin(false);
+          }
         }
       }
     }
@@ -1157,17 +1401,16 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
       if (link === "#join") {
         $("pulse-bar").addEventListener("click", e => {
           e.preventDefault();
-          openJoin();
+          openJoin(true);
         });
       }
       $("pulse-bar").hidden = false;
     }
   }
 
-  // بناء بطاقات اللجان والمهارات بأمان عبر عناصر DOM
   function buildDynamicOptions() {
     renderPrimaryCommittees();
-    renderBackupCommittees();
+    renderBackupSelect();
     renderSkills();
   }
 
@@ -1178,9 +1421,9 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "choice-card" + (state.primaryCommittee === c.name ? " selected" : "");
-      const ind = document.createElement("span");
-      ind.className = "choice-indicator";
-      ind.setAttribute("aria-hidden", "true");
+      const dot = document.createElement("span");
+      dot.className = "choice-dot";
+      dot.setAttribute("aria-hidden", "true");
       const body = document.createElement("span");
       body.className = "choice-body";
       const strong = document.createElement("strong");
@@ -1188,7 +1431,7 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
       const desc = document.createElement("span");
       desc.textContent = c.desc;
       body.append(strong, desc);
-      btn.append(ind, body);
+      btn.append(dot, body);
 
       btn.addEventListener("click", () => {
         state.primaryCommitteeId = c.id;
@@ -1198,7 +1441,7 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
         }
         clearError("primary-committee-list");
         renderPrimaryCommittees();
-        renderBackupCommittees();
+        renderBackupSelect();
         syncCommitteeDependentUI();
         saveDraft();
       });
@@ -1206,44 +1449,40 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
     });
   }
 
-  function renderBackupCommittees() {
-    const wrap = $("backup-committee-list");
-    wrap.textContent = "";
-    const options = committees.map(c => ({ name: c.name, isPrimary: c.name === state.primaryCommittee }));
-    options.push({ name: BACKUP_ONLY_LABEL, isPrimary: false });
+  function renderBackupSelect() {
+    const sel = $("f-backup-committee");
+    sel.textContent = "";
 
-    options.forEach(opt => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "choice-card compact" + (state.backupCommittee === opt.name ? " selected" : "");
-      if (opt.isPrimary) btn.disabled = true;
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = "اختر لجنة احتياطية أو خيارًا...";
+    sel.appendChild(placeholder);
 
-      const ind = document.createElement("span");
-      ind.className = "choice-indicator";
-      ind.setAttribute("aria-hidden", "true");
-      const body = document.createElement("span");
-      body.className = "choice-body";
-      const strong = document.createElement("strong");
-      strong.textContent = opt.name;
-      body.append(strong);
-      if (opt.isPrimary) {
-        const tag = document.createElement("span");
-        tag.className = "pill-disabled";
-        tag.textContent = "مختارة كلجنة أساسية";
-        body.append(tag);
-      }
-      btn.append(ind, body);
-
-      btn.addEventListener("click", () => {
-        if (opt.isPrimary) return;
-        state.backupCommittee = opt.name;
-        clearError("backup-committee-list");
-        renderBackupCommittees();
-        saveDraft();
-      });
-      wrap.appendChild(btn);
+    committees.forEach(c => {
+      if (c.name === state.primaryCommittee) return;
+      const opt = document.createElement("option");
+      opt.value = c.name;
+      opt.textContent = c.name;
+      sel.appendChild(opt);
     });
+
+    const onlyOpt = document.createElement("option");
+    onlyOpt.value = BACKUP_ONLY_LABEL;
+    onlyOpt.textContent = BACKUP_ONLY_LABEL;
+    sel.appendChild(onlyOpt);
+
+    if (state.backupCommittee && state.backupCommittee !== state.primaryCommittee) {
+      sel.value = state.backupCommittee;
+    } else {
+      sel.value = "";
+    }
   }
+
+  $("f-backup-committee").addEventListener("change", () => {
+    state.backupCommittee = $("f-backup-committee").value;
+    clearError("f-backup-committee");
+    saveDraft();
+  });
 
   function renderSkills() {
     const wrap = $("skills-list");
@@ -1252,18 +1491,28 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
       const btn = document.createElement("button");
       btn.type = "button";
       const active = state.skills.includes(skill);
-      btn.className = "choice-card checkbox compact" + (active ? " selected" : "");
+      btn.className = "chip-btn" + (active ? " selected" : "");
       btn.setAttribute("aria-pressed", active ? "true" : "false");
 
-      const ind = document.createElement("span");
-      ind.className = "choice-indicator";
-      ind.setAttribute("aria-hidden", "true");
-      const body = document.createElement("span");
-      body.className = "choice-body";
-      const strong = document.createElement("strong");
-      strong.textContent = skill;
-      body.append(strong);
-      btn.append(ind, body);
+      const mark = document.createElement("span");
+      mark.className = "chip-mark";
+      mark.setAttribute("aria-hidden", "true");
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "3.2");
+      svg.setAttribute("stroke-linecap", "round");
+      svg.setAttribute("stroke-linejoin", "round");
+      const poly = document.createElementNS(svgNS, "polyline");
+      poly.setAttribute("points", "20 6 9 17 4 12");
+      svg.appendChild(poly);
+      mark.appendChild(svg);
+
+      const text = document.createElement("span");
+      text.textContent = skill;
+      btn.append(mark, text);
 
       btn.addEventListener("click", () => {
         const i = state.skills.indexOf(skill);
@@ -1271,16 +1520,27 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
         else state.skills.push(skill);
         clearError("skills-list");
         renderSkills();
+        updateSkillsCounter();
         saveDraft();
       });
       wrap.appendChild(btn);
     });
+    updateSkillsCounter();
+  }
+
+  function updateSkillsCounter() {
+    const c = state.skills.length;
+    const tag = $("skills-counter");
+    if (c === 0) tag.textContent = "اختر واحدة أو أكثر";
+    else if (c === 1) tag.textContent = "تم اختيار مهارة";
+    else if (c === 2) tag.textContent = "تم اختيار مهارتين";
+    else tag.textContent = "تم اختيار " + c;
   }
 
   function syncCommitteeDependentUI() {
     const chosen = committees.find(c => c.name === state.primaryCommittee) || committees[0];
     $("task-committee-label").textContent = chosen
-      ? ("مهمة " + chosen.name + " (لجنتك الأساسية)")
+      ? ("مهمة " + chosen.name)
       : "المهمة الخاصة بلجنتك الأساسية";
     $("task-prompt-text").textContent = chosen ? chosen.taskPrompt : "";
 
@@ -1385,8 +1645,8 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
       if (!state.hasExperience) fail("exp-group", "يرجى اختيار نعم أو لا.");
     } else if (step === 3) {
       if (!state.primaryCommittee) fail("primary-committee-list", "يرجى اختيار اللجنة الأساسية.");
-      if (!state.backupCommittee) fail("backup-committee-list", "يرجى اختيار لجنة احتياطية أو خيار اللجنة الأساسية فقط.");
-      else if (state.backupCommittee === state.primaryCommittee) fail("backup-committee-list", "يجب أن تختلف اللجنة الاحتياطية عن الأساسية.");
+      if (!state.backupCommittee) fail("f-backup-committee", "يرجى اختيار لجنة احتياطية أو خيار اللجنة الأساسية فقط.");
+      else if (state.backupCommittee === state.primaryCommittee) fail("f-backup-committee", "يجب أن تختلف اللجنة الاحتياطية عن الأساسية.");
       if (!state.weeklyTime) fail("time-group", "يرجى تحديد متوسط الوقت الأسبوعي المتاح.");
     } else if (step === 4) {
       if (state.skills.length === 0) fail("skills-list", "يرجى تحديد مهارة واحدة على الأقل.");
@@ -1412,23 +1672,8 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
     return true;
   }
 
-  function renderReviewSummary() {
-    const list = $("review-list");
-    list.textContent = "";
-    const skillCountLabel = state.skills.length === 1
-      ? "مهارة واحدة"
-      : (state.skills.length === 2 ? "مهارتان" : state.skills.length + " مهارات");
-    const rows = [
-      ["الاسم واللقب", $("f-name").value.trim()],
-      ["التخصص والمستوى", $("f-spec").value.trim() + " — " + $("f-level").value],
-      ["واتساب", cleanPhone($("f-phone").value)],
-      ["البريد الإلكتروني", $("f-email").value.trim()],
-      ["خبرة سابقة", state.hasExperience + (state.hasExperience === "نعم" && $("f-exp-details").value.trim() ? " (" + $("f-exp-details").value.trim() + ")" : "")],
-      ["اللجنة الأساسية", state.primaryCommittee],
-      ["اللجنة الاحتياطية", state.backupCommittee],
-      ["الوقت الأسبوعي", state.weeklyTime],
-      ["المهارات المختارة", skillCountLabel]
-    ];
+  function appendReviewRows(container, rows) {
+    container.textContent = "";
     rows.forEach(([k, v]) => {
       const wrap = document.createElement("div");
       wrap.className = "review-item";
@@ -1437,101 +1682,141 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
       const dd = document.createElement("dd");
       dd.textContent = v;
       wrap.append(dt, dd);
-      list.appendChild(wrap);
+      container.appendChild(wrap);
     });
   }
 
-  const modal = $("join-modal");
-  function openModalSafe() {
-    if (typeof modal.showModal === "function") modal.showModal();
-    else modal.setAttribute("open", "");
-  }
-  function closeModalSafe() {
-    if (typeof modal.close === "function") modal.close();
-    else modal.removeAttribute("open");
+  function renderReviewSummary() {
+    appendReviewRows($("review-personal"), [
+      ["الاسم واللقب", $("f-name").value.trim()],
+      ["التخصص والمستوى", $("f-spec").value.trim() + " — " + $("f-level").value],
+      ["واتساب", cleanPhone($("f-phone").value)],
+      ["البريد الإلكتروني", $("f-email").value.trim()],
+      ["خبرة سابقة", state.hasExperience + (state.hasExperience === "نعم" && $("f-exp-details").value.trim() ? " (" + $("f-exp-details").value.trim() + ")" : "")]
+    ]);
+
+    const skillCountLabel = state.skills.length === 1
+      ? "مهارة واحدة"
+      : (state.skills.length === 2 ? "مهارتان" : state.skills.length + " مهارات");
+    appendReviewRows($("review-committees"), [
+      ["اللجنة الأساسية", state.primaryCommittee],
+      ["اللجنة الاحتياطية", state.backupCommittee],
+      ["الوقت الأسبوعي", state.weeklyTime],
+      ["المهارات المختارة", skillCountLabel]
+    ]);
   }
 
-  function setStep(n) {
+  // التبديل بين البوابة والاستمارة مع دعم زر الرجوع في الهاتف (History API)
+  function showPortalView(cleanUrl) {
+    inJoinView = false;
+    justSubmitted = false;
+    $("join-view").hidden = true;
+    $("portal-view").hidden = false;
+    if (cleanUrl && location.hash === "#join") {
+      try { history.replaceState(null, "", location.pathname + location.search); } catch (_) {}
+    }
+    scrollTopSmooth();
+  }
+
+  function renderStep(n) {
     currentStep = n;
-    if (n > maxReachedStep) maxReachedStep = n;
     $("join-form").hidden = false;
     $("confirm-view").hidden = true;
-    $("stepper").hidden = false;
+    $("topbar-counter").hidden = false;
+    $("topbar-counter").textContent = n + " / 5";
+    $("topbar-title").textContent = STEP_TITLES[n] || "استمارة الانخراط";
+    $("progress-fill").style.width = (n * 20) + "%";
 
     document.querySelectorAll("[data-panel]").forEach(sec => {
       sec.hidden = Number(sec.getAttribute("data-panel")) !== n;
     });
-    document.querySelectorAll(".step-node").forEach(node => {
-      const s = Number(node.getAttribute("data-step"));
-      node.classList.toggle("active", s === n);
-      node.classList.toggle("done", s < n);
-      node.classList.toggle("clickable", s <= maxReachedStep && s !== n);
-    });
 
     if (n === 4) syncCommitteeDependentUI();
     if (n === 5) renderReviewSummary();
-    $("modal-body").scrollTop = 0;
+    scrollTopSmooth();
   }
 
-  document.querySelectorAll("[data-next]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const next = Number(btn.getAttribute("data-next"));
-      if (currentStep >= 2 && !validateStep(currentStep)) return;
-      setStep(next);
-    });
-  });
+  function goToStep(n, pushHist) {
+    clearAllErrors();
+    renderStep(n);
+    if (pushHist) {
+      try { history.pushState({ view: "join", step: n }, "", "#join"); } catch (_) {}
+    }
+  }
 
-  document.querySelectorAll("[data-prev]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      clearAllErrors();
-      setStep(Number(btn.getAttribute("data-prev")));
-    });
-  });
-
-  document.querySelectorAll("[data-goto]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      clearAllErrors();
-      setStep(Number(btn.getAttribute("data-goto")));
-    });
-  });
-
-  document.querySelectorAll(".step-node").forEach(node => {
-    node.addEventListener("click", () => {
-      const target = Number(node.getAttribute("data-step"));
-      if (target <= maxReachedStep && target !== currentStep && $("confirm-view").hidden) {
-        if (target > currentStep) {
-          for (let s = currentStep; s < target; s++) {
-            if (s >= 2 && !validateStep(s)) {
-              if (s !== currentStep) setStep(s);
-              return;
-            }
-          }
-        }
-        setStep(target);
-      }
-    });
-  });
-
-  function openJoin() {
+  function openJoin(pushHist) {
     if (joinReadyMode === "fallback") {
       const url = safeHref(appConfig.join.fallbackFormUrl, false);
       if (url) window.open(url, "_blank", "noopener");
       return;
     }
     if (joinReadyMode === "off") return;
+
+    inJoinView = true;
+    justSubmitted = false;
     clearAllErrors();
     restoreDraft();
     syncCommitteeDependentUI();
     updateCounters();
-    setStep(1);
-    openModalSafe();
+    $("portal-view").hidden = true;
+    $("join-view").hidden = false;
+    renderStep(1);
+    if (pushHist) {
+      try { history.pushState({ view: "join", step: 1 }, "", "#join"); } catch (_) {}
+    } else {
+      try { history.replaceState({ view: "join", step: 1 }, "", "#join"); } catch (_) {}
+    }
   }
 
-  $("join-trigger").onclick = openJoin;
-  $("modal-close").onclick = closeModalSafe;
-  $("done-join").onclick = closeModalSafe;
+  function handleBackPress() {
+    if (justSubmitted || currentStep <= 1) {
+      showPortalView(true);
+      return;
+    }
+    if (history.state && history.state.view === "join" && history.state.step > 1) {
+      history.back();
+    } else {
+      goToStep(currentStep - 1, false);
+    }
+  }
 
-  // حفظ واسترجاع المسودة الكاملة تلقائيًا
+  window.addEventListener("popstate", e => {
+    if (!inJoinView) {
+      if (e.state && e.state.view === "join" && joinReadyMode !== "off" && joinReadyMode !== "fallback") {
+        openJoin(false);
+      }
+      return;
+    }
+    if (justSubmitted || !e.state || e.state.view !== "join") {
+      showPortalView(false);
+      return;
+    }
+    renderStep(Number(e.state.step) || 1);
+  });
+
+  $("join-trigger").addEventListener("click", () => openJoin(true));
+  $("topbar-back").addEventListener("click", handleBackPress);
+  $("done-join").addEventListener("click", () => showPortalView(true));
+
+  document.querySelectorAll("[data-next]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const next = Number(btn.getAttribute("data-next"));
+      if (currentStep >= 2 && !validateStep(currentStep)) return;
+      goToStep(next, true);
+    });
+  });
+
+  document.querySelectorAll("[data-prev]").forEach(btn => {
+    btn.addEventListener("click", handleBackPress);
+  });
+
+  document.querySelectorAll("[data-goto]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      goToStep(Number(btn.getAttribute("data-goto")), true);
+    });
+  });
+
+  // حفظ واسترجاع المسودة تلقائيًا
   function saveDraft() {
     try {
       const payload = {
@@ -1593,7 +1878,7 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
       }
 
       renderPrimaryCommittees();
-      renderBackupCommittees();
+      renderBackupSelect();
       renderSkills();
       $("draft-banner").hidden = false;
     } catch (_) {
@@ -1609,12 +1894,11 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
     state.backupCommittee = "";
     state.weeklyTime = "";
     state.skills = [];
-    maxReachedStep = 1;
     $("exp-details-wrap").hidden = true;
     $("pledge-card").classList.remove("checked");
     document.querySelectorAll("[data-exp], [data-time]").forEach(b => b.classList.remove("selected"));
     renderPrimaryCommittees();
-    renderBackupCommittees();
+    renderBackupSelect();
     renderSkills();
     updateCounters();
     $("draft-banner").hidden = true;
@@ -1623,7 +1907,7 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
   $("draft-clear").addEventListener("click", () => {
     try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
     resetAllForm();
-    showToast("تم مسح المسودة المحفوظة");
+    showToast("تم مسح المسودة");
   });
 
   ["f-name", "f-spec", "f-level", "f-phone", "f-email", "f-exp-details", "f-portfolio", "f-vision", "f-task"].forEach(id => {
@@ -1641,7 +1925,7 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
     e.preventDefault();
     for (const s of [2, 3, 4, 5]) {
       if (!validateStep(s)) {
-        if (s !== currentStep) setStep(s);
+        if (s !== currentStep) goToStep(s, true);
         return;
       }
     }
@@ -1681,7 +1965,7 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
     };
 
     btn.disabled = true;
-    btn.textContent = "جارٍ إرسال الطلب...";
+    btn.textContent = "جارٍ الإرسال...";
 
     try {
       if (joinReadyMode === "script") {
@@ -1711,11 +1995,15 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
         localStorage.setItem(LAST_SUBMIT_KEY, String(Date.now()));
       } catch (_) {}
 
+      justSubmitted = true;
       resetAllForm();
       $("join-form").hidden = true;
-      $("stepper").hidden = true;
+      $("topbar-counter").hidden = true;
+      $("topbar-title").textContent = "تم الاستلام";
+      $("progress-fill").style.width = "100%";
       $("confirm-view").hidden = false;
-      $("modal-body").scrollTop = 0;
+      try { history.replaceState({ view: "done" }, "", "#join"); } catch (_) {}
+      scrollTopSmooth();
     } catch (err) {
       msg.textContent = (err && err.message && err.message.length < 110)
         ? err.message
