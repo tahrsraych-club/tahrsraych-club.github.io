@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#09182c">
+<title>استوديو التهاني | نادي الشيخ الطاهر سرايش</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/jpeg" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<style>
+:root { --navy: #0B2C58; --deep: #081324; --gold: #d6b268; --bright: #ead097; --ivory: #f7f3ea; --soft: #bcc9da; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  min-height: 100svh; color: #fff; font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  background-color: var(--deep);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' fill='none' stroke='%23C99A3B' stroke-opacity='.065'%3E%3Cpath d='M25 25h26v26H25z'/%3E%3Cpath d='M38 19.6L56.4 38 38 56.4 19.6 38z'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 50% 0%, rgba(11,44,88,.95), transparent 72%);
+  padding: 20px 16px max(30px, env(safe-area-inset-bottom));
+}
+.wrap { max-width: 490px; margin: 0 auto; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+.back { color: var(--bright); text-decoration: none; font-size: 13.5px; font-weight: 600; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(214,178,104,.45); background: rgba(8,19,36,.6); white-space: nowrap; }
+h1 { font-family: 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif; font-size: 19px; color: var(--bright); }
+p.sub { font-size: 13.5px; color: var(--soft); line-height: 1.75; margin-bottom: 16px; }
+.panel {
+  padding: 16px; border-radius: 18px;
+  background: rgba(255,255,255,.045); border: 1px solid rgba(214,178,104,.28);
+}
+label { display: block; font-size: 13.5px; font-weight: 600; color: var(--ivory); margin: 13px 0 6px; }
+label:first-child { margin-top: 0; }
+input, select {
+  width: 100%; min-height: 48px; padding: 11px 14px; border-radius: 13px;
+  border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.07);
+  color: #fff; font: 400 16px 'IBM Plex Sans Arabic', sans-serif;
+}
+select {
+  appearance: none; -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23ead097' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: left 14px center; padding-left: 36px;
+}
+select option { background: #09182c; color: #fff; }
+.btn {
+  width: 100%; min-height: 50px; margin-top: 18px; border: 0; border-radius: 14px;
+  background: linear-gradient(135deg, #c99a3b, #ead097); color: var(--deep);
+  font: 700 15px 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif; cursor: pointer;
+}
+.btn:active { transform: scale(.985); }
+.preview { width: 100%; max-width: 290px; display: block; margin: 20px auto 8px; border-radius: 18px; border: 1px solid rgba(214,178,104,.42); box-shadow: 0 14px 36px rgba(0,0,0,.55); }
+.msg { text-align: center; font-size: 12.5px; color: var(--bright); margin-top: 10px; line-height: 1.6; min-height: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>استوديو التهاني الرسمي</h1>
+    <a class="back" href="index.html">← البوابة</a>
+  </div>
+  <p class="sub">اختر المناسبة والعبارة واكتب اسمك لتنشئ بطاقة تهنئة بالهوية الرسمية لنادي الشيخ الطاهر سرايش، مرفقة برمز QR وجاهزة للستوري.</p>
+  <div class="panel">
+    <label for="occ">المناسبة</label>
+    <select id="occ"></select>
+    <label for="phrase">العبارة</label>
+    <select id="phrase"></select>
+    <label for="name">اسمك كما تحب أن يظهر</label>
+    <input id="name" type="text" maxlength="50" placeholder="اكتب اسمك الكامل" enterkeyhint="done">
+    <button class="btn" id="go" type="button">إنشاء وحفظ البطاقة</button>
+  </div>
+  <canvas id="cv" width="1080" height="1920" hidden></canvas>
+  <img id="pv" class="preview" alt="معاينة بطاقة التهنئة" hidden>
+  <p class="msg" id="msg"></p>
+</div>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+
+  function drawRoundRectPath(ctx, x, y, w, h, r) {
+    const rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+  function drawOctagramBg(ctx, w, h, step, radius, strokeStyle, lw) {
+    ctx.save();
+    ctx.strokeStyle = strokeStyle;
+    ctx.lineWidth = lw || 1.4;
+    for (let y = 0; y < h + step; y += step) {
+      for (let x = 0; x < w + step; x += step) {
+        const cx = x + step / 2;
+        const cy = y + step / 2;
+        ctx.strokeRect(cx - radius, cy - radius, radius * 2, radius * 2);
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - radius * 1.414);
+        ctx.lineTo(cx + radius * 1.414, cy);
+        ctx.lineTo(cx, cy + radius * 1.414);
+        ctx.lineTo(cx - radius * 1.414, cy);
+        ctx.closePath();
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+  function drawDiamond(ctx, cx, cy, r, fill) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(Math.PI / 4);
+    ctx.fillStyle = fill;
+    ctx.fillRect(-r, -r, r * 2, r * 2);
+    ctx.restore();
+  }
+  function drawGoldDivider(ctx, cx, y, halfLen) {
+    const g = ctx.createLinearGradient(cx - halfLen, y, cx + halfLen, y);
+    g.addColorStop(0, "rgba(201,154,59,0)");
+    g.addColorStop(0.35, "#D6B268");
+    g.addColorStop(0.5, "#F3DEA4");
+    g.addColorStop(0.65, "#D6B268");
+    g.addColorStop(1, "rgba(201,154,59,0)");
+    ctx.save();
+    ctx.strokeStyle = g;
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(cx - halfLen, y);
+    ctx.lineTo(cx - 20, y);
+    ctx.moveTo(cx + 20, y);
+    ctx.lineTo(cx + halfLen, y);
+    ctx.stroke();
+    drawDiamond(ctx, cx, y, 7, "#EAD097");
+    ctx.restore();
+  }
+  function drawStoryChrome(ctx, W, H, logoImg) {
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, "#0F3870");
+    bg.addColorStop(0.45, "#0B2C58");
+    bg.addColorStop(0.82, "#07182E");
+    bg.addColorStop(1, "#050F1E");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    const aura = ctx.createRadialGradient(W / 2, 340, 40, W / 2, 340, 560);
+    aura.addColorStop(0, "rgba(201,154,59,0.22)");
+    aura.addColorStop(0.55, "rgba(38,102,178,0.14)");
+    aura.addColorStop(1, "rgba(5,15,30,0)");
+    ctx.fillStyle = aura;
+    ctx.fillRect(0, 0, W, 1100);
+
+    drawOctagramBg(ctx, W, H, 116, 25, "rgba(214,178,104,0.075)", 1.3);
+
+    // Outer & inner metallic frames
+    const fGrad = ctx.createLinearGradient(44, 44, W - 44, H - 44);
+    fGrad.addColorStop(0, "#A97B23");
+    fGrad.addColorStop(0.28, "#F2DD9E");
+    fGrad.addColorStop(0.62, "#C99A3B");
+    fGrad.addColorStop(1, "#9B6F1E");
+    ctx.strokeStyle = fGrad;
+    ctx.lineWidth = 4.5;
+    drawRoundRectPath(ctx, 44, 44, W - 88, H - 88, 34);
+    ctx.stroke();
+
+    ctx.strokeStyle = "rgba(234,208,151,0.26)";
+    ctx.lineWidth = 1.6;
+    drawRoundRectPath(ctx, 64, 64, W - 128, H - 128, 26);
+    ctx.stroke();
+
+    // Corner diamonds
+    drawDiamond(ctx, 44, 44, 10, "#EAD097");
+    drawDiamond(ctx, W - 44, 44, 10, "#EAD097");
+    drawDiamond(ctx, 44, H - 44, 10, "#EAD097");
+    drawDiamond(ctx, W - 44, H - 44, 10, "#EAD097");
+
+    // Framed Logo with soft glow
+    const ls = 228;
+    const lx = (W - ls) / 2;
+    const ly = 148;
+    ctx.save();
+    ctx.shadowColor = "rgba(201,154,59,0.34)";
+    ctx.shadowBlur = 42;
+    ctx.fillStyle = "#FAF7F0";
+    drawRoundRectPath(ctx, lx - 10, ly - 10, ls + 20, ls + 20, 42);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.strokeStyle = fGrad;
+    ctx.lineWidth = 4;
+    drawRoundRectPath(ctx, lx - 10, ly - 10, ls + 20, ls + 20, 42);
+    ctx.stroke();
+
+    if (logoImg) {
+      try {
+        ctx.save();
+        drawRoundRectPath(ctx, lx, ly, ls, ls, 34);
+        ctx.clip();
+        ctx.fillStyle = "#FAF7F0";
+        ctx.fillRect(lx, ly, ls, ls);
+        const iw = logoImg.naturalWidth || logoImg.width;
+        const ih = logoImg.naturalHeight || logoImg.height;
+        const sc = Math.min(ls / iw, ls / ih);
+        const dw = iw * sc, dh = ih * sc;
+        ctx.drawImage(logoImg, lx + (ls - dw) / 2, ly + (ls - dh) / 2, dw, dh);
+        ctx.restore();
+      } catch (_) {}
+    } else {
+      ctx.fillStyle = "#0B2C58";
+      ctx.font = "700 44px 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("2026", W / 2, ly + ls / 2);
+      ctx.textBaseline = "alphabetic";
+    }
+  }
+  function fitCanvasText(ctx, text, maxW, startPx, minPx, fontTpl) {
+    let sz = startPx;
+    while (sz > minPx) {
+      ctx.font = fontTpl.replace("SIZE", String(sz));
+      if (ctx.measureText(text).width <= maxW) break;
+      sz -= 2;
+    }
+    ctx.font = fontTpl.replace("SIZE", String(sz));
+    return sz;
+  }
+
+  const QR_SPECS = [
+    null,
+    [21, 16, 10, [16], []],
+    [25, 28, 16, [28], [6, 18]],
+    [29, 44, 26, [44], [6, 22]],
+    [33, 64, 18, [32, 32], [6, 26]],
+    [37, 86, 24, [43, 43], [6, 30]],
+    [41, 108, 16, [27, 27, 27, 27], [6, 34]]
+  ];
+  function qrGfMul(x, y) {
+    let r = 0;
+    for (let i = 7; i >= 0; i--) {
+      r = (r << 1) ^ ((r >> 7) * 0x11d);
+      r ^= ((y >> i) & 1) * x;
+    }
+    return r;
+  }
+  function qrRsDiv(deg) {
+    const res = new Array(deg).fill(0);
+    res[deg - 1] = 1;
+    let root = 1;
+    for (let i = 0; i < deg; i++) {
+      for (let j = 0; j < deg; j++) {
+        res[j] = qrGfMul(res[j], root);
+        if (j + 1 < deg) res[j] ^= res[j + 1];
+      }
+      root = qrGfMul(root, 2);
+    }
+    return res;
+  }
+  function qrRsRem(data, div) {
+    const res = new Array(div.length).fill(0);
+    for (let k = 0; k < data.length; k++) {
+      const f = data[k] ^ res[0];
+      res.shift();
+      res.push(0);
+      for (let i = 0; i < div.length; i++) {
+        res[i] ^= qrGfMul(div[i], f);
+      }
+    }
+    return res;
+  }
+  function qrEncodeBytes(str) {
+    if (typeof TextEncoder !== "undefined") {
+      return Array.from(new TextEncoder().encode(str));
+    }
+    const out = [];
+    for (let i = 0; i < str.length; i++) out.push(str.charCodeAt(i) & 0xff);
+    return out;
+  }
+  function qrMakeMatrix(text) {
+    const raw = qrEncodeBytes(String(text || ""));
+    let ver = 0;
+    for (let v = 1; v <= 6; v++) {
+      if (raw.length + 2 <= QR_SPECS[v][1]) { ver = v; break; }
+    }
+    if (!ver) return null;
+    const spec = QR_SPECS[ver];
+    const size = spec[0], totalData = spec[1], ecPerBlk = spec[2], blkSizes = spec[3], aligns = spec[4];
+    const bits = [];
+    const pushBits = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+    pushBits(4, 4);
+    pushBits(raw.length, 8);
+    for (let i = 0; i < raw.length; i++) pushBits(raw[i], 8);
+    const remBits = totalData * 8 - bits.length;
+    pushBits(0, Math.min(4, remBits));
+    while (bits.length % 8 !== 0) bits.push(0);
+    const data = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let b = 0;
+      for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+      data.push(b);
+    }
+    const pad = [0xec, 0x11];
+    let pIdx = 0;
+    while (data.length < totalData) { data.push(pad[pIdx % 2]); pIdx++; }
+    const div = qrRsDiv(ecPerBlk);
+    const dBlks = [], eBlks = [];
+    let pos = 0, maxD = 0;
+    for (let i = 0; i < blkSizes.length; i++) {
+      const bs = blkSizes[i];
+      const blk = data.slice(pos, pos + bs);
+      pos += bs;
+      dBlks.push(blk);
+      eBlks.push(qrRsRem(blk, div));
+      if (blk.length > maxD) maxD = blk.length;
+    }
+    const cw = [];
+    for (let i = 0; i < maxD; i++) {
+      for (let b = 0; b < dBlks.length; b++) {
+        if (i < dBlks[b].length) cw.push(dBlks[b][i]);
+      }
+    }
+    for (let i = 0; i < ecPerBlk; i++) {
+      for (let b = 0; b < eBlks.length; b++) cw.push(eBlks[b][i]);
+    }
+    const mat = Array.from({ length: size }, () => new Array(size).fill(false));
+    const func = Array.from({ length: size }, () => new Array(size).fill(false));
+    const setFunc = (x, y, dark) => { mat[y][x] = !!dark; func[y][x] = true; };
+    const drawFinder = (cx, cy) => {
+      for (let dy = -4; dy <= 4; dy++) {
+        for (let dx = -4; dx <= 4; dx++) {
+          const xx = cx + dx, yy = cy + dy;
+          if (xx >= 0 && xx < size && yy >= 0 && yy < size) {
+            const d = Math.max(Math.abs(dx), Math.abs(dy));
+            setFunc(xx, yy, d !== 2 && d !== 4);
+          }
+        }
+      }
+    };
+    for (let i = 0; i < size; i++) { setFunc(6, i, i % 2 === 0); setFunc(i, 6, i % 2 === 0); }
+    drawFinder(3, 3);
+    drawFinder(size - 4, 3);
+    drawFinder(3, size - 4);
+    for (let yi = 0; yi < aligns.length; yi++) {
+      for (let xi = 0; xi < aligns.length; xi++) {
+        const ax = aligns[xi], ay = aligns[yi];
+        if ((ax === 6 && ay === 6) || (ax === 6 && ay === size - 7) || (ax === size - 7 && ay === 6)) continue;
+        for (let dy = -2; dy <= 2; dy++) {
+          for (let dx = -2; dx <= 2; dx++) {
+            setFunc(ax + dx, ay + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+          }
+        }
+      }
+    }
+    for (let i = 0; i < 6; i++) setFunc(8, i, false);
+    setFunc(8, 7, false); setFunc(8, 8, false); setFunc(7, 8, false);
+    for (let i = 9; i < 15; i++) setFunc(14 - i, 8, false);
+    for (let i = 0; i < 8; i++) setFunc(size - 1 - i, 8, false);
+    for (let i = 8; i < 15; i++) setFunc(8, size - 15 + i, false);
+    setFunc(8, size - 8, true);
+    const cwBits = [];
+    for (let i = 0; i < cw.length; i++) {
+      for (let j = 7; j >= 0; j--) cwBits.push((cw[i] >> j) & 1);
+    }
+    let bi = 0, right = size - 1;
+    while (right >= 1) {
+      if (right === 6) right = 5;
+      for (let vert = 0; vert < size; vert++) {
+        for (let j = 0; j < 2; j++) {
+          const x = right - j;
+          const upward = ((right + 1) & 2) === 0;
+          const y = upward ? (size - 1 - vert) : vert;
+          if (!func[y][x] && bi < cwBits.length) {
+            mat[y][x] = !!cwBits[bi];
+            bi++;
+          }
+        }
+      }
+      right -= 2;
+    }
+    const drawFormat = mIdx => {
+      const d = (0 << 3) | mIdx;
+      let remB = d;
+      for (let i = 0; i < 10; i++) remB = (remB << 1) ^ ((remB >> 9) * 0x537);
+      const bits15 = ((d << 10) | remB) ^ 0x5412;
+      for (let i = 0; i < 6; i++) mat[i][8] = !!((bits15 >> i) & 1);
+      mat[7][8] = !!((bits15 >> 6) & 1);
+      mat[8][8] = !!((bits15 >> 7) & 1);
+      mat[8][7] = !!((bits15 >> 8) & 1);
+      for (let i = 9; i < 15; i++) mat[8][14 - i] = !!((bits15 >> i) & 1);
+      for (let i = 0; i < 8; i++) mat[8][size - 1 - i] = !!((bits15 >> i) & 1);
+      for (let i = 8; i < 15; i++) mat[size - 15 + i][8] = !!((bits15 >> i) & 1);
+      mat[size - 8][8] = true;
+    };
+    const applyMask = mIdx => {
+      for (let y = 0; y < size; y++) {
+        for (let x = 0; x < size; x++) {
+          if (func[y][x]) continue;
+          let inv = false;
+          if (mIdx === 0) inv = (x + y) % 2 === 0;
+          else if (mIdx === 1) inv = y % 2 === 0;
+          else if (mIdx === 2) inv = x % 3 === 0;
+          else if (mIdx === 3) inv = (x + y) % 3 === 0;
+          else if (mIdx === 4) inv = (Math.floor(y / 2) + Math.floor(x / 3)) % 2 === 0;
+          else if (mIdx === 5) inv = ((x * y) % 2 + (x * y) % 3) === 0;
+          else if (mIdx === 6) inv = ((x * y) % 2 + (x * y) % 3) % 2 === 0;
+          else inv = ((x + y) % 2 + (x * y) % 3) % 2 === 0;
+          if (inv) mat[y][x] = !mat[y][x];
+        }
+      }
+    };
+    const penalty = () => {
+      let p = 0;
+      for (let y = 0; y < size; y++) {
+        let run = 1;
+        for (let x = 1; x < size; x++) {
+          if (mat[y][x] === mat[y][x - 1]) { run++; if (run === 5) p += 3; else if (run > 5) p++; }
+          else run = 1;
+        }
+      }
+      for (let x = 0; x < size; x++) {
+        let run = 1;
+        for (let y = 1; y < size; y++) {
+          if (mat[y][x] === mat[y - 1][x]) { run++; if (run === 5) p += 3; else if (run > 5) p++; }
+          else run = 1;
+        }
+      }
+      for (let y = 0; y < size - 1; y++) {
+        for (let x = 0; x < size - 1; x++) {
+          const c = mat[y][x];
+          if (c === mat[y][x + 1] && c === mat[y + 1][x] && c === mat[y + 1][x + 1]) p += 3;
+        }
+      }
+      let dark = 0;
+      for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (mat[y][x]) dark++;
+      const total = size * size;
+      p += Math.floor(Math.abs(dark * 20 - total * 10) / total) * 10;
+      return p;
+    };
+    let bestMask = 0, bestP = 1e9;
+    for (let m = 0; m < 8; m++) {
+      applyMask(m); drawFormat(m);
+      const sc = penalty();
+      if (sc < bestP) { bestP = sc; bestMask = m; }
+      applyMask(m);
+    }
+    applyMask(bestMask);
+    drawFormat(bestMask);
+    return mat;
+  }
+  function drawQrOnCanvas(ctx, text, boxX, boxY, boxSize, fgColor, bgColor, quietModules) {
+    const mat = qrMakeMatrix(text);
+    if (!mat) return false;
+    const n = mat.length;
+    const q = typeof quietModules === "number" ? quietModules : 3;
+    const cell = boxSize / (n + q * 2);
+    ctx.save();
+    ctx.fillStyle = bgColor || "#FFFFFF";
+    drawRoundRectPath(ctx, boxX, boxY, boxSize, boxSize, Math.max(10, boxSize * 0.08));
+    ctx.fill();
+    ctx.fillStyle = fgColor || "#081324";
+    for (let y = 0; y < n; y++) {
+      for (let x = 0; x < n; x++) {
+        if (mat[y][x]) {
+          ctx.fillRect(
+            boxX + (x + q) * cell,
+            boxY + (y + q) * cell,
+            Math.ceil(cell + 0.15),
+            Math.ceil(cell + 0.15)
+          );
+        }
+      }
+    }
+    ctx.restore();
+    return true;
+  }
+
+  const OCCASIONS = [
+    {
+      title: "يوم العلم — 16 أفريل",
+      phrases: [
+        "العلم نورٌ يضيء الدروب وتسمو به الأوطان",
+        "تحيةً لكل طالب علمٍ يبني بعقله وأثره",
+        "بالوعي والمعرفة نصنع غدًا جامعيًا أفضل"
+      ]
+    },
+    {
+      title: "اليوم العالمي للغة العربية",
+      phrases: [
+        "لغة الضاد هوية ورسالة وفكر حيّ",
+        "في رحاب العربية تتسع آفاق البيان والفهم",
+        "لغتنا جسر الحضارة ووعاء الذاكرة الثقافية"
+      ]
+    },
+    {
+      title: "رمضان مبارك",
+      phrases: [
+        "تقبّل الله طاعاتكم وأدام عليكم الخير والبركة",
+        "شهر خيرٍ وطمأنينةٍ وارتقاءٍ بالروح والفكر",
+        "أعاده الله عليكم وعلى أهليكم باليُمن والإيمان"
+      ]
+    },
+    {
+      title: "عيد فطر مبارك",
+      phrases: [
+        "كل عام وأنتم بألف خير وصحة وعافية",
+        "تقبّل الله منّا ومنكم صالح الأعمال",
+        "عيدكم سعيد وأيامكم عامرة بالبهجة والوفاء"
+      ]
+    },
+    {
+      title: "تهنئة بالتخرج",
+      phrases: [
+        "مبارك لك هذا الإنجاز وعقبال خطوات أكبر",
+        "نهاية مرحلةٍ وبداية طريقٍ جديدٍ نحو الأثر",
+        "بكل فخر نهنئك على ثمرة الجد والمثابرة"
+      ]
+    }
+  ];
+
+  OCCASIONS.forEach((o, i) => {
+    const opt = document.createElement("option");
+    opt.value = String(i);
+    opt.textContent = o.title;
+    $("occ").appendChild(opt);
+  });
+
+  function populatePhrases() {
+    const occ = OCCASIONS[Number($("occ").value)] || OCCASIONS[0];
+    $("phrase").textContent = "";
+    occ.phrases.forEach(p => {
+      const opt = document.createElement("option");
+      opt.value = p; opt.textContent = p;
+      $("phrase").appendChild(opt);
+    });
+  }
+  $("occ").addEventListener("change", () => { populatePhrases(); renderCard(false); });
+  $("phrase").addEventListener("change", () => renderCard(false));
+  $("name").addEventListener("input", () => { if ($("name").value.trim()) renderCard(false); });
+  populatePhrases();
+
+  function loadLogo() {
+    return new Promise(r => {
+      const im = new Image();
+      const t = setTimeout(() => r(null), 2000);
+      im.onload = () => { clearTimeout(t); r(im); };
+      im.onerror = () => { clearTimeout(t); r(null); };
+      im.src = "logo.jpg";
+    });
+  }
+
+  function wrapLines(ctx, text, maxW) {
+    const words = String(text || "").split(/\s+/).filter(Boolean);
+    const lines = []; let cur = "";
+    words.forEach(w => {
+      const test = cur ? (cur + " " + w) : w;
+      if (ctx.measureText(test).width <= maxW) cur = test;
+      else { if (cur) lines.push(cur); cur = w; }
+    });
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  async function renderCard(downloadNow) {
+    const name = $("name").value.trim();
+    if (!name && downloadNow) { $("msg").textContent = "يرجى كتابة الاسم أولًا."; return; }
+    const occ = OCCASIONS[Number($("occ").value)] || OCCASIONS[0];
+    const phrase = $("phrase").value || occ.phrases[0];
+    if (document.fonts && document.fonts.ready) {
+      try { await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]); } catch (_) {}
+    }
+    const logo = await loadLogo();
+    const c = $("cv"), ctx = c.getContext("2d");
+    const W = 1080, H = 1920;
+
+    drawStoryChrome(ctx, W, H, logo);
+
+    ctx.direction = "rtl";
+    ctx.textAlign = "center";
+
+    ctx.fillStyle = "#EAD097";
+    fitCanvasText(ctx, occ.title, 860, 56, 38, "700 SIZEpx 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif");
+    ctx.fillText(occ.title, W / 2, 505, 860);
+
+    drawGoldDivider(ctx, W / 2, 568, 280);
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "500 42px 'IBM Plex Sans Arabic', sans-serif";
+    const plines = wrapLines(ctx, phrase, 840);
+    plines.slice(0, 3).forEach((ln, i) => ctx.fillText(ln, W / 2, 682 + i * 74));
+
+    const midY = 682 + Math.min(3, plines.length) * 74 + 70;
+    ctx.fillStyle = "#D6B268";
+    ctx.font = "500 30px 'IBM Plex Sans Arabic', sans-serif";
+    ctx.fillText(name ? "يهنّئكم بهذه المناسبة" : "مع خالص التحيات", W / 2, midY);
+
+    if (name) {
+      ctx.fillStyle = "#FFFFFF";
+      fitCanvasText(ctx, name, 840, 68, 42, "700 SIZEpx 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif");
+      ctx.fillText(name, W / 2, midY + 96, 840);
+    }
+
+    const qrSize = 236;
+    drawQrOnCanvas(ctx, "https://tahrsraych-club.github.io/?src=card", (W - qrSize) / 2, 1340, qrSize, "#081324", "#FFFFFF", 3);
+
+    ctx.fillStyle = "#EAD097";
+    ctx.font = "600 28px 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif";
+    ctx.fillText("نادي الشيخ الطاهر سرايش", W / 2, 1656);
+
+    ctx.fillStyle = "#B8C5D6";
+    ctx.font = "400 24px 'IBM Plex Sans Arabic', sans-serif";
+    ctx.fillText("كلية العلوم الإنسانية والاجتماعية • جامعة المسيلة • 2026", W / 2, 1710);
+
+    ctx.direction = "ltr";
+    ctx.fillStyle = "#D6B268";
+    ctx.font = "600 24px 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif";
+    ctx.fillText("tahrsraych-club.github.io", W / 2, 1768);
+
+    try { $("pv").src = c.toDataURL("image/png"); $("pv").hidden = false; } catch (_) {}
+    if (!downloadNow) return;
+
+    const blob = await new Promise(r => c.toBlob(b => r(b), "image/png"));
+    if (blob && navigator.canShare) {
+      try {
+        const f = new File([blob], "tahrsraych-greeting.png", { type: "image/png" });
+        if (navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: occ.title }); return; }
+      } catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    if (blob) {
+      const u = URL.createObjectURL(blob), a = document.createElement("a");
+      a.href = u; a.download = "tahrsraych-greeting.png"; a.click();
+      setTimeout(() => URL.revokeObjectURL(u), 3000);
+      $("msg").textContent = "تم تجهيز البطاقة — يمكنك أيضًا حفظها بالضغط المطوّل عليها.";
+    }
+  }
+
+  $("go").addEventListener("click", () => renderCard(true));
+})();
+</script>
+</body>
+</html>

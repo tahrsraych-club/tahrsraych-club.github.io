@@ -11,8 +11,10 @@
 <meta property="og:title" content="نادي الشيخ الطاهر سرايش | البوابة الرقمية">
 <meta property="og:description" content="منارة علم وفكر في رحاب كلية العلوم الإنسانية والاجتماعية بجامعة المسيلة">
 <meta property="og:url" content="https://tahrsraych-club.github.io/">
+<!-- عند تجهيز بطاقة معاينة عرضية og-card.jpg بمقاس 1200x630 حدّث السطرين أدناه إلى og-card.jpg و summary_large_image -->
 <meta property="og:image" content="https://tahrsraych-club.github.io/logo.jpg">
 <meta name="twitter:card" content="summary">
+<link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/jpeg" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
 <title>نادي الشيخ الطاهر سرايش | جامعة المسيلة</title>
@@ -25,469 +27,898 @@
   --navy-royal: #0B2C58;
   --navy: #0e1e36;
   --navy-deep: #081324;
-  --surface: rgba(255, 255, 255, 0.045);
-  --surface-hover: rgba(255, 255, 255, 0.08);
+  --surface: rgba(255, 255, 255, 0.05);
+  --surface-active: rgba(201, 154, 59, 0.16);
   --gold-brand: #C99A3B;
   --gold: #d6b268;
   --gold-bright: #ead097;
   --ivory: #f7f3ea;
   --text: #dce3ec;
-  --soft: #b8c5d6;
+  --soft: #bcc9da;
   --danger: #f87171;
-  --danger-bg: rgba(248, 113, 113, 0.12);
+  --danger-bg: rgba(248, 113, 113, 0.13);
   --card-border: rgba(214, 178, 104, 0.28);
   --line: rgba(255, 255, 255, 0.12);
   --font-head: 'Readex Pro', 'IBM Plex Sans Arabic', system-ui, sans-serif;
   --font-body: 'IBM Plex Sans Arabic', system-ui, sans-serif;
 }
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
-  min-height: 100vh; min-height: 100dvh; display: grid; place-items: center;
-  color: #fff; text-align: center; font-family: var(--font-body);
-  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' fill='none' stroke='%23C99A3B' stroke-opacity='.08'%3E%3Cpath d='M24 24h24v24H24z'/%3E%3Cpath d='M36 19l17 17-17 17-17-17z'/%3E%3C/svg%3E"),
-    radial-gradient(ellipse at 50% 0%, rgba(11, 44, 88, 0.96) 0%, rgba(14, 30, 54, 0.55) 54%, transparent 74%) var(--navy-deep);
+  min-height: 100vh;
+  min-height: 100svh;
+  color: #fff;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  background-color: var(--navy-deep);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' fill='none' stroke='%23C99A3B' stroke-opacity='.075'%3E%3Cpath d='M25 25h26v26H25z'/%3E%3Cpath d='M38 19.6L56.4 38 38 56.4 19.6 38z'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 50% 0%, rgba(11, 44, 88, 0.96) 0%, rgba(14, 30, 54, 0.52) 54%, transparent 74%);
+  background-attachment: fixed;
 }
-main { width: 100%; max-width: 460px; padding: 24px 16px 22px; }
 svg.ico { width: 1em; height: 1em; fill: currentColor; display: block; flex: none; }
 
-/* الرأس وهالة الشعار */
-.logo-wrap { position: relative; width: clamp(134px, 40vw, 162px); margin: 0 auto 14px; }
+/* ====== الصفحة الرئيسية للبوابة ====== */
+.portal-view {
+  width: 100%;
+  max-width: 468px;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 24px 16px max(26px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+/* شارة ترحيب سياقية هادئة عند القدوم من منصة أو رمز QR */
+.ref-welcome {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  align-self: center;
+  margin-bottom: 12px;
+  padding: 4px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(214, 178, 104, 0.3);
+  color: var(--gold-bright);
+  font-size: 12px;
+  font-weight: 500;
+  animation: rise .4s ease-out backwards;
+}
+
+/* الشعار التفاعلي بهالة ذهبية ناعمة */
+.logo-wrap { position: relative; width: clamp(124px, 36vw, 156px); margin: 0 auto 12px; }
 .logo-wrap::before {
-  content: ""; position: absolute; inset: -14px; border-radius: 32px;
-  background: radial-gradient(circle, rgba(201,154,59,.28) 0%, transparent 68%);
-  z-index: 0; pointer-events: none;
+  content: "";
+  position: absolute;
+  inset: -16px;
+  border-radius: 34px;
+  background: radial-gradient(circle, rgba(201,154,59,.32) 0%, rgba(201,154,59,.08) 45%, transparent 72%);
+  z-index: 0;
+  pointer-events: none;
 }
+.logo-tap {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  border-radius: 22px;
+  transition: transform .15s ease;
+}
+.logo-tap:active { transform: scale(.97); }
 .logo {
-  position: relative; z-index: 1; display: block; width: 100%; height: auto;
-  border: 1.5px solid rgba(214,178,104,.85); border-radius: 22px;
-  box-shadow: 0 14px 36px rgba(0,0,0,.48);
-  animation: glow 3s ease-out .3s 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1.5px solid rgba(234,208,151,.85);
+  border-radius: 22px;
+  box-shadow: 0 14px 36px rgba(0,0,0,.5);
+  animation: glow 3.2s ease-out .3s 1;
 }
-h1 { font-family: var(--font-head); font-size: clamp(21px, 6vw, 26px); font-weight: 700; line-height: 1.45; text-wrap: balance; }
-.intro { max-width: 380px; margin: 6px auto 12px; color: var(--text); font-size: 14px; font-weight: 400; line-height: 1.8; text-wrap: balance; }
+.logo-hint {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 9px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(8, 19, 36, 0.72);
+  border: 1px solid rgba(214, 178, 104, 0.36);
+  color: var(--gold-bright);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background .15s;
+}
+.logo-hint:active { background: rgba(201, 154, 59, 0.2); }
+
+h1 {
+  font-family: var(--font-head);
+  font-size: clamp(20.5px, 5.9vw, 25.5px);
+  font-weight: 700;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.intro {
+  max-width: 380px;
+  margin: 6px auto 11px;
+  color: var(--text);
+  font-size: 13.5px;
+  line-height: 1.75;
+  text-wrap: balance;
+}
 .intro span { white-space: nowrap; }
 
 .place {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 5px 15px; border: 1px solid rgba(214,178,104,.4); border-radius: 999px;
-  color: var(--gold); font-size: 12.5px; font-weight: 500;
-  background: rgba(8,19,36,.65);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: center;
+  padding: 5px 15px;
+  border: 1px solid rgba(214,178,104,.4);
+  border-radius: 999px;
+  color: var(--gold);
+  font-size: 12.5px;
+  font-weight: 500;
+  background: rgba(8,19,36,.7);
 }
 
-/* شريط النبض الحيّ */
+/* 1. النبض الحيّ للنادي */
 .pulse {
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  margin: 14px auto 4px; padding: 9px 12px; border-radius: 14px;
-  background: rgba(201,154,59,.11); border: 1px solid rgba(214,178,104,.34);
-  color: #f7ebd3; font-size: 12.5px; font-weight: 500; line-height: 1.55;
-  text-decoration: none; text-wrap: balance; transition: background .18s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 4px;
+  padding: 10px 13px;
+  border-radius: 14px;
+  background: rgba(201,154,59,.11);
+  border: 1px solid rgba(214,178,104,.34);
+  color: #f7ebd3;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+  text-wrap: balance;
+  transition: transform .14s, background .18s;
 }
+.pulse:active { transform: scale(.985); }
 .pulse-dot {
-  flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--gold-bright);
-  box-shadow: 0 0 0 0 rgba(234,208,151,.7); animation: pulse 2s infinite;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 0 0 rgba(234,208,151,.75);
+  animation: pulse 2s infinite;
+}
+.pulse-badge {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(8,19,36,.65);
+  border: 1px solid rgba(214,178,104,.35);
+  color: var(--gold-bright);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
-/* زر الانضمام الموسمي */
+/* 7. بطاقة الفعالية الذكية (.ics) */
+.event-card {
+  margin: 12px 0 4px;
+  padding: 14px;
+  border-radius: 17px;
+  background: linear-gradient(135deg, rgba(11, 44, 88, 0.72), rgba(8, 19, 36, 0.92));
+  border: 1px solid rgba(214, 178, 104, 0.44);
+  text-align: right;
+  box-shadow: 0 10px 24px rgba(0,0,0,.3);
+}
+.event-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+.event-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(201,154,59,.18);
+  border: 1px solid rgba(234,208,151,.35);
+  font-family: var(--font-head);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--gold-bright);
+}
+.event-countdown {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ivory);
+  white-space: nowrap;
+}
+.event-card h3 {
+  font-family: var(--font-head);
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.45;
+}
+.event-when {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--gold-bright);
+}
+.event-desc {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.65;
+  margin-top: 6px;
+}
+.event-guide {
+  margin-top: 8px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: rgba(255,255,255,.05);
+  border-right: 3px solid var(--gold);
+  font-size: 12px;
+  color: var(--ivory);
+  line-height: 1.65;
+}
+.event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.event-loc { font-size: 12px; color: var(--soft); line-height: 1.4; flex: 1; min-width: 140px; }
+.event-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.ics-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-bright);
+  background: var(--gold);
+  color: var(--navy-deep);
+  font: 700 12px var(--font-body);
+  cursor: pointer;
+  transition: transform .14s;
+}
+.ics-btn.ghost {
+  background: transparent;
+  color: var(--gold-bright);
+  border-color: rgba(214,178,104,.45);
+  font-weight: 600;
+}
+.ics-btn:active { transform: scale(.97); }
+
+/* زر الانخراط الموسمي البارز (اللمعة الذهبية عليه وحده) */
 .join-cta {
-  position: relative; overflow: hidden;
-  display: flex; align-items: center; gap: 11px; width: 100%;
-  margin: 12px 0 6px; padding: 13px 13px;
-  border: 1.5px solid #f4dea8; border-bottom: 4px solid #8f681b; border-radius: 18px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  margin: 12px 0 6px;
+  padding: 13px;
+  border: 1.5px solid #f4dea8;
+  border-bottom: 4px solid #8f681b;
+  border-radius: 18px;
   background: linear-gradient(135deg, #c99a3b 0%, #ebd08f 52%, #bf9134 100%);
-  color: var(--navy-deep); text-align: right; font-family: inherit; cursor: pointer;
-  box-shadow: 0 12px 28px rgba(0,0,0,.44), inset 0 1px 0 rgba(255,255,255,.55);
-  transition: transform .15s, box-shadow .15s, border-bottom-width .12s;
+  color: var(--navy-deep);
+  text-align: right;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 12px 26px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.55);
+  transition: transform .14s, box-shadow .15s, border-bottom-width .12s;
 }
 .join-cta::after {
-  content: ""; position: absolute; top: 0; left: -120%; width: 55%; height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,.38), transparent);
-  transform: skewX(-20deg); animation: shimmer 5s infinite; pointer-events: none;
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 52%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.36), transparent);
+  transform: skewX(-20deg);
+  animation: shimmer 6s infinite;
+  pointer-events: none;
 }
-.join-cta:active { transform: translateY(2px) scale(.99); border-bottom-width: 2px; box-shadow: 0 4px 12px rgba(0,0,0,.4); }
+.join-cta:active { transform: translateY(2px) scale(.985); border-bottom-width: 2px; box-shadow: 0 4px 12px rgba(0,0,0,.4); }
 @media (hover: hover) { .join-cta:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(0,0,0,.5); } }
 .join-icon {
-  flex: none; width: 42px; height: 42px; border-radius: 12px;
-  display: grid; place-items: center; background: var(--navy-deep); color: var(--gold-bright); font-size: 19px;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--navy-deep);
+  color: var(--gold-bright);
+  font-size: 19px;
 }
 .join-text { flex: 1; min-width: 0; }
 .join-text strong { font-family: var(--font-head); display: block; font-size: 14.5px; font-weight: 600; line-height: 1.35; }
-.join-text small { display: block; font-size: 11.5px; font-weight: 500; opacity: .88; margin-top: 2px; line-height: 1.4; }
+.join-text small { display: block; font-size: 12px; font-weight: 500; opacity: .88; margin-top: 2px; line-height: 1.4; }
 .join-side { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
 .join-action {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 6px 12px; border-radius: 999px;
-  background: var(--navy-deep); color: #fff;
-  font-family: var(--font-head); font-size: 12px; font-weight: 600; white-space: nowrap;
-  box-shadow: 0 4px 10px rgba(8,19,36,.35);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--navy-deep);
+  color: #fff;
+  font-family: var(--font-head);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(8,19,36,.32);
 }
 .join-badge {
-  flex: none; padding: 2px 8px; border-radius: 999px;
-  background: rgba(8,19,36,.16); color: var(--navy-deep);
-  font-size: 10.5px; font-weight: 700; white-space: nowrap;
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(8,19,36,.16);
+  color: var(--navy-deep);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
-h2 { font-family: var(--font-head); display: flex; align-items: center; gap: 10px; margin: 18px 0 12px; color: var(--gold); font-size: 14px; font-weight: 600; white-space: nowrap; }
-h2::before, h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(214,178,104,.55), transparent); }
+h2 {
+  font-family: var(--font-head);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 12px;
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+h2::before, h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(214,178,104,.5), transparent);
+}
 
 /* بطاقات المنصات */
 #social-nav { display: flex; flex-direction: column; }
 .follow {
-  display: flex; align-items: center; gap: 11px; margin-bottom: 10px; padding: 11px;
-  background: #fff; color: var(--navy-deep); text-decoration: none; text-align: right;
-  border-radius: 16px; box-shadow: 0 6px 18px rgba(0,0,0,.28);
-  transition: transform .15s, box-shadow .2s; animation: rise .55s ease-out backwards;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 10px;
+  padding: 11px 12px;
+  background: #fff;
+  color: var(--navy-deep);
+  text-decoration: none;
+  text-align: right;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.26);
+  transition: transform .14s, box-shadow .2s;
+  animation: rise .5s ease-out backwards;
 }
-.icon { flex: none; width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; color: #fff; font-size: 24px; }
+.follow:active { transform: scale(.985); }
+@media (hover: hover) { .follow:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0,0,0,.4); } }
+.icon { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: #fff; font-size: 22px; }
 .fb .icon { background: #1877f2; }
-.ig .icon { background: linear-gradient(45deg, #f58529, #dd2a7b 50%, #8134af 80%, #515bd4); font-size: 25px; }
+.ig .icon { background: linear-gradient(45deg, #f58529, #dd2a7b 50%, #8134af 80%, #515bd4); font-size: 23px; }
 .tt .icon { background: #010101; }
 .label { flex: 1; min-width: 0; }
-.label strong { font-family: var(--font-head); display: block; font-size: 16px; font-weight: 600; line-height: 1.35; }
-.label small { display: block; color: #546173; font-size: 12px; font-weight: 400; line-height: 1.5; }
-.go { flex: none; padding: 5px 11px; border-radius: 20px; background: var(--gold); color: var(--navy-deep); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.label strong { font-family: var(--font-head); display: block; font-size: 15.5px; font-weight: 600; line-height: 1.35; }
+.label small { display: block; color: #546173; font-size: 12px; font-weight: 400; line-height: 1.45; }
+.go {
+  flex: none;
+  padding: 5px 11px;
+  border-radius: 20px;
+  background: var(--gold);
+  color: var(--navy-deep);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
 
-.actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 14px; }
+.actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
 .share {
-  display: flex; align-items: center; justify-content: center; gap: 7px;
-  min-height: 48px; padding: 8px 10px; border: 1.5px solid var(--gold); border-radius: 26px;
-  background: rgba(8,19,36,.8); color: var(--gold); font: 600 13.5px var(--font-body);
-  text-decoration: none; cursor: pointer; transition: background .18s, color .18s, transform .15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 8px 10px;
+  border: 1.5px solid var(--gold);
+  border-radius: 999px;
+  background: rgba(8,19,36,.84);
+  color: var(--gold);
+  font: 600 13px var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .16s, color .16s, transform .14s;
 }
 .share:active { transform: scale(.985); }
-footer { margin-top: 18px; color: var(--soft); font-size: 12.5px; font-weight: 400; line-height: 1.6; }
-footer strong { color: var(--gold); font-weight: 600; }
+@media (hover: hover) { .share:hover { background: var(--gold); color: var(--navy-deep); } }
 
-.follow:active { transform: scale(.985); }
-@media (hover: hover) {
-  .follow:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0,0,0,.4); }
-  .share:hover { background: var(--gold); color: var(--navy-deep); }
+/* 9. شريط محطات الأثر المرئي (Scroll Snap + مؤشرات نقاط) */
+.impact-section { margin-top: 18px; text-align: right; }
+.impact-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 9px;
+  padding: 0 2px;
+  font-family: var(--font-head);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--gold);
 }
-a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2.5px solid var(--gold-bright); outline-offset: 2px; }
-
-/* إشعار التوست */
-.toast {
-  position: fixed; bottom: 18px; left: 18px; right: 18px; max-width: 420px; margin: auto;
-  padding: 12px 16px; border-radius: 14px; background: var(--gold); color: var(--navy-deep);
-  font-weight: 700; font-size: 13.5px; box-shadow: 0 8px 30px rgba(0,0,0,.55); z-index: 80;
-  opacity: 0; visibility: hidden; transform: translateY(20px); transition: .28s;
+.impact-head span { font-size: 11.5px; color: var(--soft); font-weight: 400; font-family: var(--font-body); }
+.impact-track {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 2px 1px 6px;
+  scrollbar-width: none;
 }
-.toast.show { opacity: 1; visibility: visible; transform: none; }
+.impact-track::-webkit-scrollbar { display: none; }
+.impact-item {
+  flex: 0 0 76%;
+  max-width: 262px;
+  scroll-snap-align: start;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(214, 178, 104, 0.26);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.impact-img {
+  width: 100%;
+  height: 112px;
+  object-fit: cover;
+  display: block;
+  border-bottom: 1px solid rgba(214, 178, 104, 0.22);
+}
+.impact-body { padding: 13px; display: flex; flex-direction: column; gap: 4px; }
+.impact-stat {
+  font-family: var(--font-head);
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  line-height: 1.25;
+}
+.impact-title { font-size: 13.5px; font-weight: 600; color: #fff; line-height: 1.45; }
+.impact-sub { font-size: 12px; color: var(--soft); line-height: 1.55; }
+.impact-dots { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
+.impact-dot {
+  width: 7px; height: 7px; border-radius: 999px; border: 0; padding: 0;
+  background: rgba(255,255,255,.22); transition: width .2s, background .2s; cursor: pointer;
+}
+.impact-dot.active { width: 20px; background: var(--gold); }
 
-/* ====== استمارة الانخراط الاحترافية ====== */
-dialog.join-modal {
-  width: min(95vw, 560px); max-height: 92dvh;
-  margin: auto; padding: 0; border: 1px solid var(--card-border); border-radius: 24px;
+/* 5. كبسولة الفكر اليومية */
+.quote-card {
+  position: relative;
+  margin-top: 16px;
+  padding: 15px 15px 13px;
+  border-radius: 17px;
+  background: linear-gradient(160deg, rgba(11, 44, 88, 0.42), rgba(255, 255, 255, 0.035));
+  border: 1px solid rgba(214, 178, 104, 0.3);
+  text-align: right;
+}
+.quote-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.quote-eyebrow { font-family: var(--font-head); font-size: 12px; font-weight: 600; color: var(--gold); }
+.quote-topic { font-size: 11px; color: var(--soft); }
+.quote-text { font-size: 14px; color: var(--ivory); line-height: 1.85; }
+.quote-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.quote-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.q-btn {
+  min-height: 36px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 178, 104, 0.42);
+  background: rgba(8, 19, 36, 0.55);
+  color: var(--gold-bright);
+  font: 600 12px var(--font-body);
+  cursor: pointer;
+  transition: transform .14s, background .15s, color .15s;
+}
+.q-btn:active { transform: scale(.96); }
+.q-btn.primary { background: rgba(201,154,59,.2); border-color: var(--gold); }
+@media (hover: hover) { .q-btn:hover { background: var(--gold); color: var(--navy-deep); } }
+
+/* أدوات وخدمات النادي */
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 14px;
+}
+.tool-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 46px;
+  padding: 9px 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(214, 178, 104, 0.28);
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--ivory);
+  text-decoration: none;
+  font: 500 12.5px var(--font-body);
+  cursor: pointer;
+  transition: background .15s, border-color .15s, transform .14s;
+}
+.tool-tile svg { width: 15px; height: 15px; color: var(--gold-bright); flex: none; }
+.tool-tile:active { transform: scale(.98); background: rgba(201, 154, 59, 0.16); border-color: var(--gold); }
+@media (hover: hover) { .tool-tile:hover { background: rgba(201, 154, 59, 0.12); border-color: var(--gold); } }
+
+footer { margin-top: 20px; color: var(--soft); font-size: 12.5px; line-height: 1.65; }
+footer strong { color: var(--gold-bright); font-weight: 600; }
+
+@media (max-width: 345px) {
+  .go { display: none; }
+  .actions { grid-template-columns: 1fr; }
+}
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2.5px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+
+/* ====== الصفحات الفرعية (استمارة الانخراط + قصة النادي + بطاقة صديق النادي) ====== */
+.sub-view, .join-view {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
   background: linear-gradient(180deg, #0b1c36 0%, #071223 100%);
-  color: #fff; text-align: right; overflow: hidden;
-  box-shadow: 0 28px 70px rgba(0,0,0,.82);
+  text-align: right;
 }
-dialog.join-modal[open] { display: flex; flex-direction: column; }
-dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blur(5px); }
+.form-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(8, 19, 36, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(214, 178, 104, 0.16);
+  padding-top: env(safe-area-inset-top);
+}
+.topbar-row {
+  max-width: 540px;
+  margin: 0 auto;
+  height: 52px;
+  padding: 0 10px;
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+.topbar-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ivory);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.topbar-btn:active { background: rgba(255, 255, 255, 0.14); }
+.topbar-btn svg { width: 20px; height: 20px; }
+.topbar-title {
+  font-family: var(--font-head);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ivory);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.topbar-counter {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(201, 154, 59, 0.16);
+  color: var(--gold-bright);
+  font-family: var(--font-head);
+  font-size: 12px;
+  font-weight: 600;
+  direction: ltr;
+  white-space: nowrap;
+}
+.progress-track { width: 100%; height: 3px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.progress-fill { height: 100%; width: 20%; background: linear-gradient(90deg, var(--gold-brand), var(--gold-bright)); transition: width .28s ease; }
 
-@media (max-width: 560px) {
-  dialog.join-modal {
-    width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh;
-    margin: 0; border: 0; border-radius: 0;
-  }
+.join-shell {
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 20px 16px max(34px, env(safe-area-inset-bottom));
+  flex: 1;
 }
+.step-panel { animation: stepIn .22s ease-out; }
+.step-heading { margin-bottom: 18px; }
+.step-heading h3 { font-family: var(--font-head); font-size: 19px; font-weight: 700; color: #fff; line-height: 1.4; }
+.step-heading p { font-size: 13.5px; color: var(--soft); line-height: 1.7; margin-top: 5px; }
 
-.modal-top {
-  flex: none; padding: 16px 18px 12px;
-  background: rgba(8, 19, 36, 0.94); border-bottom: 1px solid rgba(214, 178, 104, 0.18);
+/* بطاقة المرحلة 1 */
+.club-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(201, 154, 59, 0.14);
+  border: 1px solid rgba(214, 178, 104, 0.34);
+  color: var(--gold-bright);
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 10px;
 }
-.modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.modal-brand { min-width: 0; }
-.modal-head h3 { font-family: var(--font-head); font-size: 16.5px; color: var(--gold-bright); font-weight: 700; line-height: 1.4; }
-.modal-sub { font-size: 11.5px; color: var(--soft); margin-top: 2px; line-height: 1.45; }
-.modal-close {
-  flex: none; width: 34px; height: 34px; border-radius: 50%;
-  border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.04);
-  color: #fff; font-size: 20px; line-height: 1; cursor: pointer;
-  display: grid; place-items: center; transition: background .15s;
-}
-.modal-close:hover { background: rgba(255,255,255,.12); }
-
-/* شريط التقدّم ذو المسميات */
-.stepper { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 13px; }
-.step-node {
-  display: flex; flex-direction: column; align-items: center; gap: 5px;
-  background: transparent; border: 0; padding: 0; cursor: default; color: var(--soft);
-  font-family: inherit; font-size: 10.5px; font-weight: 500;
-}
-.step-node.clickable { cursor: pointer; }
-.step-node .bar {
-  width: 100%; height: 4px; border-radius: 4px;
-  background: rgba(255,255,255,.13); transition: background .25s;
-}
-.step-node.active .bar, .step-node.done .bar { background: linear-gradient(90deg, var(--gold-brand), var(--gold-bright)); }
-.step-node.active { color: var(--gold-bright); font-weight: 700; }
-.step-node.done { color: var(--text); }
-
-/* جسم الاستمارة القابل للتمرير */
-.modal-body {
-  flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
-  padding: 18px 18px max(22px, env(safe-area-inset-bottom));
-}
-
-.step-header { margin-bottom: 16px; }
-.step-eyebrow {
-  display: inline-block; padding: 3px 10px; border-radius: 999px;
-  background: rgba(201,154,59,.14); border: 1px solid rgba(214,178,104,.35);
-  color: var(--gold-bright); font-size: 11px; font-weight: 600; margin-bottom: 7px;
-}
-.step-title { font-family: var(--font-head); font-size: 17.5px; font-weight: 700; color: #fff; line-height: 1.4; }
-.step-desc { font-size: 13px; color: var(--soft); line-height: 1.7; margin-top: 4px; }
-
-/* بطاقة المقدمة وشروط الانضمام */
-.intro-card {
-  padding: 14px 15px; border-radius: 16px;
-  background: linear-gradient(135deg, rgba(11,44,88,.65), rgba(8,19,36,.85));
-  border: 1px solid rgba(214,178,104,.28); margin-bottom: 14px;
-}
-.intro-card p { font-size: 13.5px; color: var(--ivory); line-height: 1.85; }
-.intro-card p + p { margin-top: 8px; color: var(--text); font-size: 13px; }
-
 .rules-box {
-  padding: 14px 15px; border-radius: 16px;
-  background: rgba(201,154,59,.08); border: 1px solid rgba(214,178,104,.38);
+  padding: 15px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(214, 178, 104, 0.32);
   margin-bottom: 14px;
 }
-.rules-box h4 {
-  font-family: var(--font-head); font-size: 13.5px; font-weight: 700; color: var(--gold-bright);
-  margin-bottom: 9px; display: flex; align-items: center; gap: 7px;
+.rules-box h4 { font-family: var(--font-head); font-size: 13.5px; font-weight: 600; color: var(--gold-bright); margin-bottom: 11px; }
+.rules-list { list-style: none; display: grid; gap: 11px; }
+.rules-list li { display: flex; align-items: flex-start; gap: 9px; font-size: 13.5px; color: var(--ivory); line-height: 1.7; }
+.rule-check {
+  flex: none; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%;
+  background: rgba(201, 154, 59, 0.2); color: var(--gold-bright); display: grid; place-items: center;
 }
-.rules-list { list-style: none; display: grid; gap: 9px; }
-.rules-list li {
-  position: relative; padding-right: 18px;
-  font-size: 13px; color: var(--ivory); line-height: 1.75;
-}
-.rules-list li::before {
-  content: ""; position: absolute; right: 0; top: 10px;
-  width: 7px; height: 7px; border-radius: 50%; background: var(--gold);
-}
+.rule-check svg { width: 12px; height: 12px; }
+.meta-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12.5px; color: var(--soft); }
+.meta-pill { padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09); }
 .draft-banner {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 10px 12px; border-radius: 12px; margin-bottom: 14px;
-  background: rgba(255,255,255,.05); border: 1px dashed rgba(214,178,104,.4);
-  font-size: 12px; color: var(--text);
+  padding: 11px 13px; border-radius: 13px; margin-bottom: 16px;
+  background: rgba(201, 154, 59, 0.11); border: 1px dashed rgba(214, 178, 104, 0.45);
+  font-size: 12.5px; color: var(--ivory);
 }
 .draft-clear {
   flex: none; background: transparent; border: 0; color: var(--gold-bright);
-  font: 600 11.5px var(--font-body); text-decoration: underline; cursor: pointer;
+  font: 600 12.5px var(--font-body); text-decoration: underline; cursor: pointer; padding: 4px;
 }
 
-/* الحقول والمدخلات */
-.field-grid { display: grid; gap: 14px; }
+/* حقول 16px لمنع التكبير التلقائي على آيفون */
+.field-stack { display: grid; gap: 16px; }
 .field-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-@media (max-width: 460px) { .field-row-2 { grid-template-columns: 1fr; } }
-
+@media (max-width: 500px) { .field-row-2 { grid-template-columns: 1fr; gap: 16px; } }
 .field { display: flex; flex-direction: column; }
 .field label, .field-label {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  font-size: 13px; font-weight: 600; color: var(--ivory); margin-bottom: 6px; line-height: 1.5;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  font-size: 13.5px; font-weight: 600; color: var(--ivory); margin-bottom: 7px; line-height: 1.45;
 }
 .req { color: var(--gold-bright); font-weight: 700; margin-right: 2px; }
 .opt-tag {
-  font-size: 10.5px; font-weight: 500; color: var(--soft);
-  padding: 1px 7px; border-radius: 999px; background: rgba(255,255,255,.07); white-space: nowrap;
+  font-size: 11.5px; font-weight: 500; color: var(--soft);
+  padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,.07); white-space: nowrap;
 }
-.opt-tag.preferred { background: rgba(201,154,59,.2); color: var(--gold-bright); border: 1px solid rgba(214,178,104,.4); }
-.field-hint { font-size: 11.5px; color: var(--soft); line-height: 1.6; margin-top: 5px; }
-
+.opt-tag.preferred { background: rgba(201,154,59,.22); color: var(--gold-bright); border: 1px solid rgba(214,178,104,.42); }
+.field-hint { font-size: 12.5px; color: var(--soft); line-height: 1.65; margin-top: 6px; }
 .field input[type="text"],
 .field input[type="tel"],
 .field input[type="email"],
 .field input[type="url"],
 .field select,
 .field textarea {
-  width: 100%; padding: 11px 13px; border-radius: 12px;
-  border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.055);
-  color: #fff; font: 400 14px var(--font-body); line-height: 1.5;
+  width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 13px;
+  border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06);
+  color: #fff; font: 400 16px var(--font-body); line-height: 1.5;
   transition: border-color .16s, background .16s;
 }
-.field select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23d6b268' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: left 13px center; padding-left: 34px; cursor: pointer; }
+.field select {
+  appearance: none; -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23ead097' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: left 14px center; padding-left: 38px; cursor: pointer;
+}
 .field select option { background: #09182c; color: #fff; }
-.field input::placeholder, .field textarea::placeholder { color: rgba(194, 205, 219, 0.55); }
-.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); background: rgba(255,255,255,.085); outline: none; }
-.field input.invalid, .field select.invalid, .field textarea.invalid, .choice-grid.invalid { border-color: var(--danger) !important; box-shadow: 0 0 0 2px rgba(248,113,113,.22); }
-.field textarea { resize: vertical; min-height: 98px; line-height: 1.7; }
+.field input::placeholder, .field textarea::placeholder { color: rgba(194,205,219,.56); font-size: 14.5px; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold-bright); background: rgba(255,255,255,.09); outline: none; }
+.field input.invalid, .field select.invalid, .field textarea.invalid, .choice-list.invalid, .chips-wrap.invalid, .seg-wrap.invalid {
+  border-color: var(--danger) !important; box-shadow: 0 0 0 2px rgba(248,113,113,.22); border-radius: 13px;
+}
+.field textarea { resize: vertical; min-height: 112px; line-height: 1.75; }
 .field input[dir="ltr"] { text-align: left; }
-.char-count { font-size: 11px; color: var(--soft); text-align: left; margin-top: 4px; direction: ltr; }
-
-.err-text { font-size: 11.5px; color: #fca5a5; margin-top: 5px; line-height: 1.5; }
+.char-count { font-size: 12px; color: var(--soft); text-align: left; margin-top: 5px; direction: ltr; }
+.err-text { font-size: 12.5px; color: #fca5a5; margin-top: 6px; line-height: 1.5; }
 .hp { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
+.divider { height: 1px; background: var(--line); margin: 2px 0; }
 
-/* بطاقات الاختيار (Radio / Checkbox) */
-.choice-grid { display: grid; gap: 8px; }
-.choice-grid.cols-2 { grid-template-columns: 1fr 1fr; }
-.choice-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
-@media (max-width: 440px) { .choice-grid.cols-3 { grid-template-columns: 1fr; } }
-
+.choice-list { display: grid; gap: 9px; }
 .choice-card {
-  display: flex; align-items: flex-start; gap: 10px; width: 100%;
-  padding: 11px 12px; border-radius: 13px;
+  display: flex; align-items: flex-start; gap: 11px; width: 100%;
+  padding: 13px; border-radius: 14px;
   border: 1.5px solid rgba(255,255,255,.14); background: var(--surface);
   color: #fff; text-align: right; font-family: inherit; cursor: pointer;
-  transition: border-color .16s, background .16s, transform .12s;
 }
-.choice-card:hover:not(:disabled) { background: var(--surface-hover); border-color: rgba(214,178,104,.4); }
-.choice-card.selected { border-color: var(--gold); background: rgba(201,154,59,.15); }
-.choice-card:disabled { opacity: .4; cursor: not-allowed; }
-.choice-indicator {
-  flex: none; width: 18px; height: 18px; margin-top: 2px;
-  border-radius: 50%; border: 1.5px solid rgba(255,255,255,.35);
-  display: grid; place-items: center; transition: .15s;
+.choice-card.selected { border-color: var(--gold-bright); background: var(--surface-active); }
+.choice-dot {
+  flex: none; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,.35); display: grid; place-items: center;
 }
-.choice-card.checkbox .choice-indicator { border-radius: 5px; }
-.choice-card.selected .choice-indicator { border-color: var(--gold-bright); background: var(--gold); }
-.choice-card.selected .choice-indicator::after {
-  content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--navy-deep);
-}
-.choice-card.checkbox.selected .choice-indicator::after {
-  width: 9px; height: 5px; border-radius: 0; background: transparent;
-  border-left: 2px solid var(--navy-deep); border-bottom: 2px solid var(--navy-deep);
-  transform: rotate(-45deg) translateY(-1px);
-}
+.choice-card.selected .choice-dot { border-color: var(--gold-bright); background: var(--gold); }
+.choice-card.selected .choice-dot::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--navy-deep); }
 .choice-body { flex: 1; min-width: 0; }
-.choice-body strong { display: block; font-size: 13.5px; font-weight: 600; color: #fff; line-height: 1.45; }
+.choice-body strong { display: block; font-family: var(--font-head); font-size: 14.5px; font-weight: 600; color: #fff; line-height: 1.4; }
 .choice-card.selected .choice-body strong { color: var(--gold-bright); }
-.choice-body span { display: block; font-size: 12px; color: var(--soft); line-height: 1.55; margin-top: 2px; }
-.choice-body .pill-disabled {
-  display: inline-block; margin-top: 3px; font-size: 10.5px; color: var(--gold-bright);
-  padding: 1px 7px; border-radius: 999px; background: rgba(201,154,59,.15);
+.choice-body span { display: block; font-size: 12.5px; color: var(--soft); line-height: 1.55; margin-top: 3px; }
+
+.seg-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+.seg-btn {
+  flex: 1 1 0; min-height: 48px; padding: 10px 12px; border-radius: 13px;
+  border: 1.5px solid rgba(255,255,255,.16); background: var(--surface);
+  color: var(--ivory); font: 600 14px var(--font-body); cursor: pointer; white-space: nowrap; text-align: center;
 }
+.seg-btn.selected { border-color: var(--gold-bright); background: var(--surface-active); color: var(--gold-bright); }
+.seg-wrap.time-opts .seg-btn { flex: 1 1 auto; font-size: 13px; }
 
-.choice-grid.cols-3 .choice-card { justify-content: center; align-items: center; text-align: center; padding: 11px 8px; }
-.choice-grid.cols-3 .choice-indicator { display: none; }
-.choice-grid.cols-2 .choice-card.compact { align-items: center; padding: 10px 12px; }
+.chips-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip-btn {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 8px 13px;
+  border-radius: 999px; border: 1.5px solid rgba(255,255,255,.16); background: var(--surface);
+  color: var(--ivory); font: 500 13px var(--font-body); line-height: 1.35; text-align: right; cursor: pointer;
+}
+.chip-btn.selected { border-color: var(--gold-bright); background: var(--surface-active); color: var(--gold-bright); font-weight: 600; }
+.chip-mark { width: 16px; height: 16px; flex: none; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.32); display: grid; place-items: center; }
+.chip-btn.selected .chip-mark { background: var(--gold); border-color: var(--gold-bright); color: var(--navy-deep); }
+.chip-mark svg { width: 10px; height: 10px; opacity: 0; }
+.chip-btn.selected .chip-mark svg { opacity: 1; }
 
-/* صندوق المهمة التطبيقية الديناميكي */
 .task-prompt-box {
-  padding: 12px 13px; border-radius: 12px; margin-bottom: 8px;
-  background: rgba(11,44,88,.55); border-right: 3px solid var(--gold);
-  border-top: 1px solid rgba(214,178,104,.22); border-bottom: 1px solid rgba(214,178,104,.22); border-left: 1px solid rgba(214,178,104,.22);
+  padding: 13px 14px; border-radius: 13px; margin-bottom: 9px;
+  background: rgba(11,44,88,.56); border: 1px solid rgba(214,178,104,.25); border-right: 3.5px solid var(--gold);
 }
-.task-prompt-box strong { display: block; font-size: 12px; color: var(--gold-bright); margin-bottom: 4px; font-family: var(--font-head); }
-.task-prompt-box p { font-size: 13px; color: var(--ivory); line-height: 1.75; }
+.task-prompt-box strong { display: block; font-family: var(--font-head); font-size: 12.5px; color: var(--gold-bright); margin-bottom: 4px; }
+.task-prompt-box p { font-size: 13.5px; color: var(--ivory); line-height: 1.75; }
 
-/* ملخص المراجعة قبل الإرسال */
-.review-card {
-  border-radius: 16px; border: 1px solid rgba(214,178,104,.28);
-  background: rgba(255,255,255,.04); overflow: hidden; margin-bottom: 14px;
-}
+.review-group { border-radius: 16px; border: 1px solid rgba(214,178,104,.26); background: rgba(255,255,255,.04); overflow: hidden; margin-bottom: 12px; }
 .review-head {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 10px 14px; background: rgba(201,154,59,.12); border-bottom: 1px solid rgba(214,178,104,.2);
-  font-family: var(--font-head); font-size: 12.5px; font-weight: 600; color: var(--gold-bright);
+  display: flex; align-items: center; justify-content: space-between; padding: 10px 14px;
+  background: rgba(201,154,59,.11); border-bottom: 1px solid rgba(214,178,104,.18);
+  font-family: var(--font-head); font-size: 13px; font-weight: 600; color: var(--gold-bright);
 }
-.review-edit {
-  background: transparent; border: 0; color: var(--ivory); font: 500 12px var(--font-body);
-  text-decoration: underline; cursor: pointer;
-}
+.review-edit { background: transparent; border: 0; color: var(--ivory); font: 600 12.5px var(--font-body); text-decoration: underline; cursor: pointer; }
 .review-list { padding: 10px 14px; display: grid; gap: 8px; }
-.review-item { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; border-bottom: 1px solid rgba(255,255,255,.06); padding-bottom: 7px; }
+.review-item { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; line-height: 1.5; border-bottom: 1px solid rgba(255,255,255,.06); padding-bottom: 7px; }
 .review-item:last-child { border-bottom: 0; padding-bottom: 0; }
 .review-item dt { color: var(--soft); flex: none; }
 .review-item dd { color: #fff; font-weight: 500; text-align: left; word-break: break-word; }
 
-/* خانة الإقرار */
 .pledge-card {
-  display: flex; align-items: flex-start; gap: 11px;
-  padding: 13px 13px; border-radius: 14px;
-  background: rgba(201,154,59,.08); border: 1.5px solid rgba(214,178,104,.38);
-  cursor: pointer; transition: border-color .16s, background .16s;
+  display: flex; align-items: flex-start; gap: 12px; padding: 14px; border-radius: 14px;
+  background: rgba(201,154,59,.08); border: 1.5px solid rgba(214,178,104,.36); cursor: pointer; margin-top: 6px;
 }
 .pledge-card.checked { border-color: var(--gold-bright); background: rgba(201,154,59,.16); }
 .pledge-card.invalid { border-color: var(--danger); box-shadow: 0 0 0 2px rgba(248,113,113,.22); }
-.pledge-card input { flex: none; width: 19px; height: 19px; margin-top: 3px; accent-color: #C99A3B; cursor: pointer; }
-.pledge-card span { font-size: 12.5px; color: var(--ivory); line-height: 1.8; }
+.pledge-card input { flex: none; width: 22px; height: 22px; margin-top: 3px; accent-color: #C99A3B; cursor: pointer; }
+.pledge-card span { font-size: 13.5px; color: var(--ivory); line-height: 1.8; }
 
-.privacy-note {
-  margin-top: 12px; padding: 9px 11px; border-radius: 10px;
-  background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.09);
-  color: var(--soft); font-size: 11.5px; line-height: 1.65;
-}
+.privacy-note { margin-top: 12px; padding: 10px 12px; border-radius: 11px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09); color: var(--soft); font-size: 12.5px; line-height: 1.65; }
+.form-alert { margin-top: 12px; padding: 11px 13px; border-radius: 12px; background: var(--danger-bg); border: 1px solid rgba(248,113,113,.42); color: #fecaca; font-size: 13px; line-height: 1.6; }
 
-.form-alert {
-  margin-top: 12px; padding: 10px 12px; border-radius: 12px;
-  background: var(--danger-bg); border: 1px solid rgba(248,113,113,.4);
-  color: #fecaca; font-size: 12.5px; line-height: 1.6;
-}
-
-.section-divider { height: 1px; background: var(--line); margin: 4px 0; }
-
-/* أزرار التنقل أسفل كل مرحلة */
-.modal-actions {
-  display: flex; gap: 10px; margin-top: 18px; padding-top: 14px;
-  border-top: 1px solid rgba(255,255,255,.09);
-}
+.form-actions { display: flex; gap: 10px; margin-top: 24px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.09); }
 .btn-primary, .btn-secondary {
-  min-height: 46px; padding: 10px 16px; border-radius: 13px;
-  font: 600 14px var(--font-head); cursor: pointer; transition: .15s;
+  min-height: 50px; padding: 12px 18px; border-radius: 14px; font: 600 15px var(--font-head); cursor: pointer; transition: transform .12s;
 }
-.btn-primary {
-  flex: 1.4; border: 0;
-  background: linear-gradient(135deg, #c99a3b 0%, #ead097 100%);
-  color: var(--navy-deep); box-shadow: 0 6px 18px rgba(0,0,0,.3);
-}
-.btn-primary:hover:not(:disabled) { filter: brightness(1.04); }
+.btn-primary:active:not(:disabled), .btn-secondary:active { transform: scale(.985); }
+.btn-primary { flex: 1.5; border: 0; background: linear-gradient(135deg, #c99a3b 0%, #ead097 100%); color: var(--navy-deep); box-shadow: 0 8px 20px rgba(0,0,0,.34); }
 .btn-primary:disabled { opacity: .55; cursor: not-allowed; }
-.btn-secondary {
-  flex: 0.7; border: 1px solid rgba(214,178,104,.5);
-  background: transparent; color: var(--gold-bright);
-}
-.btn-secondary:hover { background: rgba(214,178,104,.1); }
+.btn-secondary { flex: 0.65; border: 1px solid rgba(214,178,104,.5); background: transparent; color: var(--gold-bright); }
 
-/* شاشة التأكيد النهائية الهادئة */
-.confirm-wrap { text-align: center; padding: 18px 8px 6px; }
+/* شاشة التأكيد الهادئة */
+.confirm-wrap { text-align: center; padding: 26px 4px 10px; animation: stepIn .3s ease-out; }
 .confirm-badge {
-  width: 68px; height: 68px; margin: 0 auto 16px; border-radius: 50%;
-  display: grid; place-items: center;
-  background: rgba(201,154,59,.15); border: 2px solid var(--gold-bright);
-  color: var(--gold-bright); box-shadow: 0 0 32px rgba(201,154,59,.28);
-  animation: pop .45s cubic-bezier(.2,.9,.3,1.2) backwards;
+  width: 72px; height: 72px; margin: 0 auto 18px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(201,154,59,.16); border: 2px solid var(--gold-bright); color: var(--gold-bright);
+  box-shadow: 0 0 34px rgba(201,154,59,.28); animation: pop .45s cubic-bezier(.2,.9,.3,1.2) backwards;
 }
-.confirm-badge svg { width: 32px; height: 32px; }
-.confirm-wrap h4 {
-  font-family: var(--font-head); font-size: 21px; font-weight: 700;
-  color: var(--ivory); margin-bottom: 10px;
-}
-.confirm-lead {
-  max-width: 390px; margin: 0 auto 20px;
-  font-size: 14px; color: var(--text); line-height: 1.9; text-wrap: balance;
-}
-.status-track {
-  max-width: 390px; margin: 0 auto 22px; padding: 14px 16px;
-  border-radius: 16px; background: rgba(255,255,255,.04);
-  border: 1px solid rgba(214,178,104,.24); text-align: right;
-  display: grid; gap: 12px;
-}
+.confirm-badge svg { width: 34px; height: 34px; }
+.confirm-wrap h3 { font-family: var(--font-head); font-size: 22px; font-weight: 700; color: var(--ivory); margin-bottom: 10px; }
+.confirm-lead { max-width: 390px; margin: 0 auto 22px; font-size: 14.5px; color: var(--text); line-height: 1.9; text-wrap: balance; }
+.status-track { max-width: 400px; margin: 0 auto 24px; padding: 15px 16px; border-radius: 16px; background: rgba(255,255,255,.045); border: 1px solid rgba(214,178,104,.25); text-align: right; display: grid; gap: 13px; }
 .status-row { display: flex; align-items: flex-start; gap: 11px; }
-.s-dot {
-  flex: none; width: 12px; height: 12px; margin-top: 5px; border-radius: 50%;
-  background: rgba(255,255,255,.16); border: 1.5px solid rgba(255,255,255,.32);
-}
+.s-dot { flex: none; width: 12px; height: 12px; margin-top: 5px; border-radius: 50%; background: rgba(255,255,255,.16); border: 1.5px solid rgba(255,255,255,.34); }
 .status-row.done .s-dot { background: var(--gold); border-color: var(--gold-bright); }
 .status-row.current .s-dot { background: var(--gold-bright); border-color: #fff; box-shadow: 0 0 0 0 rgba(234,208,151,.7); animation: pulse 2s infinite; }
-.status-row strong { display: block; font-size: 13px; color: #fff; font-weight: 600; line-height: 1.4; }
-.status-row span { display: block; font-size: 11.5px; color: var(--soft); line-height: 1.5; }
+.status-row strong { display: block; font-size: 13.5px; color: #fff; font-weight: 600; line-height: 1.4; }
+.status-row span { display: block; font-size: 12px; color: var(--soft); line-height: 1.5; }
 .status-row.muted strong { color: var(--soft); }
-.demo-pill {
-  display: inline-block; margin-bottom: 12px; padding: 4px 12px; border-radius: 999px;
-  background: rgba(255,180,100,.18); border: 1px solid rgba(255,180,100,.5);
-  color: #ffd7a6; font-size: 12px; font-weight: 600;
-}
+.demo-pill { display: inline-block; margin-bottom: 14px; padding: 5px 13px; border-radius: 999px; background: rgba(255,180,100,.18); border: 1px solid rgba(255,180,100,.5); color: #ffd7a6; font-size: 12.5px; font-weight: 600; }
 
-@media (max-width: 350px) { .go { display: none; } }
-@keyframes glow { 45% { box-shadow: 0 0 50px 14px rgba(201,154,59,.42); } }
-@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
-@keyframes pop { from { opacity: 0; transform: scale(.7); } }
-@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(234,208,151,.7); } 70% { box-shadow: 0 0 0 8px rgba(234,208,151,0); } 100% { box-shadow: 0 0 0 0 rgba(234,208,151,0); } }
-@keyframes shimmer { 0%, 72% { left: -120%; } 100% { left: 140%; } }
+/* قصة النادي */
+.story-hero {
+  display: flex; align-items: center; gap: 14px; padding: 15px; border-radius: 18px;
+  background: linear-gradient(135deg, rgba(11,44,88,.72), rgba(8,19,36,.9));
+  border: 1px solid rgba(214,178,104,.38); margin-bottom: 14px;
+}
+.story-hero img { width: 68px; height: 68px; border-radius: 14px; border: 1px solid var(--gold); flex: none; }
+.story-hero h3 { font-family: var(--font-head); font-size: 17px; color: var(--ivory); line-height: 1.4; }
+.story-hero p { font-size: 12.5px; color: var(--gold-bright); margin-top: 3px; }
+.story-card-box {
+  padding: 15px 16px; border-radius: 16px; margin-bottom: 12px;
+  background: rgba(255,255,255,.045); border: 1px solid rgba(214,178,104,.26);
+}
+.story-card-box h4 { font-family: var(--font-head); font-size: 14.5px; color: var(--gold-bright); margin-bottom: 6px; }
+.story-card-box p { font-size: 13.5px; color: var(--text); line-height: 1.85; }
+.palette-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.swatch { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.05); font-size: 11.5px; color: var(--ivory); }
+.swatch i { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); display: inline-block; }
+
+/* بطاقة صديق النادي */
+.friend-preview {
+  width: 100%; max-width: 280px; height: auto; margin: 18px auto 6px; display: block;
+  border-radius: 16px; border: 1px solid var(--card-border); box-shadow: 0 14px 34px rgba(0,0,0,.55);
+}
+.save-hint { text-align: center; font-size: 12px; color: var(--soft); line-height: 1.6; margin-top: 8px; }
+
+/* التوست */
+.toast {
+  position: fixed; bottom: max(18px, env(safe-area-inset-bottom)); left: 16px; right: 16px;
+  max-width: 420px; margin: auto; padding: 12px 16px; border-radius: 14px;
+  background: var(--gold); color: var(--navy-deep); text-align: center;
+  font-weight: 700; font-size: 13.5px; box-shadow: 0 8px 30px rgba(0,0,0,.55);
+  z-index: 80; opacity: 0; visibility: hidden; transform: translateY(18px); transition: .26s;
+}
+.toast.show { opacity: 1; visibility: visible; transform: none; }
+
+@keyframes glow { 45% { box-shadow: 0 0 46px 12px rgba(201,154,59,.42); } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes stepIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: scale(.72); } }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(234,208,151,.75); } 70% { box-shadow: 0 0 0 8px rgba(234,208,151,0); } 100% { box-shadow: 0 0 0 0 rgba(234,208,151,0); } }
+@keyframes shimmer { 0%, 74% { left: -120%; } 100% { left: 140%; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 <script type="application/ld+json">
@@ -500,10 +931,18 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
 </script>
 </head>
 <body>
-<main>
+
+<!-- ====== العرض الأول: البوابة الرئيسية ====== -->
+<main class="portal-view" id="portal-view">
+  <span class="ref-welcome" id="ref-welcome" hidden></span>
+
   <div class="logo-wrap">
-    <img class="logo" src="logo.jpg" alt="شعار نادي الشيخ الطاهر سرايش" width="1024" height="1024" decoding="async">
+    <button class="logo-tap" id="open-heritage" type="button" aria-label="اكتشف قصة النادي وهويته">
+      <img class="logo" src="logo.jpg" alt="شعار نادي الشيخ الطاهر سرايش" width="1024" height="1024" decoding="async">
+    </button>
+    <button class="logo-hint" id="open-heritage-hint" type="button">اكتشف قصة النادي</button>
   </div>
+
   <h1>نادي الشيخ الطاهر سرايش</h1>
   <p class="intro">منارة علم وفكر في رحاب <span>كلية العلوم الإنسانية والاجتماعية</span> <span>بجامعة المسيلة</span></p>
   <p class="place">
@@ -511,13 +950,36 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
     <span id="place-text">جامعة محمد بوضياف - المسيلة</span>
   </p>
 
-  <!-- النبض الحيّ للنادي -->
+  <!-- 1. النبض الحيّ -->
   <a class="pulse" id="pulse-bar" href="#join" hidden>
     <span class="pulse-dot" aria-hidden="true"></span>
     <span id="pulse-text"></span>
+    <span class="pulse-badge" id="pulse-badge" hidden></span>
   </a>
 
-  <!-- زر الانضمام الموسمي (يُدار من config.json) -->
+  <!-- 7. بطاقة الفعالية الذكية (.ics + تذكير قبل ساعة + تفاصيل القاعة) -->
+  <section class="event-card" id="event-card" aria-label="فعالية قادمة" hidden>
+    <div class="event-head">
+      <span class="event-tag">فعالية قادمة</span>
+      <span class="event-countdown" id="event-countdown" hidden></span>
+    </div>
+    <h3 id="event-title"></h3>
+    <div class="event-when">
+      <span id="event-date"></span>
+      <span id="event-time"></span>
+    </div>
+    <p class="event-desc" id="event-desc" hidden></p>
+    <div class="event-guide" id="event-guide" hidden></div>
+    <div class="event-meta">
+      <span class="event-loc" id="event-loc"></span>
+      <div class="event-btns">
+        <button class="ics-btn ghost" id="event-guide-btn" type="button" hidden>دليل القاعة</button>
+        <button class="ics-btn" id="ics-btn" type="button">ذكّرني قبل ساعة (.ics)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- زر الانخراط الموسمي -->
   <button class="join-cta" id="join-trigger" type="button" hidden>
     <span class="join-icon" aria-hidden="true">
       <svg class="ico" viewBox="0 0 640 512"><path d="M96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM0 482.3C0 383.8 79.8 304 178.3 304h91.4C368.2 304 448 383.8 448 482.3c0 16.4-13.3 29.7-29.7 29.7H29.7C13.3 512 0 498.7 0 482.3zM504 312V248H440c-13.3 0-24-10.7-24-24s10.7-24 24-24h64V136c0-13.3 10.7-24 24-24s24 10.7 24 24v64h64c13.3 0 24 10.7 24 24s-10.7 24-24 24H552v64c0 13.3-10.7 24-24 24s-24-10.7-24-24z"/></svg>
@@ -570,83 +1032,130 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
       <span>عرّف زملاءك بنا</span>
     </button>
   </div>
+
+  <!-- 9. شريط محطات الأثر المرئي -->
+  <section class="impact-section" id="impact-section" aria-label="محطات الأثر" hidden>
+    <div class="impact-head">
+      <strong>محطات الأثر</strong>
+      <span>اسحب للمزيد ←</span>
+    </div>
+    <div class="impact-track" id="impact-track"></div>
+    <div class="impact-dots" id="impact-dots" aria-hidden="true"></div>
+  </section>
+
+  <!-- 5. كبسولة الفكر اليومية -->
+  <section class="quote-card" id="quote-card" aria-label="كبسولة الفكر اليومية" hidden>
+    <div class="quote-head">
+      <span class="quote-eyebrow">كبسولة الفكر اليومية</span>
+      <span class="quote-topic" id="quote-topic"></span>
+    </div>
+    <p class="quote-text" id="quote-text"></p>
+    <div class="quote-foot">
+      <div class="quote-actions">
+        <button class="q-btn" id="next-quote" type="button">كبسولة أخرى</button>
+        <button class="q-btn" id="copy-quote" type="button">نسخ</button>
+        <button class="q-btn primary" id="story-quote" type="button">تصدير للستوري</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- أدوات وخدمات النادي -->
+  <div class="tools-grid" aria-label="أدوات النادي">
+    <button class="tool-tile" id="open-friend-card" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M14 9h4M14 13h4M6 16c.8-1.6 2-2.2 3-2.2s2.2.6 3 2.2"/></svg>
+      <span>بطاقة صديق النادي</span>
+    </button>
+    <a class="tool-tile" href="card.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M5 19l1-2 1 2 2 1-2 1-1 2-1-2-2-1z"/></svg>
+      <span>استوديو التهاني</span>
+    </a>
+    <a class="tool-tile" href="cert.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><circle cx="12" cy="11" r="2.5"/><path d="M10 13.5l-1.2 4 3.2-1.6 3.2 1.6-1.2-4"/></svg>
+      <span>شهادة الحضور</span>
+    </a>
+    <a class="tool-tile" href="club.vcf" download="tahrsraych-club.vcf">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+      <span>حفظ جهة الاتصال</span>
+    </a>
+  </div>
+
   <footer>البوابة الرقمية لنادي الشيخ الطاهر سرايش • <strong>تأسّس سنة 2026</strong></footer>
 </main>
 
-<!-- نافذة استمارة الانخراط الاحترافية -->
-<dialog class="join-modal" id="join-modal" aria-labelledby="modal-title">
-  <div class="modal-top">
-    <div class="modal-head">
-      <div class="modal-brand">
-        <h3 id="modal-title">استمارة الانخراط في نادي الشيخ الطاهر سرايش</h3>
-        <p class="modal-sub">كلية العلوم الإنسانية والاجتماعية — جامعة محمد بوضياف بالمسيلة</p>
-      </div>
-      <button class="modal-close" id="modal-close" type="button" aria-label="إغلاق">×</button>
+<!-- ====== العرض الثاني: استمارة الانخراط (5 مراحل سلسة للهاتف بلا dialog) ====== -->
+<section class="join-view" id="join-view" aria-label="استمارة الانخراط" hidden>
+  <header class="form-topbar">
+    <div class="topbar-row">
+      <button class="topbar-btn" id="topbar-back" type="button" aria-label="رجوع">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <div class="topbar-title" id="topbar-title">شروط الانضمام</div>
+      <span class="topbar-counter" id="topbar-counter">1 / 5</span>
     </div>
-    <div class="stepper" id="stepper" aria-label="مراحل الاستمارة">
-      <button class="step-node active" type="button" data-step="1"><span class="bar"></span><span>الشروط</span></button>
-      <button class="step-node" type="button" data-step="2"><span class="bar"></span><span>البيانات</span></button>
-      <button class="step-node" type="button" data-step="3"><span class="bar"></span><span>اللجان</span></button>
-      <button class="step-node" type="button" data-step="4"><span class="bar"></span><span>الاختبار</span></button>
-      <button class="step-node" type="button" data-step="5"><span class="bar"></span><span>الإقرار</span></button>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progress-fill"></div>
     </div>
-  </div>
+  </header>
 
-  <div class="modal-body" id="modal-body">
+  <div class="join-shell">
     <form id="join-form" novalidate>
       <input class="hp" id="f-website" type="text" tabindex="-1" autocomplete="off">
 
-      <!-- المرحلة 1: المقدمة وشروط الانضمام -->
-      <section data-panel="1">
-        <div class="step-header">
-          <span class="step-eyebrow">المرحلة 1 من 5</span>
-          <h4 class="step-title">مرحبًا بك في مسار الانخراط</h4>
+      <!-- المرحلة 1 -->
+      <div class="step-panel" data-panel="1">
+        <span class="club-chip">الموسم الجامعي 2026/2027</span>
+        <div class="step-heading">
+          <h3>الانخراط في نادي الشيخ الطاهر سرايش</h3>
+          <p>استمارة الفرز الأولى للانضمام إلى لجان النادي، تليها فترة تجريبية مدتها أسبوعان قبل تثبيت العضوية النهائية.</p>
         </div>
 
         <div class="draft-banner" id="draft-banner" hidden>
-          <span>تم استرجاع مسودتك المحفوظة تلقائيًا حتى تواصل دون إعادة الكتابة.</span>
+          <span>لديك مسودة محفوظة تلقائيًا.</span>
           <button class="draft-clear" id="draft-clear" type="button">مسح المسودة</button>
         </div>
 
-        <div class="intro-card">
-          <p>يسرّ نادي الشيخ الطاهر سرايش فتح باب الانخراط أمام طلبة كلية العلوم الإنسانية والاجتماعية الراغبين في الانضمام إلى فريق عمل منظم يجمع بين المبادرة العلمية، الإبداع الثقافي، العمل الإعلامي، والتكوين المستمر.</p>
-          <p>يُرجى تعبئة المعلومات بدقة؛ إذ تُعدّ هذه الاستمارة المرحلة الأولى في مسار الفرز، وتُستكمل بفترة تجريبية مدتها أسبوعان قبل تثبيت العضوية النهائية.</p>
-        </div>
-
         <div class="rules-box">
-          <h4>شروط الانضمام الأساسية</h4>
+          <h4>تأكّد من استيفاء الشرطين قبل البدء:</h4>
           <ul class="rules-list">
-            <li>أن يكون المترشح مسجّلًا بصفة نظامية خلال السنة الجامعية الجارية <strong>(2026/2027)</strong> في كلية العلوم الإنسانية والاجتماعية بجامعة محمد بوضياف بالمسيلة (في مختلف الأطوار).</li>
-            <li><strong>الحياد والاستقلالية التنظيمية:</strong> أن يكون المترشح غير منتمٍ إلى أي تنظيم طلابي أو نقابي.</li>
+            <li>
+              <span class="rule-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>مسجّل بصفة نظامية للموسم <strong>2026/2027</strong> في كلية العلوم الإنسانية والاجتماعية بجامعة المسيلة (كل الأطوار).</span>
+            </li>
+            <li>
+              <span class="rule-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span><strong>الحياد والاستقلالية:</strong> غير منتمٍ إلى أي تنظيم طلابي أو نقابي.</span>
+            </li>
           </ul>
         </div>
 
-        <p class="field-hint">تستغرق الاستمارة حوالي 4 إلى 6 دقائق، وتُحفظ إجاباتك مؤقتًا على جهازك تلقائيًا أثناء التعبئة.</p>
-
-        <div class="modal-actions">
-          <button class="btn-primary" type="button" data-next="2">أستوفي الشروط — ابدأ الاستمارة ←</button>
-        </div>
-      </section>
-
-      <!-- المرحلة 2: البيانات الشخصية والأكاديمية -->
-      <section data-panel="2" hidden>
-        <div class="step-header">
-          <span class="step-eyebrow">المرحلة 2 من 5</span>
-          <h4 class="step-title">البيانات الشخصية والأكاديمية</h4>
-          <p class="step-desc">تُستعمل معلومات التواصل لإشعار المترشحين المقبولين فقط.</p>
+        <div class="meta-strip">
+          <span class="meta-pill">حوالي 4 دقائق</span>
+          <span class="meta-pill">حفظ تلقائي على جهازك</span>
         </div>
 
-        <div class="field-grid">
+        <div class="form-actions">
+          <button class="btn-primary" type="button" data-next="2">أستوفي الشروط — ابدأ ←</button>
+        </div>
+      </div>
+
+      <!-- المرحلة 2 -->
+      <div class="step-panel" data-panel="2" hidden>
+        <div class="step-heading">
+          <h3>البيانات الأساسية</h3>
+          <p>تُستخدم وسيلة التواصل لإشعار المترشحين المقبولين فقط.</p>
+        </div>
+
+        <div class="field-stack">
           <div class="field">
             <label for="f-name"><span>الاسم واللقب الكامل <span class="req">*</span></span></label>
-            <input id="f-name" type="text" maxlength="100" placeholder="اكتب اسمك ولقبك الكامل" autocomplete="name">
+            <input id="f-name" type="text" maxlength="100" placeholder="اكتب اسمك ولقبك الكامل" autocomplete="name" enterkeyhint="next">
             <p class="err-text" data-err="f-name" hidden></p>
           </div>
 
           <div class="field-row-2">
             <div class="field">
               <label for="f-spec"><span>التخصص / الشعبة <span class="req">*</span></span></label>
-              <input id="f-spec" type="text" maxlength="120" placeholder="مثال: العلوم الإسلامية">
+              <input id="f-spec" type="text" maxlength="120" placeholder="مثال: العلوم الإسلامية" enterkeyhint="next">
               <p class="err-text" data-err="f-spec" hidden></p>
             </div>
             <div class="field">
@@ -667,126 +1176,115 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
           <div class="field-row-2">
             <div class="field">
               <label for="f-phone"><span>رقم الهاتف (واتساب) <span class="req">*</span></span></label>
-              <input id="f-phone" type="tel" dir="ltr" inputmode="tel" maxlength="25" placeholder="06xxxxxxxx" autocomplete="tel">
+              <input id="f-phone" type="tel" dir="ltr" inputmode="tel" maxlength="25" placeholder="06xxxxxxxx" autocomplete="tel" enterkeyhint="next">
               <p class="err-text" data-err="f-phone" hidden></p>
             </div>
             <div class="field">
               <label for="f-email"><span>البريد الإلكتروني <span class="req">*</span></span></label>
-              <input id="f-email" type="email" dir="ltr" maxlength="120" placeholder="name@example.com" autocomplete="email">
+              <input id="f-email" type="email" dir="ltr" inputmode="email" maxlength="120" placeholder="name@example.com" autocomplete="email" enterkeyhint="done">
               <p class="err-text" data-err="f-email" hidden></p>
             </div>
           </div>
 
-          <div class="section-divider"></div>
+          <div class="divider"></div>
 
           <div class="field">
-            <div class="field-label"><span>هل سبق لك الانخراط في نادٍ جامعي أو مبادرة طلابية؟ <span class="req">*</span></span></div>
-            <div class="choice-grid cols-2" id="exp-group">
-              <button class="choice-card compact" type="button" data-exp="نعم">
-                <span class="choice-indicator" aria-hidden="true"></span>
-                <span class="choice-body"><strong>نعم</strong></span>
-              </button>
-              <button class="choice-card compact" type="button" data-exp="لا">
-                <span class="choice-indicator" aria-hidden="true"></span>
-                <span class="choice-body"><strong>لا</strong></span>
-              </button>
+            <div class="field-label"><span>هل سبق لك الانخراط في نادٍ جامعي؟ <span class="req">*</span></span></div>
+            <div class="seg-wrap" id="exp-group">
+              <button class="seg-btn" type="button" data-exp="نعم">نعم</button>
+              <button class="seg-btn" type="button" data-exp="لا">لا</button>
             </div>
             <p class="err-text" data-err="exp-group" hidden></p>
           </div>
 
           <div class="field" id="exp-details-wrap" hidden>
             <label for="f-exp-details">
-              <span>اسم النادي أو المبادرة والدور الذي أدّيته بإيجاز</span>
+              <span>اسم النادي أو المبادرة ودورك بإيجاز</span>
               <span class="opt-tag">اختياري</span>
             </label>
-            <input id="f-exp-details" type="text" maxlength="350" placeholder="اذكر اسم النادي/المبادرة ومهمتك باختصار">
+            <input id="f-exp-details" type="text" maxlength="350" placeholder="مثال: عضو الخلية الإعلامية بنادي..." enterkeyhint="done">
           </div>
         </div>
 
-        <div class="modal-actions">
+        <div class="form-actions">
           <button class="btn-secondary" type="button" data-prev="1">رجوع</button>
           <button class="btn-primary" type="button" data-next="3">التالي: اللجان ←</button>
         </div>
-      </section>
+      </div>
 
-      <!-- المرحلة 3: اختيار اللجان والتفرغ -->
-      <section data-panel="3" hidden>
-        <div class="step-header">
-          <span class="step-eyebrow">المرحلة 3 من 5</span>
-          <h4 class="step-title">اختيار اللجان والتفرغ</h4>
-          <p class="step-desc">اختر اللجنة التي تتناسب مع ميولك ومهاراتك، وحدّد وقتك المتاح بواقعية.</p>
+      <!-- المرحلة 3 -->
+      <div class="step-panel" data-panel="3" hidden>
+        <div class="step-heading">
+          <h3>اختيار اللجان والوقت المتاح</h3>
+          <p>اختر لجنة واحدة أساسية تناسب ميولك.</p>
         </div>
 
-        <div class="field-grid">
+        <div class="field-stack">
           <div class="field">
             <div class="field-label"><span>اللجنة الأساسية <span class="req">*</span></span></div>
-            <div class="choice-grid" id="primary-committee-list"></div>
+            <div class="choice-list" id="primary-committee-list"></div>
             <p class="err-text" data-err="primary-committee-list" hidden></p>
           </div>
 
           <div class="field">
-            <div class="field-label"><span>اللجنة الاحتياطية (في حال اكتمال العدد في اللجنة الأساسية) <span class="req">*</span></span></div>
-            <div class="choice-grid" id="backup-committee-list"></div>
-            <p class="err-text" data-err="backup-committee-list" hidden></p>
+            <label for="f-backup-committee"><span>اللجنة الاحتياطية <span class="req">*</span></span></label>
+            <select id="f-backup-committee">
+              <option value="">اختر خيارًا احتياطيًا...</option>
+            </select>
+            <p class="field-hint">في حال اكتمال العدد في لجنتك الأساسية.</p>
+            <p class="err-text" data-err="f-backup-committee" hidden></p>
           </div>
 
           <div class="field">
-            <div class="field-label"><span>متوسط الوقت الأسبوعي المتاح دون الإخلال بدراستك <span class="req">*</span></span></div>
-            <div class="choice-grid cols-3" id="time-group">
-              <button class="choice-card" type="button" data-time="أقل من 3 ساعات">
-                <span class="choice-body"><strong>أقل من 3 ساعات</strong></span>
-              </button>
-              <button class="choice-card" type="button" data-time="من 3 إلى 6 ساعات">
-                <span class="choice-body"><strong>من 3 إلى 6 ساعات</strong></span>
-              </button>
-              <button class="choice-card" type="button" data-time="أكثر من 6 ساعات">
-                <span class="choice-body"><strong>أكثر من 6 ساعات</strong></span>
-              </button>
+            <div class="field-label"><span>الوقت الأسبوعي المتاح للأنشطة <span class="req">*</span></span></div>
+            <div class="seg-wrap time-opts" id="time-group">
+              <button class="seg-btn" type="button" data-time="أقل من 3 ساعات">أقل من 3 ساعات</button>
+              <button class="seg-btn" type="button" data-time="من 3 إلى 6 ساعات">3 إلى 6 ساعات</button>
+              <button class="seg-btn" type="button" data-time="أكثر من 6 ساعات">أكثر من 6 ساعات</button>
             </div>
             <p class="err-text" data-err="time-group" hidden></p>
           </div>
         </div>
 
-        <div class="modal-actions">
+        <div class="form-actions">
           <button class="btn-secondary" type="button" data-prev="2">رجوع</button>
-          <button class="btn-primary" type="button" data-next="4">التالي: المهارات والاختبار ←</button>
+          <button class="btn-primary" type="button" data-next="4">التالي: المهارات ←</button>
         </div>
-      </section>
+      </div>
 
-      <!-- المرحلة 4: المهارات والاختبار العملي المصغّر -->
-      <section data-panel="4" hidden>
-        <div class="step-header">
-          <span class="step-eyebrow">المرحلة 4 من 5</span>
-          <h4 class="step-title">المهارات والاختبار العملي المصغّر</h4>
-          <p class="step-desc">أجب بوضوح واختصار؛ جودة الفكرة أهم من طول الإجابة.</p>
+      <!-- المرحلة 4 -->
+      <div class="step-panel" data-panel="4" hidden>
+        <div class="step-heading">
+          <h3>المهارات والاختبار المصغّر</h3>
+          <p>أجب بوضوح واختصار؛ جودة الفكرة أهم من طولها.</p>
         </div>
 
-        <div class="field-grid">
+        <div class="field-stack">
           <div class="field">
             <div class="field-label">
-              <span>حدّد المهارات التي تتقنها أو تسعى لتطويرها عمليًا <span class="req">*</span></span>
-              <span class="opt-tag">اختر واحدة أو أكثر</span>
+              <span>المهارات التي تتقنها أو تسعى لتطويرها <span class="req">*</span></span>
+              <span class="opt-tag" id="skills-counter">اختر واحدة أو أكثر</span>
             </div>
-            <div class="choice-grid" id="skills-list"></div>
+            <div class="chips-wrap" id="skills-list"></div>
             <p class="err-text" data-err="skills-list" hidden></p>
           </div>
 
           <div class="field">
             <label for="f-portfolio">
-              <span>رابط ملف أعمال أو نماذج سابقة</span>
+              <span>رابط أعمال أو نماذج سابقة</span>
               <span class="opt-tag" id="portfolio-tag">اختياري</span>
             </label>
-            <input id="f-portfolio" type="url" dir="ltr" maxlength="350" placeholder="https://drive.google.com/...">
-            <p class="field-hint">Portfolio / Google Drive / منشور أو تصميم سابق.</p>
+            <input id="f-portfolio" type="url" dir="ltr" maxlength="350" placeholder="https://drive.google.com/..." enterkeyhint="next">
+            <p class="field-hint">Google Drive أو منشور أو تصميم سابق.</p>
             <p class="err-text" data-err="f-portfolio" hidden></p>
           </div>
 
-          <div class="section-divider"></div>
+          <div class="divider"></div>
 
           <div class="field">
             <label for="f-vision"><span>سؤال الرؤية والمبادرة <span class="req">*</span></span></label>
-            <p class="field-hint" style="margin:0 0 6px;">في 3 إلى 4 أسطر، ما الفكرة أو المبادرة العملية التي تقترحها خلال هذا الموسم لإضافة قيمة حقيقية للجنة التي اخترتها؟</p>
-            <textarea id="f-vision" maxlength="1200" placeholder="اكتب فكرتك أو مبادرتك بإيجاز ووضوح..."></textarea>
+            <p class="field-hint" style="margin:0 0 7px;">في 3 إلى 4 أسطر، ما الفكرة أو المبادرة العملية التي تقترحها هذا الموسم لإضافة قيمة للجنة التي اخترتها؟</p>
+            <textarea id="f-vision" maxlength="1200" placeholder="اكتب فكرتك بإيجاز ووضوح..."></textarea>
             <div class="char-count" id="count-vision">0 / 1200</div>
             <p class="err-text" data-err="f-vision" hidden></p>
           </div>
@@ -797,58 +1295,64 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
               <strong id="task-committee-label">المهمة الخاصة بلجنتك الأساسية</strong>
               <p id="task-prompt-text"></p>
             </div>
-            <textarea id="f-task" maxlength="1500" placeholder="اكتب إجابتك عن المهمة التطبيقية أعلاه..."></textarea>
+            <textarea id="f-task" maxlength="1500" placeholder="اكتب إجابتك هنا..."></textarea>
             <div class="char-count" id="count-task">0 / 1500</div>
             <p class="err-text" data-err="f-task" hidden></p>
           </div>
         </div>
 
-        <div class="modal-actions">
+        <div class="form-actions">
           <button class="btn-secondary" type="button" data-prev="3">رجوع</button>
-          <button class="btn-primary" type="button" data-next="5">مراجعة الطلب والإقرار ←</button>
+          <button class="btn-primary" type="button" data-next="5">مراجعة وإرسال ←</button>
         </div>
-      </section>
+      </div>
 
-      <!-- المرحلة 5: المراجعة والإقرار النهائي -->
-      <section data-panel="5" hidden>
-        <div class="step-header">
-          <span class="step-eyebrow">المرحلة 5 من 5</span>
-          <h4 class="step-title">مراجعة البيانات والإقرار</h4>
-          <p class="step-desc">تحقّق من اختياراتك قبل إرسال الطلب النهائي.</p>
+      <!-- المرحلة 5 -->
+      <div class="step-panel" data-panel="5" hidden>
+        <div class="step-heading">
+          <h3>مراجعة الطلب والإقرار</h3>
+          <p>تحقّق من معلوماتك قبل الإرسال النهائي.</p>
         </div>
 
-        <div class="review-card">
+        <div class="review-group">
           <div class="review-head">
-            <span>ملخص طلب الانخراط</span>
-            <button class="review-edit" type="button" data-goto="2">تعديل البيانات</button>
+            <span>البيانات الشخصية</span>
+            <button class="review-edit" type="button" data-goto="2">تعديل</button>
           </div>
-          <dl class="review-list" id="review-list"></dl>
+          <dl class="review-list" id="review-personal"></dl>
+        </div>
+
+        <div class="review-group">
+          <div class="review-head">
+            <span>اللجان والمهارات</span>
+            <button class="review-edit" type="button" data-goto="3">تعديل اللجان</button>
+          </div>
+          <dl class="review-list" id="review-committees"></dl>
         </div>
 
         <label class="pledge-card" id="pledge-card" for="f-pledge">
           <input id="f-pledge" type="checkbox">
-          <span>أُقرّ بأنني مسجّل بصفة نظامية خلال السنة الجامعية الجارية (2026/2027) في كلية العلوم الإنسانية والاجتماعية وغير منتمٍ إلى أي تنظيم طلابي أو نقابي، وبصحة المعلومات المذكورة أعلاه، وألتزم باحترام النظام الداخلي لنادي الشيخ الطاهر سرايش، وبروح العمل الجماعي، وبالمشاركة الجادة خلال الفترة التجريبية (أسبوعان) قبل تثبيت العضوية النهائية.</span>
+          <span>أُقرّ بأنني مسجّل بصفة نظامية للموسم (2026/2027) في كلية العلوم الإنسانية والاجتماعية وغير منتمٍ لأي تنظيم طلابي أو نقابي، وبصحة المعلومات المذكورة أعلاه، وألتزم بالنظام الداخلي للنادي والعمل الجماعي والمشاركة الجادة خلال الفترة التجريبية (أسبوعان).</span>
         </label>
         <p class="err-text" data-err="pledge-card" hidden></p>
 
         <p class="privacy-note" id="privacy-note">تُستخدم بياناتك حصريًا لأغراض دراسة طلب الانخراط والتواصل معك، ولا تُشارك مع أي طرف خارجي.</p>
-
         <div class="form-alert" id="form-msg" role="alert" hidden></div>
 
-        <div class="modal-actions">
+        <div class="form-actions">
           <button class="btn-secondary" type="button" data-prev="4">رجوع</button>
           <button class="btn-primary" id="submit-join" type="submit">إرسال طلب الانخراط</button>
         </div>
-      </section>
+      </div>
     </form>
 
-    <!-- شاشة التأكيد النهائية -->
-    <section class="confirm-wrap" id="confirm-view" hidden aria-live="polite">
+    <!-- شاشة التأكيد الهادئة (بدون رقم طلب وبدون بطاقة عضوية) -->
+    <div class="confirm-wrap" id="confirm-view" hidden aria-live="polite">
       <span class="demo-pill" id="demo-pill" hidden>وضع تجريبي — لم يُحفظ الطلب فعليًا</span>
       <div class="confirm-badge" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
       </div>
-      <h4>وصلنا طلبك بنجاح</h4>
+      <h3>وصلنا طلبك بنجاح</h3>
       <p class="confirm-lead">شكرًا لمبادرتك ورغبتك الصادقة في الانضمام إلى نادي الشيخ الطاهر سرايش. نراجع كل طلب بعناية، وسنتواصل معك عبر واتساب أو البريد الإلكتروني في حال الترشّح للمرحلة القادمة.</p>
 
       <div class="status-track" aria-label="مسار الفرز">
@@ -867,9 +1371,88 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
       </div>
 
       <button class="btn-primary" id="done-join" type="button" style="width:100%; max-width:300px;">العودة إلى البوابة</button>
-    </section>
+    </div>
   </div>
-</dialog>
+</section>
+
+<!-- ====== العرض الثالث: مستكشف قصة النادي وهويته ====== -->
+<section class="sub-view" id="heritage-view" aria-label="قصة النادي وهويته" hidden>
+  <header class="form-topbar">
+    <div class="topbar-row">
+      <button class="topbar-btn" id="heritage-back" type="button" aria-label="رجوع">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <div class="topbar-title">قصة النادي وهويته</div>
+      <span class="topbar-counter">2026</span>
+    </div>
+  </header>
+  <div class="join-shell">
+    <div class="story-hero">
+      <img src="logo.jpg" alt="شعار نادي الشيخ الطاهر سرايش" width="68" height="68" loading="lazy">
+      <div>
+        <h3>نادي الشيخ الطاهر سرايش</h3>
+        <p>كلية العلوم الإنسانية والاجتماعية • تأسّس 2026</p>
+      </div>
+    </div>
+    <div class="story-card-box">
+      <h4>رسالة النادي واسمه</h4>
+      <p>يستمدّ النادي اسمه من أحد أعلام الفكر والإصلاح في المنطقة، ليقدّم داخل جامعة محمد بوضياف بالمسيلة فضاءً علميًا وثقافيًا منظمًا يجمع بين رصانة البحث الأكاديمي وحيوية المبادرة الطلابية.</p>
+    </div>
+    <div class="story-card-box">
+      <h4>الهيكلة والرؤية (2026/2027)</h4>
+      <p>تأسّس النادي سنة 2026 على أربع لجان متكاملة: اللجنة العلمية، اللجنة الثقافية، اللجنة الإعلامية، واللجنة التكوينية؛ ضمن إطار طلابي مستقل ومحايد يركّز على الجودة والتكوين المستمر.</p>
+    </div>
+    <div class="story-card-box">
+      <h4>رمزية الهوية البصرية</h4>
+      <p>يعكس الكحلي الملكي الوقار والعمق الأكاديمي، ويرمز الذهبي إلى التميّز والإشعاع الفكري، بينما يستحضر نقش النجمة الثمانية الأصالة والتوازن الهندسي في التراث الحضاري.</p>
+      <div class="palette-row">
+        <span class="swatch"><i style="background:#0B2C58"></i>كحلي ملكي</span>
+        <span class="swatch"><i style="background:#C99A3B"></i>ذهبي</span>
+        <span class="swatch"><i style="background:#F7F3EA"></i>عاجي</span>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn-secondary" id="heritage-close" type="button">البوابة</button>
+      <button class="btn-primary" id="heritage-join" type="button" hidden>تقدّم للانخراط ←</button>
+    </div>
+  </div>
+</section>
+
+<!-- ====== العرض الرابع: بطاقة صديق النادي التفاعلية مع QR حقيقي ====== -->
+<section class="sub-view" id="friend-view" aria-label="بطاقة صديق النادي" hidden>
+  <header class="form-topbar">
+    <div class="topbar-row">
+      <button class="topbar-btn" id="friend-back" type="button" aria-label="رجوع">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <div class="topbar-title">بطاقة صديق النادي</div>
+      <span class="topbar-counter">9:16</span>
+    </div>
+  </header>
+  <div class="join-shell">
+    <div class="step-heading">
+      <h3>شارك انتماءك الثقافي</h3>
+      <p>اكتب اسمك وتخصصك لتوليد بطاقة ستوري أنيقة مرفقة برمز QR للبوابة (بطاقة تعريف ومشاركة كصديق للنادي، وليست بطاقة عضوية رسمية).</p>
+    </div>
+    <div class="field-stack">
+      <div class="field">
+        <label for="fr-name"><span>اسمك <span class="req">*</span></span></label>
+        <input id="fr-name" type="text" maxlength="50" placeholder="اكتب اسمك كما تحب أن يظهر" enterkeyhint="next">
+      </div>
+      <div class="field">
+        <label for="fr-spec"><span>التخصص أو الاهتمام <span class="req">*</span></span></label>
+        <input id="fr-spec" type="text" maxlength="60" placeholder="مثال: العلوم الإسلامية / تاريخ / فلسفة" enterkeyhint="done">
+      </div>
+    </div>
+    <canvas id="friend-canvas" width="1080" height="1920" hidden></canvas>
+    <img id="friend-preview" class="friend-preview" alt="معاينة بطاقة صديق النادي" hidden>
+    <p class="save-hint" id="friend-hint" hidden>إذا لم يبدأ الحفظ تلقائيًا داخل متصفح التطبيق، اضغط مطوّلًا على البطاقة واختر «حفظ الصورة».</p>
+    <div class="form-actions">
+      <button class="btn-secondary" id="friend-close" type="button">البوابة</button>
+      <button class="btn-primary" id="gen-friend" type="button">إنشاء وحفظ البطاقة</button>
+    </div>
+  </div>
+</section>
 
 <div class="toast" id="toast" role="status"></div>
 
@@ -877,14 +1460,467 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
 (function () {
   const $ = id => document.getElementById(id);
   const toastEl = $("toast");
-  function showToast(msg, ms = 3800) {
+  function showToast(msg, ms = 3600) {
     toastEl.textContent = msg;
     toastEl.classList.add("show");
     clearTimeout(toastEl._t);
     toastEl._t = setTimeout(() => toastEl.classList.remove("show"), ms);
   }
 
-  // 1. اكتشاف مصدر الزيارة وإعادة ترتيب البطاقات بذكاء
+  // ---- أدوات الرسم المشتركة ومولّد QR الحقيقي (ISO/IEC 18004) ----
+
+  function drawRoundRectPath(ctx, x, y, w, h, r) {
+    const rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+  function drawOctagramBg(ctx, w, h, step, radius, strokeStyle, lw) {
+    ctx.save();
+    ctx.strokeStyle = strokeStyle;
+    ctx.lineWidth = lw || 1.4;
+    for (let y = 0; y < h + step; y += step) {
+      for (let x = 0; x < w + step; x += step) {
+        const cx = x + step / 2;
+        const cy = y + step / 2;
+        ctx.strokeRect(cx - radius, cy - radius, radius * 2, radius * 2);
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - radius * 1.414);
+        ctx.lineTo(cx + radius * 1.414, cy);
+        ctx.lineTo(cx, cy + radius * 1.414);
+        ctx.lineTo(cx - radius * 1.414, cy);
+        ctx.closePath();
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+  function drawDiamond(ctx, cx, cy, r, fill) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(Math.PI / 4);
+    ctx.fillStyle = fill;
+    ctx.fillRect(-r, -r, r * 2, r * 2);
+    ctx.restore();
+  }
+  function drawGoldDivider(ctx, cx, y, halfLen) {
+    const g = ctx.createLinearGradient(cx - halfLen, y, cx + halfLen, y);
+    g.addColorStop(0, "rgba(201,154,59,0)");
+    g.addColorStop(0.35, "#D6B268");
+    g.addColorStop(0.5, "#F3DEA4");
+    g.addColorStop(0.65, "#D6B268");
+    g.addColorStop(1, "rgba(201,154,59,0)");
+    ctx.save();
+    ctx.strokeStyle = g;
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(cx - halfLen, y);
+    ctx.lineTo(cx - 20, y);
+    ctx.moveTo(cx + 20, y);
+    ctx.lineTo(cx + halfLen, y);
+    ctx.stroke();
+    drawDiamond(ctx, cx, y, 7, "#EAD097");
+    ctx.restore();
+  }
+  function drawStoryChrome(ctx, W, H, logoImg) {
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, "#0F3870");
+    bg.addColorStop(0.45, "#0B2C58");
+    bg.addColorStop(0.82, "#07182E");
+    bg.addColorStop(1, "#050F1E");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    const aura = ctx.createRadialGradient(W / 2, 340, 40, W / 2, 340, 560);
+    aura.addColorStop(0, "rgba(201,154,59,0.22)");
+    aura.addColorStop(0.55, "rgba(38,102,178,0.14)");
+    aura.addColorStop(1, "rgba(5,15,30,0)");
+    ctx.fillStyle = aura;
+    ctx.fillRect(0, 0, W, 1100);
+
+    drawOctagramBg(ctx, W, H, 116, 25, "rgba(214,178,104,0.075)", 1.3);
+
+    // Outer & inner metallic frames
+    const fGrad = ctx.createLinearGradient(44, 44, W - 44, H - 44);
+    fGrad.addColorStop(0, "#A97B23");
+    fGrad.addColorStop(0.28, "#F2DD9E");
+    fGrad.addColorStop(0.62, "#C99A3B");
+    fGrad.addColorStop(1, "#9B6F1E");
+    ctx.strokeStyle = fGrad;
+    ctx.lineWidth = 4.5;
+    drawRoundRectPath(ctx, 44, 44, W - 88, H - 88, 34);
+    ctx.stroke();
+
+    ctx.strokeStyle = "rgba(234,208,151,0.26)";
+    ctx.lineWidth = 1.6;
+    drawRoundRectPath(ctx, 64, 64, W - 128, H - 128, 26);
+    ctx.stroke();
+
+    // Corner diamonds
+    drawDiamond(ctx, 44, 44, 10, "#EAD097");
+    drawDiamond(ctx, W - 44, 44, 10, "#EAD097");
+    drawDiamond(ctx, 44, H - 44, 10, "#EAD097");
+    drawDiamond(ctx, W - 44, H - 44, 10, "#EAD097");
+
+    // Framed Logo with soft glow
+    const ls = 228;
+    const lx = (W - ls) / 2;
+    const ly = 148;
+    ctx.save();
+    ctx.shadowColor = "rgba(201,154,59,0.34)";
+    ctx.shadowBlur = 42;
+    ctx.fillStyle = "#FAF7F0";
+    drawRoundRectPath(ctx, lx - 10, ly - 10, ls + 20, ls + 20, 42);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.strokeStyle = fGrad;
+    ctx.lineWidth = 4;
+    drawRoundRectPath(ctx, lx - 10, ly - 10, ls + 20, ls + 20, 42);
+    ctx.stroke();
+
+    if (logoImg) {
+      try {
+        ctx.save();
+        drawRoundRectPath(ctx, lx, ly, ls, ls, 34);
+        ctx.clip();
+        ctx.fillStyle = "#FAF7F0";
+        ctx.fillRect(lx, ly, ls, ls);
+        const iw = logoImg.naturalWidth || logoImg.width;
+        const ih = logoImg.naturalHeight || logoImg.height;
+        const sc = Math.min(ls / iw, ls / ih);
+        const dw = iw * sc, dh = ih * sc;
+        ctx.drawImage(logoImg, lx + (ls - dw) / 2, ly + (ls - dh) / 2, dw, dh);
+        ctx.restore();
+      } catch (_) {}
+    } else {
+      ctx.fillStyle = "#0B2C58";
+      ctx.font = "700 44px 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("2026", W / 2, ly + ls / 2);
+      ctx.textBaseline = "alphabetic";
+    }
+  }
+  function fitCanvasText(ctx, text, maxW, startPx, minPx, fontTpl) {
+    let sz = startPx;
+    while (sz > minPx) {
+      ctx.font = fontTpl.replace("SIZE", String(sz));
+      if (ctx.measureText(text).width <= maxW) break;
+      sz -= 2;
+    }
+    ctx.font = fontTpl.replace("SIZE", String(sz));
+    return sz;
+  }
+
+  const QR_SPECS = [
+    null,
+    [21, 16, 10, [16], []],
+    [25, 28, 16, [28], [6, 18]],
+    [29, 44, 26, [44], [6, 22]],
+    [33, 64, 18, [32, 32], [6, 26]],
+    [37, 86, 24, [43, 43], [6, 30]],
+    [41, 108, 16, [27, 27, 27, 27], [6, 34]]
+  ];
+  function qrGfMul(x, y) {
+    let r = 0;
+    for (let i = 7; i >= 0; i--) {
+      r = (r << 1) ^ ((r >> 7) * 0x11d);
+      r ^= ((y >> i) & 1) * x;
+    }
+    return r;
+  }
+  function qrRsDiv(deg) {
+    const res = new Array(deg).fill(0);
+    res[deg - 1] = 1;
+    let root = 1;
+    for (let i = 0; i < deg; i++) {
+      for (let j = 0; j < deg; j++) {
+        res[j] = qrGfMul(res[j], root);
+        if (j + 1 < deg) res[j] ^= res[j + 1];
+      }
+      root = qrGfMul(root, 2);
+    }
+    return res;
+  }
+  function qrRsRem(data, div) {
+    const res = new Array(div.length).fill(0);
+    for (let k = 0; k < data.length; k++) {
+      const f = data[k] ^ res[0];
+      res.shift();
+      res.push(0);
+      for (let i = 0; i < div.length; i++) {
+        res[i] ^= qrGfMul(div[i], f);
+      }
+    }
+    return res;
+  }
+  function qrEncodeBytes(str) {
+    if (typeof TextEncoder !== "undefined") {
+      return Array.from(new TextEncoder().encode(str));
+    }
+    const out = [];
+    for (let i = 0; i < str.length; i++) out.push(str.charCodeAt(i) & 0xff);
+    return out;
+  }
+  function qrMakeMatrix(text) {
+    const raw = qrEncodeBytes(String(text || ""));
+    let ver = 0;
+    for (let v = 1; v <= 6; v++) {
+      if (raw.length + 2 <= QR_SPECS[v][1]) { ver = v; break; }
+    }
+    if (!ver) return null;
+    const spec = QR_SPECS[ver];
+    const size = spec[0], totalData = spec[1], ecPerBlk = spec[2], blkSizes = spec[3], aligns = spec[4];
+    const bits = [];
+    const pushBits = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+    pushBits(4, 4);
+    pushBits(raw.length, 8);
+    for (let i = 0; i < raw.length; i++) pushBits(raw[i], 8);
+    const remBits = totalData * 8 - bits.length;
+    pushBits(0, Math.min(4, remBits));
+    while (bits.length % 8 !== 0) bits.push(0);
+    const data = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let b = 0;
+      for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+      data.push(b);
+    }
+    const pad = [0xec, 0x11];
+    let pIdx = 0;
+    while (data.length < totalData) { data.push(pad[pIdx % 2]); pIdx++; }
+    const div = qrRsDiv(ecPerBlk);
+    const dBlks = [], eBlks = [];
+    let pos = 0, maxD = 0;
+    for (let i = 0; i < blkSizes.length; i++) {
+      const bs = blkSizes[i];
+      const blk = data.slice(pos, pos + bs);
+      pos += bs;
+      dBlks.push(blk);
+      eBlks.push(qrRsRem(blk, div));
+      if (blk.length > maxD) maxD = blk.length;
+    }
+    const cw = [];
+    for (let i = 0; i < maxD; i++) {
+      for (let b = 0; b < dBlks.length; b++) {
+        if (i < dBlks[b].length) cw.push(dBlks[b][i]);
+      }
+    }
+    for (let i = 0; i < ecPerBlk; i++) {
+      for (let b = 0; b < eBlks.length; b++) cw.push(eBlks[b][i]);
+    }
+    const mat = Array.from({ length: size }, () => new Array(size).fill(false));
+    const func = Array.from({ length: size }, () => new Array(size).fill(false));
+    const setFunc = (x, y, dark) => { mat[y][x] = !!dark; func[y][x] = true; };
+    const drawFinder = (cx, cy) => {
+      for (let dy = -4; dy <= 4; dy++) {
+        for (let dx = -4; dx <= 4; dx++) {
+          const xx = cx + dx, yy = cy + dy;
+          if (xx >= 0 && xx < size && yy >= 0 && yy < size) {
+            const d = Math.max(Math.abs(dx), Math.abs(dy));
+            setFunc(xx, yy, d !== 2 && d !== 4);
+          }
+        }
+      }
+    };
+    for (let i = 0; i < size; i++) { setFunc(6, i, i % 2 === 0); setFunc(i, 6, i % 2 === 0); }
+    drawFinder(3, 3);
+    drawFinder(size - 4, 3);
+    drawFinder(3, size - 4);
+    for (let yi = 0; yi < aligns.length; yi++) {
+      for (let xi = 0; xi < aligns.length; xi++) {
+        const ax = aligns[xi], ay = aligns[yi];
+        if ((ax === 6 && ay === 6) || (ax === 6 && ay === size - 7) || (ax === size - 7 && ay === 6)) continue;
+        for (let dy = -2; dy <= 2; dy++) {
+          for (let dx = -2; dx <= 2; dx++) {
+            setFunc(ax + dx, ay + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+          }
+        }
+      }
+    }
+    for (let i = 0; i < 6; i++) setFunc(8, i, false);
+    setFunc(8, 7, false); setFunc(8, 8, false); setFunc(7, 8, false);
+    for (let i = 9; i < 15; i++) setFunc(14 - i, 8, false);
+    for (let i = 0; i < 8; i++) setFunc(size - 1 - i, 8, false);
+    for (let i = 8; i < 15; i++) setFunc(8, size - 15 + i, false);
+    setFunc(8, size - 8, true);
+    const cwBits = [];
+    for (let i = 0; i < cw.length; i++) {
+      for (let j = 7; j >= 0; j--) cwBits.push((cw[i] >> j) & 1);
+    }
+    let bi = 0, right = size - 1;
+    while (right >= 1) {
+      if (right === 6) right = 5;
+      for (let vert = 0; vert < size; vert++) {
+        for (let j = 0; j < 2; j++) {
+          const x = right - j;
+          const upward = ((right + 1) & 2) === 0;
+          const y = upward ? (size - 1 - vert) : vert;
+          if (!func[y][x] && bi < cwBits.length) {
+            mat[y][x] = !!cwBits[bi];
+            bi++;
+          }
+        }
+      }
+      right -= 2;
+    }
+    const drawFormat = mIdx => {
+      const d = (0 << 3) | mIdx;
+      let remB = d;
+      for (let i = 0; i < 10; i++) remB = (remB << 1) ^ ((remB >> 9) * 0x537);
+      const bits15 = ((d << 10) | remB) ^ 0x5412;
+      for (let i = 0; i < 6; i++) mat[i][8] = !!((bits15 >> i) & 1);
+      mat[7][8] = !!((bits15 >> 6) & 1);
+      mat[8][8] = !!((bits15 >> 7) & 1);
+      mat[8][7] = !!((bits15 >> 8) & 1);
+      for (let i = 9; i < 15; i++) mat[8][14 - i] = !!((bits15 >> i) & 1);
+      for (let i = 0; i < 8; i++) mat[8][size - 1 - i] = !!((bits15 >> i) & 1);
+      for (let i = 8; i < 15; i++) mat[size - 15 + i][8] = !!((bits15 >> i) & 1);
+      mat[size - 8][8] = true;
+    };
+    const applyMask = mIdx => {
+      for (let y = 0; y < size; y++) {
+        for (let x = 0; x < size; x++) {
+          if (func[y][x]) continue;
+          let inv = false;
+          if (mIdx === 0) inv = (x + y) % 2 === 0;
+          else if (mIdx === 1) inv = y % 2 === 0;
+          else if (mIdx === 2) inv = x % 3 === 0;
+          else if (mIdx === 3) inv = (x + y) % 3 === 0;
+          else if (mIdx === 4) inv = (Math.floor(y / 2) + Math.floor(x / 3)) % 2 === 0;
+          else if (mIdx === 5) inv = ((x * y) % 2 + (x * y) % 3) === 0;
+          else if (mIdx === 6) inv = ((x * y) % 2 + (x * y) % 3) % 2 === 0;
+          else inv = ((x + y) % 2 + (x * y) % 3) % 2 === 0;
+          if (inv) mat[y][x] = !mat[y][x];
+        }
+      }
+    };
+    const penalty = () => {
+      let p = 0;
+      for (let y = 0; y < size; y++) {
+        let run = 1;
+        for (let x = 1; x < size; x++) {
+          if (mat[y][x] === mat[y][x - 1]) { run++; if (run === 5) p += 3; else if (run > 5) p++; }
+          else run = 1;
+        }
+      }
+      for (let x = 0; x < size; x++) {
+        let run = 1;
+        for (let y = 1; y < size; y++) {
+          if (mat[y][x] === mat[y - 1][x]) { run++; if (run === 5) p += 3; else if (run > 5) p++; }
+          else run = 1;
+        }
+      }
+      for (let y = 0; y < size - 1; y++) {
+        for (let x = 0; x < size - 1; x++) {
+          const c = mat[y][x];
+          if (c === mat[y][x + 1] && c === mat[y + 1][x] && c === mat[y + 1][x + 1]) p += 3;
+        }
+      }
+      let dark = 0;
+      for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (mat[y][x]) dark++;
+      const total = size * size;
+      p += Math.floor(Math.abs(dark * 20 - total * 10) / total) * 10;
+      return p;
+    };
+    let bestMask = 0, bestP = 1e9;
+    for (let m = 0; m < 8; m++) {
+      applyMask(m); drawFormat(m);
+      const sc = penalty();
+      if (sc < bestP) { bestP = sc; bestMask = m; }
+      applyMask(m);
+    }
+    applyMask(bestMask);
+    drawFormat(bestMask);
+    return mat;
+  }
+  function drawQrOnCanvas(ctx, text, boxX, boxY, boxSize, fgColor, bgColor, quietModules) {
+    const mat = qrMakeMatrix(text);
+    if (!mat) return false;
+    const n = mat.length;
+    const q = typeof quietModules === "number" ? quietModules : 3;
+    const cell = boxSize / (n + q * 2);
+    ctx.save();
+    ctx.fillStyle = bgColor || "#FFFFFF";
+    drawRoundRectPath(ctx, boxX, boxY, boxSize, boxSize, Math.max(10, boxSize * 0.08));
+    ctx.fill();
+    ctx.fillStyle = fgColor || "#081324";
+    for (let y = 0; y < n; y++) {
+      for (let x = 0; x < n; x++) {
+        if (mat[y][x]) {
+          ctx.fillRect(
+            boxX + (x + q) * cell,
+            boxY + (y + q) * cell,
+            Math.ceil(cell + 0.15),
+            Math.ceil(cell + 0.15)
+          );
+        }
+      }
+    }
+    ctx.restore();
+    return true;
+  }
+
+
+  function loadLogoImg() {
+    const domImg = document.querySelector(".logo");
+    if (domImg && domImg.complete && domImg.naturalWidth > 0) return Promise.resolve(domImg);
+    return new Promise(resolve => {
+      const img = new Image();
+      const t = setTimeout(() => resolve(null), 2200);
+      img.onload = () => { clearTimeout(t); resolve(img); };
+      img.onerror = () => { clearTimeout(t); resolve(null); };
+      img.src = "logo.jpg";
+    });
+  }
+
+  function wrapCanvasLines(ctx, text, maxW) {
+    const words = String(text || "").split(/\s+/).filter(Boolean);
+    const lines = [];
+    let cur = "";
+    words.forEach(w => {
+      const test = cur ? (cur + " " + w) : w;
+      if (ctx.measureText(test).width <= maxW) cur = test;
+      else { if (cur) lines.push(cur); cur = w; }
+    });
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  async function saveCanvasAsPng(canvas, filename, title) {
+    try {
+      const blob = await new Promise(resolve => canvas.toBlob(b => resolve(b), "image/png"));
+      if (blob && navigator.canShare) {
+        const file = new File([blob], filename, { type: "image/png" });
+        if (navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title });
+          return true;
+        }
+      }
+      if (blob) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        showToast("تم تجهيز الصورة بنجاح");
+        return true;
+      }
+    } catch (e) {
+      if (e && e.name === "AbortError") return false;
+    }
+    showToast("اضغط مطوّلًا على الصورة لحفظها");
+    return false;
+  }
+
+  // 1. اكتشاف مصدر الزيارة + رسالة ترحيب سياقية + إعادة ترتيب المنصات
   const ua = (navigator.userAgent || "").toLowerCase();
   const isAndroid = ua.includes("android");
   const isIOS = /iphone|ipad|ipod/.test(ua);
@@ -895,6 +1931,8 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
     if (["fb", "facebook", "fb_page", "meta"].includes(raw)) return "fb";
     if (["ig", "insta", "instagram"].includes(raw)) return "ig";
     if (["tt", "tiktok"].includes(raw)) return "tt";
+    if (["qr", "campus", "poster"].includes(raw)) return "qr";
+    if (["card", "story"].includes(raw)) return "card";
     if (p.has("fbclid")) return "fb";
     if (raw) return raw;
 
@@ -919,8 +1957,19 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
       nav.appendChild(visited);
     }
   }
+  const welcomeMap = {
+    fb: "مرحبًا بك — تصفّح بقية منصات النادي وأنشطته",
+    ig: "مرحبًا بك — اكتشف أنشطة النادي ومحتواه",
+    tt: "مرحبًا بك في البوابة الرقمية للنادي",
+    qr: "أهلًا بك من رحاب كلية العلوم الإنسانية والاجتماعية",
+    card: "شكرًا لزيارتك — يسعدنا اهتمامك بنادي الشيخ الطاهر سرايش"
+  };
+  if (welcomeMap[source]) {
+    $("ref-welcome").textContent = welcomeMap[source];
+    $("ref-welcome").hidden = false;
+  }
 
-  // 2. الروابط العميقة (Deep Links) مع Fallback آمن للويب + رسالة الترحيب عند العودة
+  // 2. الروابط العميقة (Deep Links) مع Fallback آمن للويب
   const deepLinks = {
     fb: {
       web: "https://www.facebook.com/tahrsraych.club",
@@ -936,7 +1985,6 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
       androidIntent: "intent://www.tiktok.com/@tahrsraych.club#Intent;scheme=https;package=com.zhiliaoapp.musically;S.browser_fallback_url=https%3A%2F%2Fwww.tiktok.com%2F%40tahrsraych.club;end"
     }
   };
-
   let left = false;
   document.querySelectorAll(".follow").forEach(a => {
     a.addEventListener("click", e => {
@@ -944,7 +1992,6 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
       const platform = a.getAttribute("data-platform");
       const target = deepLinks[platform];
       if (!target || source === platform) return;
-
       if (isAndroid && target.androidIntent) {
         e.preventDefault();
         window.location.href = target.androidIntent;
@@ -953,9 +2000,7 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
         const started = Date.now();
         window.location.href = target.iosScheme;
         setTimeout(() => {
-          if (!document.hidden && Date.now() - started < 2000) {
-            window.location.href = target.web;
-          }
+          if (!document.hidden && Date.now() - started < 2000) window.location.href = target.web;
         }, 1200);
       }
     });
@@ -970,22 +2015,411 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
   window.addEventListener("focus", welcomeBack);
 
   // 3. المشاركة الذكية
-  $("share").onclick = async function () {
+  $("share").addEventListener("click", async function () {
     const url = "https://tahrsraych-club.github.io/?src=share";
     const text = "تعرّف على نادي الشيخ الطاهر سرايش — كلية العلوم الإنسانية والاجتماعية بجامعة المسيلة";
     try {
-      if (navigator.share) {
-        await navigator.share({ title: "نادي الشيخ الطاهر سرايش", text, url });
-      } else {
+      if (navigator.share) await navigator.share({ title: "نادي الشيخ الطاهر سرايش", text, url });
+      else {
         await navigator.clipboard.writeText(url);
         showToast("تم نسخ رابط البوابة — شكرًا لمشاركتك الأثر");
       }
     } catch (e) {
-      if (e.name !== "AbortError") prompt("انسخ رابط البوابة:", url);
+      if (e && e.name !== "AbortError") prompt("انسخ رابط البوابة:", url);
     }
-  };
+  });
 
-  // 4. ثوابت استمارة الانخراط (تُحدَّث اللجان تلقائيًا من config.json إن وُجدت)
+  // 4. إدارة التنقّل الموحّد لجميع الواجهات (يدعم زر الرجوع في الهاتف بسلاسة)
+  let currentView = "portal"; // "portal" | "join" | "heritage" | "friend"
+  let currentStep = 1;
+  let justSubmitted = false;
+
+  function scrollTopClean() {
+    try { window.scrollTo(0, 0); } catch (_) { document.documentElement.scrollTop = 0; }
+  }
+  function hideAllViews() {
+    $("portal-view").hidden = true;
+    $("join-view").hidden = true;
+    $("heritage-view").hidden = true;
+    $("friend-view").hidden = true;
+  }
+  function showPortal(cleanHash) {
+    currentView = "portal";
+    justSubmitted = false;
+    hideAllViews();
+    $("portal-view").hidden = false;
+    if (cleanHash && location.hash) {
+      try { history.replaceState(null, "", location.pathname + location.search); } catch (_) {}
+    }
+    scrollTopClean();
+  }
+  function openSubView(viewName, hashTag, pushHist) {
+    currentView = viewName;
+    hideAllViews();
+    $(viewName + "-view").hidden = false;
+    if (pushHist) {
+      try { history.pushState({ view: viewName }, "", hashTag); } catch (_) {}
+    }
+    scrollTopClean();
+  }
+  function backToPortal() {
+    if (history.state && history.state.view && history.state.view !== "portal") history.back();
+    else showPortal(true);
+  }
+
+  $("open-heritage").addEventListener("click", () => openSubView("heritage", "#heritage", true));
+  $("open-heritage-hint").addEventListener("click", () => openSubView("heritage", "#heritage", true));
+  $("heritage-back").addEventListener("click", backToPortal);
+  $("heritage-close").addEventListener("click", () => showPortal(true));
+  $("heritage-join").addEventListener("click", () => openJoin(true));
+
+  $("open-friend-card").addEventListener("click", () => openSubView("friend", "#friend", true));
+  $("friend-back").addEventListener("click", backToPortal);
+  $("friend-close").addEventListener("click", () => showPortal(true));
+
+  // 5. توليد بطاقة صديق النادي (9:16 + شعار مؤطّر + رمز QR حقيقي قابل للمسح)
+  $("gen-friend").addEventListener("click", async () => {
+    const name = $("fr-name").value.trim();
+    const spec = $("fr-spec").value.trim();
+    if (!name || !spec) {
+      showToast("يرجى كتابة الاسم والتخصص أولًا");
+      return;
+    }
+    if (document.fonts && document.fonts.ready) {
+      try { await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1800))]); } catch (_) {}
+    }
+    const logoImg = await loadLogoImg();
+    const canvas = $("friend-canvas");
+    const ctx = canvas.getContext("2d");
+    const W = 1080, H = 1920;
+
+    drawStoryChrome(ctx, W, H, logoImg);
+
+    ctx.direction = "rtl";
+    ctx.textAlign = "center";
+
+    // شارة علوية
+    ctx.fillStyle = "rgba(201,154,59,0.18)";
+    ctx.strokeStyle = "rgba(234,208,151,0.58)";
+    ctx.lineWidth = 2.4;
+    drawRoundRectPath(ctx, W / 2 - 228, 434, 456, 62, 31);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "#EAD097";
+    ctx.font = "600 28px 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif";
+    ctx.fillText("صديق نادي الشيخ الطاهر سرايش", W / 2, 475);
+
+    drawGoldDivider(ctx, W / 2, 558, 280);
+
+    // الاسم
+    ctx.fillStyle = "#FFFFFF";
+    const nameSz = fitCanvasText(ctx, name, 840, 74, 44, "700 SIZEpx 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif");
+    const nameLines = wrapCanvasLines(ctx, name, 840);
+    let curY = 678;
+    nameLines.slice(0, 2).forEach(ln => {
+      ctx.fillText(ln, W / 2, curY);
+      curY += Math.round(nameSz * 1.38);
+    });
+
+    // التخصص والصفة
+    ctx.fillStyle = "#EAD097";
+    fitCanvasText(ctx, spec, 840, 40, 26, "600 SIZEpx 'IBM Plex Sans Arabic', sans-serif");
+    ctx.fillText(spec, W / 2, curY + 26, 840);
+
+    ctx.fillStyle = "#DCE3EC";
+    ctx.font = "400 32px 'IBM Plex Sans Arabic', sans-serif";
+    ctx.fillText("مهتم بالشأن العلمي والثقافي", W / 2, curY + 98);
+
+    ctx.fillStyle = "#B8C5D6";
+    ctx.font = "500 26px 'IBM Plex Sans Arabic', sans-serif";
+    ctx.fillText("كلية العلوم الإنسانية والاجتماعية • جامعة المسيلة", W / 2, curY + 154);
+
+    // رمز QR حقيقي قابل للمسح
+    const qrSize = 276;
+    const qrX = (W - qrSize) / 2;
+    const qrY = 1290;
+    drawQrOnCanvas(ctx, "https://tahrsraych-club.github.io/?src=card", qrX, qrY, qrSize, "#081324", "#FFFFFF", 3);
+
+    ctx.fillStyle = "#EAD097";
+    ctx.font = "600 25px 'IBM Plex Sans Arabic', sans-serif";
+    ctx.fillText("امسح الرمز لزيارة البوابة الرقمية", W / 2, qrY + qrSize + 54);
+
+    ctx.direction = "ltr";
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "600 26px 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif";
+    ctx.fillText("tahrsraych-club.github.io", W / 2, 1742);
+
+    ctx.direction = "rtl";
+    ctx.fillStyle = "#D6B268";
+    ctx.font = "500 24px 'IBM Plex Sans Arabic', sans-serif";
+    ctx.fillText("بطاقة مشاركة ودعم • تأسّس سنة 2026", W / 2, 1796);
+
+    try {
+      $("friend-preview").src = canvas.toDataURL("image/png");
+      $("friend-preview").hidden = false;
+      $("friend-hint").hidden = false;
+    } catch (_) {}
+    await saveCanvasAsPng(canvas, "tahrsraych-friend-card.png", "بطاقة صديق النادي");
+  });
+
+  // 6. بطاقة الفعالية الذكية (.ics مع تذكير قبل ساعة) من events.json
+  let activeEvent = null;
+  function formatDaysArabic(diffMs) {
+    const days = Math.ceil(diffMs / 86400000);
+    if (days <= 0) return "اليوم";
+    if (days === 1) return "غدًا";
+    if (days === 2) return "بعد يومين";
+    if (days <= 10) return "متبقي " + days + " أيام";
+    return "متبقي " + days + " يومًا";
+  }
+  function pickUpcomingEvent(data) {
+    const list = Array.isArray(data) ? data : (data && Array.isArray(data.items) ? data.items : [data]);
+    const now = Date.now();
+    const upcoming = [];
+    list.forEach(ev => {
+      if (!ev || ev.enabled === false || !ev.title || !ev.date) return;
+      const endStr = ev.endTime && /^\d{2}:\d{2}$/.test(ev.endTime)
+        ? (ev.date + "T" + ev.endTime + ":00+01:00")
+        : (ev.date + "T23:59:59+01:00");
+      const startStr = ev.time && /^\d{2}:\d{2}$/.test(ev.time)
+        ? (ev.date + "T" + ev.time + ":00+01:00")
+        : (ev.date + "T09:00:00+01:00");
+      const endMs = new Date(endStr).getTime();
+      const startMs = new Date(startStr).getTime();
+      if (Number.isFinite(endMs) && endMs >= now) upcoming.push({ ev, startMs });
+    });
+    upcoming.sort((a, b) => a.startMs - b.startMs);
+    return upcoming.length ? upcoming[0] : null;
+  }
+  function toIcsUtc(dateStr, timeStr, fallback) {
+    const t = /^\d{2}:\d{2}$/.test(timeStr || "") ? timeStr : fallback;
+    const dt = new Date(dateStr + "T" + t + ":00+01:00");
+    if (!Number.isFinite(dt.getTime())) return "";
+    return dt.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+  }
+  function escIcs(s) {
+    return String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+  }
+  $("event-guide-btn").addEventListener("click", () => {
+    const box = $("event-guide");
+    const opening = box.hidden;
+    box.hidden = !opening;
+    $("event-guide-btn").textContent = opening ? "إخفاء الدليل" : "دليل القاعة";
+  });
+  $("ics-btn").addEventListener("click", () => {
+    if (!activeEvent) return;
+    const dtStart = toIcsUtc(activeEvent.date, activeEvent.time, "09:00");
+    if (!dtStart) return;
+    let dtEnd = toIcsUtc(activeEvent.date, activeEvent.endTime, "11:00");
+    if (!dtEnd || dtEnd <= dtStart) {
+      const endObj = new Date(new Date(activeEvent.date + "T" + (/^\d{2}:\d{2}$/.test(activeEvent.time || "") ? activeEvent.time : "09:00") + ":00+01:00").getTime() + 7200000);
+      dtEnd = endObj.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+    }
+    const lines = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Tahrsraych Club//Portal//AR",
+      "BEGIN:VEVENT",
+      "UID:ts-" + activeEvent.date.replace(/-/g, "") + "@tahrsraych-club.github.io",
+      "DTSTART:" + dtStart, "DTEND:" + dtEnd,
+      "SUMMARY:" + escIcs(activeEvent.title),
+      "DESCRIPTION:" + escIcs(activeEvent.description || "نشاط نادي الشيخ الطاهر سرايش"),
+      "LOCATION:" + escIcs(activeEvent.location || "كلية العلوم الإنسانية والاجتماعية — جامعة المسيلة"),
+      "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:-PT1H",
+      "DESCRIPTION:" + escIcs("تذكير: يبدأ بعد ساعة — " + activeEvent.title),
+      "END:VALARM",
+      "END:VEVENT", "END:VCALENDAR"
+    ];
+    const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "tahrsraych-event.ics";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    showToast("تم تجهيز ملف التقويم مع تذكير قبل ساعة");
+  });
+  async function initEvents() {
+    try {
+      const res = await fetch("events.json?v=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      const picked = pickUpcomingEvent(data);
+      if (!picked) return;
+      const ev = picked.ev;
+      activeEvent = ev;
+      $("event-title").textContent = ev.title;
+      $("event-date").textContent = ev.date;
+      $("event-time").textContent = ev.time ? ("الساعة " + ev.time + (ev.endTime ? " – " + ev.endTime : "")) : "";
+      $("event-countdown").textContent = formatDaysArabic(picked.startMs - Date.now());
+      $("event-countdown").hidden = false;
+      if (ev.description) { $("event-desc").textContent = ev.description; $("event-desc").hidden = false; }
+      if (ev.venueGuide) { $("event-guide").textContent = ev.venueGuide; $("event-guide-btn").hidden = false; }
+      $("event-loc").textContent = ev.location || "كلية العلوم الإنسانية والاجتماعية — المسيلة";
+      $("event-card").hidden = false;
+    } catch (_) {}
+  }
+
+  // 7. شريط محطات الأثر المرئي من impact.json (يدعم صور WebP مضغوطة + مؤشرات نقاط)
+  async function initImpact() {
+    try {
+      const res = await fetch("impact.json?v=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data || data.enabled === false || !Array.isArray(data.items) || data.items.length === 0) return;
+      const track = $("impact-track");
+      const dots = $("impact-dots");
+      track.textContent = "";
+      dots.textContent = "";
+      data.items.forEach((item, idx) => {
+        const card = document.createElement("article");
+        card.className = "impact-item";
+        if (item.image && /^[a-zA-Z0-9_\-\/]+\.(webp|jpg|jpeg|png)$/i.test(item.image)) {
+          const im = document.createElement("img");
+          im.className = "impact-img";
+          im.src = item.image;
+          im.alt = item.title || "";
+          im.loading = "lazy";
+          im.decoding = "async";
+          card.appendChild(im);
+        }
+        const body = document.createElement("div");
+        body.className = "impact-body";
+        const stat = document.createElement("div");
+        stat.className = "impact-stat";
+        stat.textContent = item.stat || "";
+        const title = document.createElement("div");
+        title.className = "impact-title";
+        title.textContent = item.title || "";
+        const sub = document.createElement("div");
+        sub.className = "impact-sub";
+        sub.textContent = item.subtitle || "";
+        body.append(stat, title, sub);
+        card.appendChild(body);
+        track.appendChild(card);
+
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "impact-dot" + (idx === 0 ? " active" : "");
+        dot.setAttribute("aria-label", "بطاقة " + (idx + 1));
+        dot.addEventListener("click", () => {
+          card.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+        });
+        dots.appendChild(dot);
+      });
+      track.addEventListener("scroll", () => {
+        const firstCard = track.querySelector(".impact-item");
+        if (!firstCard) return;
+        const step = firstCard.offsetWidth + 10;
+        const idx = Math.min(data.items.length - 1, Math.max(0, Math.round(Math.abs(track.scrollLeft) / step)));
+        dots.querySelectorAll(".impact-dot").forEach((d, i) => d.classList.toggle("active", i === idx));
+      }, { passive: true });
+      $("impact-section").hidden = false;
+    } catch (_) {}
+  }
+
+  // 8. كبسولة الفكر اليومية من quotes.json (تبديل + نسخ + تصدير ستوري 9:16)
+  let quoteList = [];
+  let quoteIdx = 0;
+
+  function renderQuote(i) {
+    if (!quoteList.length) return;
+    quoteIdx = ((i % quoteList.length) + quoteList.length) % quoteList.length;
+    const q = quoteList[quoteIdx];
+    $("quote-text").textContent = "«" + q.text + "»";
+    $("quote-topic").textContent = q.topic || q.author || "نادي الشيخ الطاهر سرايش";
+    $("quote-card").hidden = false;
+  }
+  async function initQuotes() {
+    try {
+      const res = await fetch("quotes.json?v=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data || data.enabled === false || !Array.isArray(data.items)) return;
+      quoteList = data.items.filter(x => x && x.text);
+      if (!quoteList.length) return;
+      const now = new Date();
+      const seed = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+      renderQuote(Math.abs(seed) % quoteList.length);
+    } catch (_) {}
+  }
+  $("next-quote").addEventListener("click", () => renderQuote(quoteIdx + 1));
+  $("copy-quote").addEventListener("click", async () => {
+    const q = quoteList[quoteIdx];
+    if (!q) return;
+    const txt = "«" + q.text + "» — نادي الشيخ الطاهر سرايش";
+    try { await navigator.clipboard.writeText(txt); showToast("تم نسخ الاقتباس"); }
+    catch (_) { prompt("انسخ الاقتباس:", txt); }
+  });
+  $("story-quote").addEventListener("click", async () => {
+    const q = quoteList[quoteIdx];
+    if (!q) return;
+    if (document.fonts && document.fonts.ready) {
+      try { await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1800))]); } catch (_) {}
+    }
+    const logoImg = await loadLogoImg();
+    const canvas = document.createElement("canvas");
+    canvas.width = 1080; canvas.height = 1920;
+    const ctx = canvas.getContext("2d");
+    const W = 1080, H = 1920;
+
+    drawStoryChrome(ctx, W, H, logoImg);
+
+    ctx.direction = "rtl";
+    ctx.textAlign = "center";
+
+    ctx.fillStyle = "#EAD097";
+    ctx.font = "600 32px 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif";
+    ctx.fillText("كبسولة الفكر اليومية", W / 2, 468);
+
+    if (q.topic) {
+      ctx.fillStyle = "#B8C5D6";
+      ctx.font = "500 26px 'IBM Plex Sans Arabic', sans-serif";
+      ctx.fillText(q.topic, W / 2, 520);
+    }
+
+    drawGoldDivider(ctx, W / 2, 578, 250);
+
+    // علامات اقتباس زخرفية خافتة
+    ctx.fillStyle = "rgba(214,178,104,0.22)";
+    ctx.font = "700 180px Georgia, serif";
+    ctx.fillText("«", W / 2, 770);
+
+    // نص الكبسولة داخل إطار قراءة مريح
+    ctx.fillStyle = "#FFFFFF";
+    const lines = wrapCanvasLines(ctx, q.text, 820);
+    const qSize = lines.length > 3 ? 44 : 52;
+    const lineH = Math.round(qSize * 1.72);
+    ctx.font = "500 " + qSize + "px 'IBM Plex Sans Arabic', sans-serif";
+    const blockH = lines.length * lineH;
+    const startY = Math.max(830, 1020 - blockH / 2);
+    lines.forEach((ln, idx) => {
+      ctx.fillText(ln, W / 2, startY + idx * lineH);
+    });
+
+    drawGoldDivider(ctx, W / 2, startY + blockH + 56, 170);
+
+    ctx.fillStyle = "#EAD097";
+    ctx.font = "600 30px 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif";
+    ctx.fillText("نادي الشيخ الطاهر سرايش", W / 2, startY + blockH + 128);
+
+    ctx.fillStyle = "#B8C5D6";
+    ctx.font = "400 24px 'IBM Plex Sans Arabic', sans-serif";
+    ctx.fillText("كلية العلوم الإنسانية والاجتماعية • جامعة المسيلة", W / 2, 1690);
+
+    ctx.direction = "ltr";
+    ctx.fillStyle = "#D6B268";
+    ctx.font = "600 24px 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif";
+    ctx.fillText("tahrsraych-club.github.io", W / 2, 1756);
+
+    await saveCanvasAsPng(canvas, "tahrsraych-capsule-story.png", "كبسولة الفكر اليومية");
+  });
+
+  // 9. استمارة الانخراط (متطابقة تمامًا مع apps-script.gs)
+  const STEP_TITLES = {
+    1: "شروط الانضمام",
+    2: "البيانات الأساسية",
+    3: "اللجان والوقت",
+    4: "المهارات والاختبار",
+    5: "المراجعة والإقرار"
+  };
   const DEFAULT_COMMITTEES = [
     {
       id: "science",
@@ -1012,10 +2446,8 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
       taskPrompt: "اقترح موضوع دورة داخلية واحدة تراها ضرورية لرفع كفاءة أعضاء النادي الجدد، مع سبب اختيارك لها."
     }
   ];
-
   const DEFAULT_TASK_BY_ID = {};
   DEFAULT_COMMITTEES.forEach(c => { DEFAULT_TASK_BY_ID[c.id] = c.taskPrompt; });
-
   const SKILLS = [
     "البحث الأكاديمي وإعداد المحاور والندوات",
     "التخطيط وتنسيق الفعاليات والرحلات",
@@ -1025,17 +2457,13 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
     "التأطير والتدريب وإدارة الورشات الداخلية",
     "الإلقاء، التنشيط، أو صياغة التقارير"
   ];
-
   const BACKUP_ONLY_LABEL = "أرغب في اللجنة الأساسية فقط";
   const DRAFT_KEY = "tahrsraych_join_draft_v2";
   const LAST_SUBMIT_KEY = "tahrsraych_join_last";
 
   let appConfig = null;
   let committees = DEFAULT_COMMITTEES;
-  let joinReadyMode = "off"; // "script" | "fallback" | "demo" | "off"
-  let currentStep = 1;
-  let maxReachedStep = 1;
-
+  let joinReadyMode = "off";
   const state = {
     hasExperience: "",
     primaryCommitteeId: "",
@@ -1053,49 +2481,36 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
     try {
       const parsed = new URL(trimmed);
       return parsed.protocol === "https:" ? parsed.href : "";
-    } catch (_) {
-      return "";
-    }
+    } catch (_) { return ""; }
   }
-
   function isValidPortfolioUrl(url) {
     if (!url) return true;
     try {
       const parsed = new URL(url);
       return parsed.protocol === "https:" || parsed.protocol === "http:";
-    } catch (_) {
-      return false;
-    }
+    } catch (_) { return false; }
   }
-
   function toLatinDigits(s) {
     return String(s || "")
       .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
       .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
   }
-
   function cleanPhone(val) {
     return toLatinDigits(val).replace(/[\s\-().]/g, "");
   }
-
   function isValidPhone(val) {
-    const p = cleanPhone(val);
-    return /^(0[567]\d{8}|\+?213[567]\d{8}|\+\d{8,15})$/.test(p);
+    return /^(0[567]\d{8}|\+?213[567]\d{8}|\+\d{8,15})$/.test(cleanPhone(val));
   }
-
   function isValidEmail(val) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(val || "").trim());
   }
 
-  // قراءة config.json وتفعيل الزر والنبض الحيّ
   async function initConfig() {
     try {
       const res = await fetch("config.json?v=" + Date.now(), { cache: "no-store" });
       if (!res.ok) return;
       appConfig = await res.json();
-    } catch (_) {
-      return;
-    }
+    } catch (_) { return; }
 
     const safeIdeas = safeHref(appConfig.ideasFormUrl, false);
     if (appConfig.locationLabel) $("place-text").textContent = appConfig.locationLabel;
@@ -1114,9 +2529,6 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
         if (hasScript) joinReadyMode = "script";
         else if (hasFallback) joinReadyMode = "fallback";
         else if (isDemo) joinReadyMode = "demo";
-        else {
-          console.warn("تم إخفاء زر الانضمام: يرجى ضبط scriptUrl في config.json أو تفعيل demoMode للتجربة.");
-        }
 
         if (joinReadyMode !== "off") {
           if (Array.isArray(join.committees) && join.committees.length > 0) {
@@ -1127,7 +2539,6 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
               taskPrompt: c.taskPrompt || DEFAULT_TASK_BY_ID[c.id] || "اشرح باختصار فكرة أو خطة عمل عملية تقترح تنفيذها ضمن هذه اللجنة."
             })).filter(c => c.name);
           }
-
           if (join.closeDate && join.showCountdown) {
             const diff = new Date(join.closeDate).getTime() - Date.now();
             const days = Math.max(1, Math.ceil(diff / 86400000));
@@ -1145,32 +2556,44 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
 
           buildDynamicOptions();
           $("join-trigger").hidden = false;
+          $("heritage-join").hidden = false;
+
+          if (location.hash === "#join" && joinReadyMode !== "fallback") openJoin(false);
         }
       }
     }
 
     if (appConfig.pulse && appConfig.pulse.enabled && appConfig.pulse.text) {
       const link = safeHref(appConfig.pulse.link, true) || "#";
-      if (link === "#join" && joinReadyMode === "off") return;
-      $("pulse-text").textContent = appConfig.pulse.text;
-      $("pulse-bar").href = link;
-      if (link === "#join") {
-        $("pulse-bar").addEventListener("click", e => {
-          e.preventDefault();
-          openJoin();
-        });
+      if (!(link === "#join" && joinReadyMode === "off")) {
+        $("pulse-text").textContent = appConfig.pulse.text;
+        $("pulse-bar").href = link;
+        if (appConfig.pulse.countdownDate) {
+          const pDiff = new Date(appConfig.pulse.countdownDate).getTime() - Date.now();
+          if (Number.isFinite(pDiff) && pDiff >= 0) {
+            $("pulse-badge").textContent = formatDaysArabic(pDiff);
+            $("pulse-badge").hidden = false;
+          }
+        } else if (appConfig.pulse.badge) {
+          $("pulse-badge").textContent = appConfig.pulse.badge;
+          $("pulse-badge").hidden = false;
+        }
+        if (link === "#join") {
+          $("pulse-bar").addEventListener("click", e => { e.preventDefault(); openJoin(true); });
+        }
+        $("pulse-bar").hidden = false;
       }
-      $("pulse-bar").hidden = false;
     }
+
+    if (location.hash === "#heritage") openSubView("heritage", "#heritage", false);
+    else if (location.hash === "#friend") openSubView("friend", "#friend", false);
   }
 
-  // بناء بطاقات اللجان والمهارات بأمان عبر عناصر DOM
   function buildDynamicOptions() {
     renderPrimaryCommittees();
-    renderBackupCommittees();
+    renderBackupSelect();
     renderSkills();
   }
-
   function renderPrimaryCommittees() {
     const wrap = $("primary-committee-list");
     wrap.textContent = "";
@@ -1178,73 +2601,49 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "choice-card" + (state.primaryCommittee === c.name ? " selected" : "");
-      const ind = document.createElement("span");
-      ind.className = "choice-indicator";
-      ind.setAttribute("aria-hidden", "true");
+      const dot = document.createElement("span");
+      dot.className = "choice-dot"; dot.setAttribute("aria-hidden", "true");
       const body = document.createElement("span");
       body.className = "choice-body";
-      const strong = document.createElement("strong");
-      strong.textContent = c.name;
-      const desc = document.createElement("span");
-      desc.textContent = c.desc;
+      const strong = document.createElement("strong"); strong.textContent = c.name;
+      const desc = document.createElement("span"); desc.textContent = c.desc;
       body.append(strong, desc);
-      btn.append(ind, body);
-
+      btn.append(dot, body);
       btn.addEventListener("click", () => {
         state.primaryCommitteeId = c.id;
         state.primaryCommittee = c.name;
-        if (state.backupCommittee === c.name) {
-          state.backupCommittee = "";
-        }
+        if (state.backupCommittee === c.name) state.backupCommittee = "";
         clearError("primary-committee-list");
         renderPrimaryCommittees();
-        renderBackupCommittees();
+        renderBackupSelect();
         syncCommitteeDependentUI();
         saveDraft();
       });
       wrap.appendChild(btn);
     });
   }
-
-  function renderBackupCommittees() {
-    const wrap = $("backup-committee-list");
-    wrap.textContent = "";
-    const options = committees.map(c => ({ name: c.name, isPrimary: c.name === state.primaryCommittee }));
-    options.push({ name: BACKUP_ONLY_LABEL, isPrimary: false });
-
-    options.forEach(opt => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "choice-card compact" + (state.backupCommittee === opt.name ? " selected" : "");
-      if (opt.isPrimary) btn.disabled = true;
-
-      const ind = document.createElement("span");
-      ind.className = "choice-indicator";
-      ind.setAttribute("aria-hidden", "true");
-      const body = document.createElement("span");
-      body.className = "choice-body";
-      const strong = document.createElement("strong");
-      strong.textContent = opt.name;
-      body.append(strong);
-      if (opt.isPrimary) {
-        const tag = document.createElement("span");
-        tag.className = "pill-disabled";
-        tag.textContent = "مختارة كلجنة أساسية";
-        body.append(tag);
-      }
-      btn.append(ind, body);
-
-      btn.addEventListener("click", () => {
-        if (opt.isPrimary) return;
-        state.backupCommittee = opt.name;
-        clearError("backup-committee-list");
-        renderBackupCommittees();
-        saveDraft();
-      });
-      wrap.appendChild(btn);
+  function renderBackupSelect() {
+    const sel = $("f-backup-committee");
+    sel.textContent = "";
+    const ph = document.createElement("option");
+    ph.value = ""; ph.textContent = "اختر لجنة احتياطية أو خيارًا...";
+    sel.appendChild(ph);
+    committees.forEach(c => {
+      if (c.name === state.primaryCommittee) return;
+      const opt = document.createElement("option");
+      opt.value = c.name; opt.textContent = c.name;
+      sel.appendChild(opt);
     });
+    const only = document.createElement("option");
+    only.value = BACKUP_ONLY_LABEL; only.textContent = BACKUP_ONLY_LABEL;
+    sel.appendChild(only);
+    sel.value = (state.backupCommittee && state.backupCommittee !== state.primaryCommittee) ? state.backupCommittee : "";
   }
-
+  $("f-backup-committee").addEventListener("change", () => {
+    state.backupCommittee = $("f-backup-committee").value;
+    clearError("f-backup-committee");
+    saveDraft();
+  });
   function renderSkills() {
     const wrap = $("skills-list");
     wrap.textContent = "";
@@ -1252,47 +2651,40 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
       const btn = document.createElement("button");
       btn.type = "button";
       const active = state.skills.includes(skill);
-      btn.className = "choice-card checkbox compact" + (active ? " selected" : "");
+      btn.className = "chip-btn" + (active ? " selected" : "");
       btn.setAttribute("aria-pressed", active ? "true" : "false");
-
-      const ind = document.createElement("span");
-      ind.className = "choice-indicator";
-      ind.setAttribute("aria-hidden", "true");
-      const body = document.createElement("span");
-      body.className = "choice-body";
-      const strong = document.createElement("strong");
-      strong.textContent = skill;
-      body.append(strong);
-      btn.append(ind, body);
-
+      const mark = document.createElement("span");
+      mark.className = "chip-mark"; mark.setAttribute("aria-hidden", "true");
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor"); svg.setAttribute("stroke-width", "3.2");
+      svg.setAttribute("stroke-linecap", "round"); svg.setAttribute("stroke-linejoin", "round");
+      const poly = document.createElementNS(svgNS, "polyline");
+      poly.setAttribute("points", "20 6 9 17 4 12");
+      svg.appendChild(poly); mark.appendChild(svg);
+      const txt = document.createElement("span"); txt.textContent = skill;
+      btn.append(mark, txt);
       btn.addEventListener("click", () => {
         const i = state.skills.indexOf(skill);
-        if (i >= 0) state.skills.splice(i, 1);
-        else state.skills.push(skill);
+        if (i >= 0) state.skills.splice(i, 1); else state.skills.push(skill);
         clearError("skills-list");
         renderSkills();
         saveDraft();
       });
       wrap.appendChild(btn);
     });
+    const c = state.skills.length;
+    $("skills-counter").textContent = c === 0 ? "اختر واحدة أو أكثر" : (c === 1 ? "تم اختيار مهارة" : (c === 2 ? "تم اختيار مهارتين" : "تم اختيار " + c));
   }
-
   function syncCommitteeDependentUI() {
     const chosen = committees.find(c => c.name === state.primaryCommittee) || committees[0];
-    $("task-committee-label").textContent = chosen
-      ? ("مهمة " + chosen.name + " (لجنتك الأساسية)")
-      : "المهمة الخاصة بلجنتك الأساسية";
+    $("task-committee-label").textContent = chosen ? ("مهمة " + chosen.name) : "المهمة الخاصة بلجنتك الأساسية";
     $("task-prompt-text").textContent = chosen ? chosen.taskPrompt : "";
-
     const isMedia = chosen && (chosen.id === "media" || chosen.name.includes("الإعلام"));
     const tag = $("portfolio-tag");
-    if (isMedia) {
-      tag.textContent = "يُفضّل للجنة الإعلامية";
-      tag.classList.add("preferred");
-    } else {
-      tag.textContent = "اختياري";
-      tag.classList.remove("preferred");
-    }
+    if (isMedia) { tag.textContent = "يُفضّل للجنة الإعلامية"; tag.classList.add("preferred"); }
+    else { tag.textContent = "اختياري"; tag.classList.remove("preferred"); }
   }
 
   document.querySelectorAll("[data-exp]").forEach(btn => {
@@ -1300,78 +2692,46 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
       state.hasExperience = btn.getAttribute("data-exp");
       document.querySelectorAll("[data-exp]").forEach(b => b.classList.toggle("selected", b === btn));
       $("exp-details-wrap").hidden = state.hasExperience !== "نعم";
-      clearError("exp-group");
-      saveDraft();
+      clearError("exp-group"); saveDraft();
     });
   });
-
   document.querySelectorAll("[data-time]").forEach(btn => {
     btn.addEventListener("click", () => {
       state.weeklyTime = btn.getAttribute("data-time");
       document.querySelectorAll("[data-time]").forEach(b => b.classList.toggle("selected", b === btn));
-      clearError("time-group");
-      saveDraft();
+      clearError("time-group"); saveDraft();
     });
   });
-
   $("f-pledge").addEventListener("change", () => {
     $("pledge-card").classList.toggle("checked", $("f-pledge").checked);
     if ($("f-pledge").checked) clearError("pledge-card");
   });
-
   function updateCounters() {
     $("count-vision").textContent = $("f-vision").value.length + " / 1200";
     $("count-task").textContent = $("f-task").value.length + " / 1500";
   }
-
   function setError(targetId, message) {
     const el = $(targetId);
     const err = document.querySelector('[data-err="' + targetId + '"]');
-    if (el) {
-      el.classList.add("invalid");
-      el.setAttribute("aria-invalid", "true");
-    }
-    if (err) {
-      err.textContent = message;
-      err.hidden = false;
-    }
+    if (el) { el.classList.add("invalid"); el.setAttribute("aria-invalid", "true"); }
+    if (err) { err.textContent = message; err.hidden = false; }
     return el || err;
   }
-
   function clearError(targetId) {
     const el = $(targetId);
     const err = document.querySelector('[data-err="' + targetId + '"]');
-    if (el) {
-      el.classList.remove("invalid");
-      el.removeAttribute("aria-invalid");
-    }
-    if (err) {
-      err.textContent = "";
-      err.hidden = true;
-    }
+    if (el) { el.classList.remove("invalid"); el.removeAttribute("aria-invalid"); }
+    if (err) { err.textContent = ""; err.hidden = true; }
   }
-
   function clearAllErrors() {
-    document.querySelectorAll(".invalid").forEach(el => {
-      el.classList.remove("invalid");
-      el.removeAttribute("aria-invalid");
-    });
-    document.querySelectorAll(".err-text").forEach(el => {
-      el.textContent = "";
-      el.hidden = true;
-    });
-    $("form-msg").hidden = true;
-    $("form-msg").textContent = "";
+    document.querySelectorAll(".invalid").forEach(el => { el.classList.remove("invalid"); el.removeAttribute("aria-invalid"); });
+    document.querySelectorAll(".err-text").forEach(el => { el.textContent = ""; el.hidden = true; });
+    $("form-msg").hidden = true; $("form-msg").textContent = "";
   }
-
   function validateStep(step) {
     clearAllErrors();
     let firstInvalid = null;
-    const fail = (id, msg) => {
-      const el = setError(id, msg);
-      if (!firstInvalid) firstInvalid = el;
-    };
-
+    const fail = (id, msg) => { const el = setError(id, msg); if (!firstInvalid) firstInvalid = el; };
     if (step === 2) {
       if (!$("f-name").value.trim()) fail("f-name", "يرجى كتابة الاسم واللقب الكامل.");
       if (!$("f-spec").value.trim()) fail("f-spec", "يرجى كتابة التخصص أو الشعبة.");
@@ -1385,15 +2745,13 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
       if (!state.hasExperience) fail("exp-group", "يرجى اختيار نعم أو لا.");
     } else if (step === 3) {
       if (!state.primaryCommittee) fail("primary-committee-list", "يرجى اختيار اللجنة الأساسية.");
-      if (!state.backupCommittee) fail("backup-committee-list", "يرجى اختيار لجنة احتياطية أو خيار اللجنة الأساسية فقط.");
-      else if (state.backupCommittee === state.primaryCommittee) fail("backup-committee-list", "يجب أن تختلف اللجنة الاحتياطية عن الأساسية.");
+      if (!state.backupCommittee) fail("f-backup-committee", "يرجى اختيار لجنة احتياطية أو خيار اللجنة الأساسية فقط.");
+      else if (state.backupCommittee === state.primaryCommittee) fail("f-backup-committee", "يجب أن تختلف اللجنة الاحتياطية عن الأساسية.");
       if (!state.weeklyTime) fail("time-group", "يرجى تحديد متوسط الوقت الأسبوعي المتاح.");
     } else if (step === 4) {
       if (state.skills.length === 0) fail("skills-list", "يرجى تحديد مهارة واحدة على الأقل.");
       const portfolio = $("f-portfolio").value.trim();
-      if (portfolio && !isValidPortfolioUrl(portfolio)) {
-        fail("f-portfolio", "يرجى إدخال رابط يبدأ بـ https:// أو ترك الحقل فارغًا.");
-      }
+      if (portfolio && !isValidPortfolioUrl(portfolio)) fail("f-portfolio", "يرجى إدخال رابط يبدأ بـ https:// أو ترك الحقل فارغًا.");
       const vision = $("f-vision").value.trim();
       if (!vision) fail("f-vision", "يرجى الإجابة عن سؤال الرؤية والمبادرة.");
       else if (vision.length < 15) fail("f-vision", "يرجى توضيح فكرتك قليلًا (سطر إلى أربعة أسطر).");
@@ -1403,7 +2761,6 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
     } else if (step === 5) {
       if (!$("f-pledge").checked) fail("pledge-card", "يرجى تأكيد الإقرار بالشروط والالتزام لإرسال الطلب.");
     }
-
     if (firstInvalid) {
       firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
       if (typeof firstInvalid.focus === "function") firstInvalid.focus({ preventScroll: true });
@@ -1411,157 +2768,129 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
     }
     return true;
   }
-
+  function appendReviewRows(container, rows) {
+    container.textContent = "";
+    rows.forEach(([k, v]) => {
+      const wrap = document.createElement("div"); wrap.className = "review-item";
+      const dt = document.createElement("dt"); dt.textContent = k;
+      const dd = document.createElement("dd"); dd.textContent = v;
+      wrap.append(dt, dd); container.appendChild(wrap);
+    });
+  }
   function renderReviewSummary() {
-    const list = $("review-list");
-    list.textContent = "";
-    const skillCountLabel = state.skills.length === 1
-      ? "مهارة واحدة"
-      : (state.skills.length === 2 ? "مهارتان" : state.skills.length + " مهارات");
-    const rows = [
+    appendReviewRows($("review-personal"), [
       ["الاسم واللقب", $("f-name").value.trim()],
       ["التخصص والمستوى", $("f-spec").value.trim() + " — " + $("f-level").value],
       ["واتساب", cleanPhone($("f-phone").value)],
       ["البريد الإلكتروني", $("f-email").value.trim()],
-      ["خبرة سابقة", state.hasExperience + (state.hasExperience === "نعم" && $("f-exp-details").value.trim() ? " (" + $("f-exp-details").value.trim() + ")" : "")],
+      ["خبرة سابقة", state.hasExperience + (state.hasExperience === "نعم" && $("f-exp-details").value.trim() ? " (" + $("f-exp-details").value.trim() + ")" : "")]
+    ]);
+    const sc = state.skills.length;
+    appendReviewRows($("review-committees"), [
       ["اللجنة الأساسية", state.primaryCommittee],
       ["اللجنة الاحتياطية", state.backupCommittee],
       ["الوقت الأسبوعي", state.weeklyTime],
-      ["المهارات المختارة", skillCountLabel]
-    ];
-    rows.forEach(([k, v]) => {
-      const wrap = document.createElement("div");
-      wrap.className = "review-item";
-      const dt = document.createElement("dt");
-      dt.textContent = k;
-      const dd = document.createElement("dd");
-      dd.textContent = v;
-      wrap.append(dt, dd);
-      list.appendChild(wrap);
-    });
+      ["المهارات المختارة", sc === 1 ? "مهارة واحدة" : (sc === 2 ? "مهارتان" : sc + " مهارات")]
+    ]);
   }
 
-  const modal = $("join-modal");
-  function openModalSafe() {
-    if (typeof modal.showModal === "function") modal.showModal();
-    else modal.setAttribute("open", "");
-  }
-  function closeModalSafe() {
-    if (typeof modal.close === "function") modal.close();
-    else modal.removeAttribute("open");
-  }
-
-  function setStep(n) {
+  function renderStep(n) {
     currentStep = n;
-    if (n > maxReachedStep) maxReachedStep = n;
     $("join-form").hidden = false;
     $("confirm-view").hidden = true;
-    $("stepper").hidden = false;
-
+    $("topbar-counter").hidden = false;
+    $("topbar-counter").textContent = n + " / 5";
+    $("topbar-title").textContent = STEP_TITLES[n] || "استمارة الانخراط";
+    $("progress-fill").style.width = (n * 20) + "%";
     document.querySelectorAll("[data-panel]").forEach(sec => {
       sec.hidden = Number(sec.getAttribute("data-panel")) !== n;
     });
-    document.querySelectorAll(".step-node").forEach(node => {
-      const s = Number(node.getAttribute("data-step"));
-      node.classList.toggle("active", s === n);
-      node.classList.toggle("done", s < n);
-      node.classList.toggle("clickable", s <= maxReachedStep && s !== n);
-    });
-
     if (n === 4) syncCommitteeDependentUI();
     if (n === 5) renderReviewSummary();
-    $("modal-body").scrollTop = 0;
+    scrollTopClean();
   }
-
-  document.querySelectorAll("[data-next]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const next = Number(btn.getAttribute("data-next"));
-      if (currentStep >= 2 && !validateStep(currentStep)) return;
-      setStep(next);
-    });
-  });
-
-  document.querySelectorAll("[data-prev]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      clearAllErrors();
-      setStep(Number(btn.getAttribute("data-prev")));
-    });
-  });
-
-  document.querySelectorAll("[data-goto]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      clearAllErrors();
-      setStep(Number(btn.getAttribute("data-goto")));
-    });
-  });
-
-  document.querySelectorAll(".step-node").forEach(node => {
-    node.addEventListener("click", () => {
-      const target = Number(node.getAttribute("data-step"));
-      if (target <= maxReachedStep && target !== currentStep && $("confirm-view").hidden) {
-        if (target > currentStep) {
-          for (let s = currentStep; s < target; s++) {
-            if (s >= 2 && !validateStep(s)) {
-              if (s !== currentStep) setStep(s);
-              return;
-            }
-          }
-        }
-        setStep(target);
-      }
-    });
-  });
-
-  function openJoin() {
+  function goToStep(n, pushHist) {
+    clearAllErrors();
+    renderStep(n);
+    if (pushHist) {
+      try { history.pushState({ view: "join", step: n }, "", "#join"); } catch (_) {}
+    }
+  }
+  function openJoin(pushHist) {
     if (joinReadyMode === "fallback") {
       const url = safeHref(appConfig.join.fallbackFormUrl, false);
       if (url) window.open(url, "_blank", "noopener");
       return;
     }
     if (joinReadyMode === "off") return;
+    currentView = "join";
+    justSubmitted = false;
     clearAllErrors();
     restoreDraft();
     syncCommitteeDependentUI();
     updateCounters();
-    setStep(1);
-    openModalSafe();
+    hideAllViews();
+    $("join-view").hidden = false;
+    renderStep(1);
+    if (pushHist) {
+      try { history.pushState({ view: "join", step: 1 }, "", "#join"); } catch (_) {}
+    } else {
+      try { history.replaceState({ view: "join", step: 1 }, "", "#join"); } catch (_) {}
+    }
+  }
+  function handleJoinBack() {
+    if (justSubmitted || currentStep <= 1) { showPortal(true); return; }
+    if (history.state && history.state.view === "join" && history.state.step > 1) history.back();
+    else goToStep(currentStep - 1, false);
   }
 
-  $("join-trigger").onclick = openJoin;
-  $("modal-close").onclick = closeModalSafe;
-  $("done-join").onclick = closeModalSafe;
+  window.addEventListener("popstate", e => {
+    if (!e.state || !e.state.view || e.state.view === "portal") {
+      showPortal(false);
+      return;
+    }
+    if (e.state.view === "heritage") { openSubView("heritage", "#heritage", false); return; }
+    if (e.state.view === "friend") { openSubView("friend", "#friend", false); return; }
+    if (e.state.view === "join") {
+      if (justSubmitted) { showPortal(false); return; }
+      if (currentView !== "join") { openJoin(false); }
+      renderStep(Number(e.state.step) || 1);
+    }
+  });
 
-  // حفظ واسترجاع المسودة الكاملة تلقائيًا
+  $("join-trigger").addEventListener("click", () => openJoin(true));
+  $("topbar-back").addEventListener("click", handleJoinBack);
+  $("done-join").addEventListener("click", () => showPortal(true));
+  document.querySelectorAll("[data-next]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const next = Number(btn.getAttribute("data-next"));
+      if (currentStep >= 2 && !validateStep(currentStep)) return;
+      goToStep(next, true);
+    });
+  });
+  document.querySelectorAll("[data-prev]").forEach(btn => btn.addEventListener("click", handleJoinBack));
+  document.querySelectorAll("[data-goto]").forEach(btn => {
+    btn.addEventListener("click", () => goToStep(Number(btn.getAttribute("data-goto")), true));
+  });
+
   function saveDraft() {
     try {
       const payload = {
-        name: $("f-name").value,
-        spec: $("f-spec").value,
-        level: $("f-level").value,
-        phone: $("f-phone").value,
-        email: $("f-email").value,
-        hasExperience: state.hasExperience,
-        expDetails: $("f-exp-details").value,
-        primaryCommittee: state.primaryCommittee,
-        backupCommittee: state.backupCommittee,
-        weeklyTime: state.weeklyTime,
-        skills: state.skills,
-        portfolio: $("f-portfolio").value,
-        vision: $("f-vision").value,
-        task: $("f-task").value
+        name: $("f-name").value, spec: $("f-spec").value, level: $("f-level").value,
+        phone: $("f-phone").value, email: $("f-email").value, hasExperience: state.hasExperience,
+        expDetails: $("f-exp-details").value, primaryCommittee: state.primaryCommittee,
+        backupCommittee: state.backupCommittee, weeklyTime: state.weeklyTime,
+        skills: state.skills, portfolio: $("f-portfolio").value,
+        vision: $("f-vision").value, task: $("f-task").value
       };
       const hasAny = Object.values(payload).some(v => Array.isArray(v) ? v.length > 0 : Boolean(String(v || "").trim()));
       if (hasAny) localStorage.setItem(DRAFT_KEY, JSON.stringify(payload));
     } catch (_) {}
   }
-
   function restoreDraft() {
     try {
       const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
-      if (!d) {
-        $("draft-banner").hidden = true;
-        return;
-      }
+      if (!d) { $("draft-banner").hidden = true; return; }
       if (d.name) $("f-name").value = d.name;
       if (d.spec) $("f-spec").value = d.spec;
       if (d.level) $("f-level").value = d.level;
@@ -1571,7 +2900,6 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
       if (d.portfolio) $("f-portfolio").value = d.portfolio;
       if (d.vision) $("f-vision").value = d.vision;
       if (d.task) $("f-task").value = d.task;
-
       if (d.hasExperience === "نعم" || d.hasExperience === "لا") {
         state.hasExperience = d.hasExperience;
         document.querySelectorAll("[data-exp]").forEach(b => b.classList.toggle("selected", b.getAttribute("data-exp") === state.hasExperience));
@@ -1588,78 +2916,48 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
         state.weeklyTime = d.weeklyTime;
         document.querySelectorAll("[data-time]").forEach(b => b.classList.toggle("selected", b.getAttribute("data-time") === state.weeklyTime));
       }
-      if (Array.isArray(d.skills)) {
-        state.skills = d.skills.filter(s => SKILLS.includes(s));
-      }
-
-      renderPrimaryCommittees();
-      renderBackupCommittees();
-      renderSkills();
+      if (Array.isArray(d.skills)) state.skills = d.skills.filter(s => SKILLS.includes(s));
+      renderPrimaryCommittees(); renderBackupSelect(); renderSkills();
       $("draft-banner").hidden = false;
-    } catch (_) {
-      $("draft-banner").hidden = true;
-    }
+    } catch (_) { $("draft-banner").hidden = true; }
   }
-
   function resetAllForm() {
     $("join-form").reset();
-    state.hasExperience = "";
-    state.primaryCommitteeId = "";
-    state.primaryCommittee = "";
-    state.backupCommittee = "";
-    state.weeklyTime = "";
-    state.skills = [];
-    maxReachedStep = 1;
+    state.hasExperience = ""; state.primaryCommitteeId = ""; state.primaryCommittee = "";
+    state.backupCommittee = ""; state.weeklyTime = ""; state.skills = [];
     $("exp-details-wrap").hidden = true;
     $("pledge-card").classList.remove("checked");
     document.querySelectorAll("[data-exp], [data-time]").forEach(b => b.classList.remove("selected"));
-    renderPrimaryCommittees();
-    renderBackupCommittees();
-    renderSkills();
-    updateCounters();
+    renderPrimaryCommittees(); renderBackupSelect(); renderSkills(); updateCounters();
     $("draft-banner").hidden = true;
   }
-
   $("draft-clear").addEventListener("click", () => {
     try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
-    resetAllForm();
-    showToast("تم مسح المسودة المحفوظة");
+    resetAllForm(); showToast("تم مسح المسودة");
   });
-
   ["f-name", "f-spec", "f-level", "f-phone", "f-email", "f-exp-details", "f-portfolio", "f-vision", "f-task"].forEach(id => {
     const el = $(id);
-    const evt = el.tagName === "SELECT" ? "change" : "input";
-    el.addEventListener(evt, () => {
+    el.addEventListener(el.tagName === "SELECT" ? "change" : "input", () => {
       clearError(id);
       if (id === "f-vision" || id === "f-task") updateCounters();
       saveDraft();
     });
   });
 
-  // إرسال الطلب النهائي إلى Google Sheets
   $("join-form").addEventListener("submit", async function (e) {
     e.preventDefault();
     for (const s of [2, 3, 4, 5]) {
-      if (!validateStep(s)) {
-        if (s !== currentStep) setStep(s);
-        return;
-      }
+      if (!validateStep(s)) { if (s !== currentStep) goToStep(s, true); return; }
     }
-
-    const msg = $("form-msg");
-    const btn = $("submit-join");
-    msg.hidden = true;
-    msg.textContent = "";
-
+    const msg = $("form-msg"), btn = $("submit-join");
+    msg.hidden = true; msg.textContent = "";
     try {
       const last = Number(localStorage.getItem(LAST_SUBMIT_KEY) || "0");
       if (last && Date.now() - last < 60000) {
         msg.textContent = "تم إرسال طلب منذ لحظات، يرجى الانتظار دقيقة قبل إرسال طلب جديد.";
-        msg.hidden = false;
-        return;
+        msg.hidden = false; return;
       }
     } catch (_) {}
-
     const payload = {
       fullName: $("f-name").value.trim(),
       specialty: $("f-spec").value.trim(),
@@ -1679,25 +2977,16 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
       website: $("f-website").value,
       source: source
     };
-
-    btn.disabled = true;
-    btn.textContent = "جارٍ إرسال الطلب...";
-
+    btn.disabled = true; btn.textContent = "جارٍ الإرسال...";
     try {
       if (joinReadyMode === "script") {
         const endpoint = safeHref(appConfig.join.scriptUrl, false);
         if (!endpoint) throw new Error("رابط استقبال الطلبات غير صالح.");
-        const res = await fetch(endpoint, {
-          method: "POST",
-          body: JSON.stringify(payload)
-        });
+        const res = await fetch(endpoint, { method: "POST", body: JSON.stringify(payload) });
         if (!res.ok) throw new Error("تعذّر الاتصال بخادم التسجيل، حاول لاحقًا.");
         let json = null;
-        try {
-          json = await res.json();
-        } catch (_) {
-          throw new Error("استجابة غير صالحة من الخادم — تحقّق من صلاحيات نشر السكربت (Anyone).");
-        }
+        try { json = await res.json(); }
+        catch (_) { throw new Error("استجابة غير صالحة من الخادم — تحقّق من صلاحيات نشر السكربت (Anyone)."); }
         if (!json || json.status !== "ok") throw new Error((json && json.message) || "تعذّر حفظ الطلب.");
         $("demo-pill").hidden = true;
       } else if (joinReadyMode === "demo") {
@@ -1705,28 +2994,32 @@ dialog.join-modal::backdrop { background: rgba(3,8,16,.86); backdrop-filter: blu
       } else {
         throw new Error("نقطة استقبال الطلبات غير مفعّلة.");
       }
-
-      try {
-        localStorage.removeItem(DRAFT_KEY);
-        localStorage.setItem(LAST_SUBMIT_KEY, String(Date.now()));
-      } catch (_) {}
-
-      resetAllForm();
-      $("join-form").hidden = true;
-      $("stepper").hidden = true;
+      try { localStorage.removeItem(DRAFT_KEY); localStorage.setItem(LAST_SUBMIT_KEY, String(Date.now())); } catch (_) {}
+      justSubmitted = true; resetAllForm();
+      $("join-form").hidden = true; $("topbar-counter").hidden = true;
+      $("topbar-title").textContent = "تم الاستلام";
+      $("progress-fill").style.width = "100%";
       $("confirm-view").hidden = false;
-      $("modal-body").scrollTop = 0;
+      try { history.replaceState({ view: "done" }, "", "#join"); } catch (_) {}
+      scrollTopClean();
     } catch (err) {
-      msg.textContent = (err && err.message && err.message.length < 110)
-        ? err.message
-        : "تعذّر الإرسال، تحقّق من الاتصال وأعد المحاولة.";
+      msg.textContent = (err && err.message && err.message.length < 110) ? err.message : "تعذّر الإرسال، تحقّق من الاتصال وأعد المحاولة.";
       msg.hidden = false;
     } finally {
-      btn.disabled = false;
-      btn.textContent = "إرسال طلب الانخراط";
+      btn.disabled = false; btn.textContent = "إرسال طلب الانخراط";
     }
   });
 
+  // 10. تسجيل Service Worker (وضع عدم الاتصال داخل الحرم مع تحديث فوري للصفحة)
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    });
+  }
+
+  initEvents();
+  initImpact();
+  initQuotes();
   initConfig();
 })();
 </script>

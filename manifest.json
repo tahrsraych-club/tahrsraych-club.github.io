@@ -1,0 +1,38 @@
+{
+  "name": "نادي الشيخ الطاهر سرايش",
+  "short_name": "نادي سرايش",
+  "description": "البوابة الرقمية لنادي الشيخ الطاهر سرايش — كلية العلوم الإنسانية والاجتماعية بجامعة المسيلة",
+  "start_url": "./?src=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#081324",
+  "theme_color": "#09182c",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "استمارة الانخراط",
+      "short_name": "الانخراط",
+      "url": "./#join"
+    },
+    {
+      "name": "استوديو التهاني",
+      "short_name": "التهاني",
+      "url": "./card.html"
+    },
+    {
+      "name": "شهادة الحضور",
+      "short_name": "الشهادة",
+      "url": "./cert.html"
+    }
+  ]
+}
