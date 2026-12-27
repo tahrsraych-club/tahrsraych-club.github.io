@@ -11,7 +11,7 @@
 <meta property="og:title" content="نادي الشيخ الطاهر سرايش | البوابة الرقمية">
 <meta property="og:description" content="منارة علم وفكر في رحاب كلية العلوم الإنسانية والاجتماعية بجامعة المسيلة">
 <meta property="og:url" content="https://tahrsraych-club.github.io/">
-<!-- البوابة الرقمية v1.1.2 | عند تجهيز بطاقة معاينة عرضية og-card.jpg بمقاس 1200x630 حدّث السطرين أدناه إلى og-card.jpg و summary_large_image -->
+<!-- البوابة الرقمية v1.1.3 | عند تجهيز بطاقة معاينة عرضية og-card.jpg بمقاس 1200x630 حدّث السطرين أدناه إلى og-card.jpg و summary_large_image -->
 <meta property="og:image" content="https://tahrsraych-club.github.io/logo.jpg">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/jpeg" href="logo.jpg">
@@ -20,7 +20,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
 <style>
 :root {
   --navy-royal: #0B2C58;
@@ -32,12 +32,14 @@
   --text: #dce3ec;
   --soft: #c2cddb;
   --card-border: rgba(214, 178, 104, 0.3);
+  --font-head: 'Readex Pro', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans Arabic', system-ui, sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
 body {
   min-height: 100vh; min-height: 100dvh; display: grid; place-items: center;
-  color: #fff; text-align: center; font-family: 'Alexandria', 'Cairo', system-ui, sans-serif;
+  color: #fff; text-align: center; font-family: var(--font-body);
   -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' fill='none' stroke='%23C99A3B' stroke-opacity='.09'%3E%3Cpath d='M24 24h24v24H24z'/%3E%3Cpath d='M36 19l17 17-17 17-17-17z'/%3E%3C/svg%3E"),
@@ -59,8 +61,8 @@ svg.ico { width: 1em; height: 1em; fill: currentColor; display: block; flex: non
   box-shadow: 0 14px 36px rgba(0,0,0,.48);
   animation: glow 3s ease-out .3s 1;
 }
-h1 { font-size: clamp(22px, 6.4vw, 27px); font-weight: 800; line-height: 1.45; letter-spacing: -0.01em; text-wrap: balance; }
-.intro { max-width: 390px; margin: 6px auto 12px; color: var(--text); font-size: 14px; font-weight: 400; line-height: 1.85; text-wrap: balance; }
+h1 { font-family: var(--font-head); font-size: clamp(21px, 6vw, 26px); font-weight: 700; line-height: 1.45; text-wrap: balance; }
+.intro { max-width: 380px; margin: 6px auto 12px; color: var(--text); font-size: 14.5px; font-weight: 400; line-height: 1.8; text-wrap: balance; }
 .intro span { white-space: nowrap; }
 
 .place {
@@ -75,7 +77,7 @@ h1 { font-size: clamp(22px, 6.4vw, 27px); font-weight: 800; line-height: 1.45; l
   display: flex; align-items: center; justify-content: center; gap: 9px;
   margin: 14px auto 4px; padding: 9px 14px; border-radius: 14px;
   background: rgba(201,154,59,.12); border: 1px solid rgba(214,178,104,.35);
-  color: #f7ebd3; font-size: 13.5px; font-weight: 700; text-decoration: none;
+  color: #f7ebd3; font-size: 13px; font-weight: 500; line-height: 1.65; text-decoration: none;
   transition: background .18s;
 }
 .pulse-dot {
@@ -103,14 +105,14 @@ h1 { font-size: clamp(22px, 6.4vw, 27px); font-weight: 800; line-height: 1.45; l
   display: grid; place-items: center; background: var(--navy-deep); color: var(--gold-bright); font-size: 20px;
 }
 .join-text { flex: 1; min-width: 0; }
-.join-text strong { display: block; font-size: 15px; font-weight: 700; line-height: 1.4; }
-.join-text small { display: block; font-size: 11px; font-weight: 600; opacity: .86; margin-top: 2px; }
+.join-text strong { font-family: var(--font-head); display: block; font-size: 15px; font-weight: 600; line-height: 1.4; }
+.join-text small { display: block; font-size: 12px; font-weight: 500; opacity: .88; margin-top: 2px; }
 .join-badge {
   flex: none; padding: 4px 10px; border-radius: 999px;
   background: var(--navy-deep); color: var(--gold-bright); font-size: 11.5px; font-weight: 700; white-space: nowrap;
 }
 
-h2 { display: flex; align-items: center; gap: 10px; margin: 16px 0 12px; color: var(--gold); font-size: 14.5px; font-weight: 700; white-space: nowrap; }
+h2 { font-family: var(--font-head); display: flex; align-items: center; gap: 10px; margin: 16px 0 12px; color: var(--gold); font-size: 14.5px; font-weight: 600; white-space: nowrap; }
 h2::before, h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(214,178,104,.55), transparent); }
 
 /* بطاقات المنصات */
@@ -126,15 +128,15 @@ h2::before, h2::after { content: ""; flex: 1; height: 1px; background: linear-gr
 .ig .icon { background: linear-gradient(45deg, #f58529, #dd2a7b 50%, #8134af 80%, #515bd4); font-size: 25px; }
 .tt .icon { background: #010101; }
 .label { flex: 1; min-width: 0; }
-.label strong { display: block; font-size: 16.5px; font-weight: 700; line-height: 1.35; }
-.label small { display: block; color: #546173; font-size: 11.5px; font-weight: 500; line-height: 1.55; }
+.label strong { font-family: var(--font-head); display: block; font-size: 16.5px; font-weight: 600; line-height: 1.35; }
+.label small { display: block; color: #546173; font-size: 12px; font-weight: 400; line-height: 1.55; }
 .go { flex: none; padding: 5px 11px; border-radius: 20px; background: var(--gold); color: var(--navy-deep); font-size: 12px; font-weight: 700; white-space: nowrap; }
 
 .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 14px; }
 .share {
   display: flex; align-items: center; justify-content: center; gap: 7px;
   min-height: 48px; padding: 8px 10px; border: 1.5px solid var(--gold); border-radius: 26px;
-  background: rgba(8,19,36,.8); color: var(--gold); font: 600 13px 'Alexandria', 'Cairo', system-ui, sans-serif;
+  background: rgba(8,19,36,.8); color: var(--gold); font: 600 13.5px var(--font-body);
   text-decoration: none; cursor: pointer; transition: background .18s, color .18s, transform .15s;
 }
 .share:active { transform: scale(.985); }
@@ -165,7 +167,7 @@ dialog.join-modal {
 }
 dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blur(4px); }
 .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-.modal-head h3 { font-size: 19px; color: var(--gold); font-weight: 800; }
+.modal-head h3 { font-family: var(--font-head); font-size: 18px; color: var(--gold); font-weight: 600; }
 .modal-close {
   width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,.18);
   background: transparent; color: #fff; font-size: 18px; cursor: pointer;
@@ -189,7 +191,7 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
 .field input, .field textarea {
   width: 100%; padding: 11px 12px; border-radius: 12px;
   border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06);
-  color: #fff; font: 500 14.5px 'Alexandria', 'Cairo', system-ui, sans-serif;
+  color: #fff; font: 400 14.5px var(--font-body);
 }
 .field textarea { resize: vertical; min-height: 74px; }
 .hp { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
@@ -202,7 +204,7 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
 .modal-actions { display: flex; gap: 10px; margin-top: 14px; }
 .btn-primary, .btn-secondary {
   flex: 1; min-height: 46px; padding: 10px 14px; border-radius: 12px;
-  font: 700 14.5px 'Alexandria', 'Cairo', system-ui, sans-serif; cursor: pointer; transition: .15s;
+  font: 600 14.5px var(--font-body); cursor: pointer; transition: .15s;
 }
 .btn-primary { border: 0; background: var(--gold); color: var(--navy-deep); }
 .btn-primary:disabled { opacity: .55; cursor: not-allowed; }
@@ -331,7 +333,7 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
   <form id="step-2" hidden>
     <div class="field">
       <label for="f-name">الاسم واللقب</label>
-      <input id="f-name" type="text" required maxlength="80" autocomplete="name">
+      <input id="f-name" type="text" required maxlength="80" placeholder="اكتب اسمك ولقبك الكامل" autocomplete="name">
     </div>
     <div class="field">
       <label for="f-spec">التخصص والمستوى الدراسي</label>
@@ -786,11 +788,11 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
   function fitFont(ctx, text, maxW, startSize, minSize, weight) {
     let size = startSize;
     while (size > minSize) {
-      ctx.font = weight + " " + size + "px 'Alexandria', 'Cairo', sans-serif";
+      ctx.font = weight + " " + size + "px 'IBM Plex Sans Arabic', sans-serif";
       if (ctx.measureText(text).width <= maxW) break;
       size -= 1;
     }
-    ctx.font = weight + " " + size + "px 'Alexandria', 'Cairo', sans-serif";
+    ctx.font = weight + " " + size + "px 'IBM Plex Sans Arabic', sans-serif";
   }
 
   function drawCircleSocialIcon(ctx, cx, cy, r, type) {
@@ -840,10 +842,10 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
     const waitFonts = async () => {
       if (!document.fonts) return;
       await Promise.all([
-        document.fonts.load("800 36px Alexandria"),
-        document.fonts.load("700 24px Alexandria"),
-        document.fonts.load("600 18px Alexandria"),
-        document.fonts.load("500 18px Alexandria"),
+        document.fonts.load("700 40px 'Readex Pro'"),
+        document.fonts.load("600 24px 'Readex Pro'"),
+        document.fonts.load("600 20px 'IBM Plex Sans Arabic'"),
+        document.fonts.load("500 18px 'IBM Plex Sans Arabic'"),
         document.fonts.ready
       ]);
     };
@@ -980,7 +982,7 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
       ctx.fillStyle = "#0B2C58";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.font = "800 40px 'Alexandria', 'Cairo', sans-serif";
+      ctx.font = "800 40px 'IBM Plex Sans Arabic', sans-serif";
       ctx.fillText("1985", rcX, ly + logoSize / 2);
     }
 
@@ -989,11 +991,11 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
     ctx.textAlign = "center";
     ctx.textBaseline = "alphabetic";
     ctx.fillStyle = "#0B2C58";
-    ctx.font = "800 24px 'Alexandria', 'Cairo', sans-serif";
+    ctx.font = "700 23px 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif";
     ctx.fillText("نادي الشيخ الطاهر سرايش", rcX, 456, 360);
 
     ctx.fillStyle = "#3E526C";
-    ctx.font = "600 16.5px 'Alexandria', 'Cairo', sans-serif";
+    ctx.font = "600 16.5px 'IBM Plex Sans Arabic', sans-serif";
     ctx.fillText("كلية العلوم الإنسانية والاجتماعية", rcX, 492, 360);
 
     // فاصل ذهبي دقيق يتوسطه معين صغير
@@ -1017,7 +1019,7 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
     drawRoundRect(ctx, rcX - 88, 548, 176, 40, 20);
     ctx.fill();
     ctx.fillStyle = "#EAD097";
-    ctx.font = "700 16px 'Alexandria', 'Cairo', sans-serif";
+    ctx.font = "700 16px 'IBM Plex Sans Arabic', sans-serif";
     ctx.fillText("تأسّس سنة 1985", rcX, 574);
 
     // 5. الجانب الأيسر الكحلي: بيانات بطاقة طلب الانضمام
@@ -1034,7 +1036,7 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
     ctx.fill();
     ctx.stroke();
     ctx.fillStyle = "#EAD097";
-    ctx.font = "700 15px 'Alexandria', 'Cairo', sans-serif";
+    ctx.font = "700 15px 'IBM Plex Sans Arabic', sans-serif";
     ctx.textAlign = "center";
     ctx.fillText("بوابة الانخراط الرقمية", rx - 105, 81);
 
@@ -1045,14 +1047,14 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
       ctx.fill();
       ctx.stroke();
       ctx.fillStyle = "#FFD9AA";
-      ctx.font = "700 14.5px 'Alexandria', 'Cairo', sans-serif";
+      ctx.font = "700 14.5px 'IBM Plex Sans Arabic', sans-serif";
       ctx.fillText("نسخة تجريبية", 130, 81);
     }
 
     // العنوان الرئيسي
     ctx.textAlign = "right";
     ctx.fillStyle = "#FAF7F0";
-    ctx.font = "800 44px 'Alexandria', 'Cairo', sans-serif";
+    ctx.font = "700 40px 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif";
     ctx.fillText("بطاقة طلب انضمام", rx, 158, maxTextW);
 
     // خط ذهبي بارز أسفل العنوان
@@ -1064,7 +1066,7 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
 
     // الاسم واللقب
     ctx.fillStyle = "#D6B268";
-    ctx.font = "600 16px 'Alexandria', 'Cairo', sans-serif";
+    ctx.font = "600 16px 'IBM Plex Sans Arabic', sans-serif";
     ctx.fillText("الاسم واللقب", rx, 232);
     ctx.fillStyle = "#FFFFFF";
     fitFont(ctx, name, maxTextW, 38, 24, "800");
@@ -1076,7 +1078,7 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
 
     // التخصص والمستوى الدراسي
     ctx.fillStyle = "#D6B268";
-    ctx.font = "600 16px 'Alexandria', 'Cairo', sans-serif";
+    ctx.font = "600 16px 'IBM Plex Sans Arabic', sans-serif";
     ctx.fillText("التخصص والمستوى الدراسي", rx, 349);
     ctx.fillStyle = "#EBF0F6";
     fitFont(ctx, spec, maxTextW, 24, 17, "700");
@@ -1084,7 +1086,7 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
 
     // اللجنة المختارة
     ctx.fillStyle = "#D6B268";
-    ctx.font = "600 16px 'Alexandria', 'Cairo', sans-serif";
+    ctx.font = "600 16px 'IBM Plex Sans Arabic', sans-serif";
     ctx.fillText("اللجنة المختارة", rx, 443);
     ctx.fillStyle = "#EBF0F6";
     fitFont(ctx, committee, maxTextW, 24, 17, "700");
@@ -1103,7 +1105,7 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
     ctx.stroke();
 
     ctx.fillStyle = "#D6B268";
-    ctx.font = "700 16px 'Alexandria', 'Cairo', sans-serif";
+    ctx.font = "700 16px 'IBM Plex Sans Arabic', sans-serif";
     ctx.textAlign = "right";
     ctx.fillText("رقم الطلب", pillX + pillW - 22, pillY + 38);
 
@@ -1114,14 +1116,14 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
     ctx.direction = "ltr";
     ctx.textAlign = "center";
     ctx.fillStyle = "#FFFFFF";
-    ctx.font = "800 24px 'Alexandria', 'Cairo', sans-serif";
+    ctx.font = "700 23px 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif";
     ctx.fillText(reqId, pillX + (pillW - 122) / 2, pillY + 40, 210);
 
     // عبارة إرشادية هادئة على يسار الكبسولة
     ctx.direction = "rtl";
     ctx.textAlign = "left";
     ctx.fillStyle = "#C2CDDB";
-    ctx.font = "500 15px 'Alexandria', 'Cairo', sans-serif";
+    ctx.font = "500 15px 'IBM Plex Sans Arabic', sans-serif";
     ctx.fillText("يُبرز عند اللقاء الترحيبي", 56, pillY + 37, 226);
 
     // 6. شريط التذييل الرسمي السفلي (#061B38) بخط ذهبي علوي حاد
@@ -1139,7 +1141,7 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
     ctx.direction = "rtl";
     ctx.textAlign = "right";
     ctx.fillStyle = "#FAF7F0";
-    ctx.font = "700 22px 'Alexandria', 'Cairo', sans-serif";
+    ctx.font = "700 22px 'IBM Plex Sans Arabic', sans-serif";
     ctx.fillText("جامعة محمد بوضياف - المسيلة", W - 52, BODY_H + 50);
 
     // يسار التذييل: أيقونات المنصات + معرف الحساب @tahrsraych.club
@@ -1151,7 +1153,7 @@ dialog.join-modal::backdrop { background: rgba(4,9,18,.84); backdrop-filter: blu
     ctx.direction = "ltr";
     ctx.textAlign = "left";
     ctx.fillStyle = "#EAD097";
-    ctx.font = "700 21px 'Alexandria', 'Cairo', sans-serif";
+    ctx.font = "700 21px 'IBM Plex Sans Arabic', sans-serif";
     ctx.fillText("\u2066@tahrsraych.club\u2069", 180, BODY_H + 50);
 
     try {
